@@ -1,0 +1,643 @@
+plugins {
+    id "java"
+    id "idea"
+    id "org.jetbrains.kotlin.jvm"
+    id "io.gitlab.arturbosch.detekt"
+    id "com.github.johnrengelman.shadow" version "6.1.0"
+    id "net.minecraftforge.gradle.forge"
+    id "org.spongepowered.mixin"
+    id "com.gorylenko.gradle-git-properties" version "2.4.1"
+}
+
+repositories {
+    mavenCentral()
+    maven { url = "https://repo.spongepowered.org/repository/maven-public/" }
+    maven { url = "https://repo.spongepowered.org/maven/" }
+    maven { url = "https://jitpack.io/" }
+}
+
+// ForgeGradle prepends Forge's Maven mirror. Resolve ordinary libraries from their
+// publishers instead: large Kotlin downloads from that mirror can be truncated.
+repositories.all { repository ->
+    if (repository instanceof MavenArtifactRepository && repository.url.host == "maven.minecraftforge.net") {
+        repository.content {
+            includeGroupByRegex "net\\.minecraftforge(\\..*)?"
+            includeGroupByRegex "de\\.oceanlabs(\\..*)?"
+            includeGroup "net.minecraft"
+        }
+    }
+}
+
+archivesBaseName = project.archives_base_name
+version = project.mod_version
+group = project.maven_group
+
+sourceCompatibility = targetCompatibility = 1.8
+compileJava.options.encoding = "UTF-8"
+
+detekt {
+    source = files("src/main/java")
+    buildUponDefaultConfig = true
+    config.setFrom(files("config/detekt/detekt.yml"))
+    parallel = true
+    baseline = file("config/detekt/baseline.xml")
+}
+
+tasks.withType(io.gitlab.arturbosch.detekt.Detekt).configureEach {
+    jvmTarget = "1.8"
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+        sarif.required.set(true)
+    }
+}
+
+minecraft {
+    version = "1.8.9-11.15.1.2318-1.8.9"
+    runDir = "run"
+    mappings = "stable_22"
+    makeObfSourceJar = false
+    clientJvmArgs += ["-Dfml.coreMods.load=net.ccbluex.liquidbounce.injection.forge.MixinLoader", "-Xmx4096m", "-Xms1024m", "-XX:+UseG1GC", "-Ddev-mode"]
+
+    def spotifyClientId = (project.findProperty("spotify_client_id") ?: "").toString()
+    def spotifyClientSecret = (project.findProperty("spotify_client_secret") ?: "").toString()
+    def spotifyRefreshToken = (project.findProperty("spotify_refresh_token") ?: "").toString()
+    def spotifyPollInterval = (project.findProperty("spotify_poll_interval_seconds") ?: "5").toString()
+    def spotifyHttpTimeout = (project.findProperty("spotify_http_timeout_ms") ?: "12000").toString()
+    def spotifyDashboardUrl = (project.findProperty("spotify_dashboard_url") ?: "https://developer.spotify.com/dashboard").toString()
+    def spotifyAuthGuideUrl = (project.findProperty("spotify_authorization_guide_url") ?: "https://developer.spotify.com/documentation/web-api/tutorials/refreshing-tokens").toString()
+    def spotifyAuthScopes = (project.findProperty("spotify_authorization_scopes") ?: "user-read-currently-playing user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative user-library-read").toString()
+    def spotifyAuthRedirectPort = (project.findProperty("spotify_authorization_redirect_port") ?: "43791").toString()
+    def spotifyAuthRedirectPath = (project.findProperty("spotify_authorization_redirect_path") ?: "/spotify-oauth-callback").toString()
+
+    clientJvmArgs += [
+            "-Dspotify.clientId=${spotifyClientId}",
+            "-Dspotify.clientSecret=${spotifyClientSecret}",
+            "-Dspotify.refreshToken=${spotifyRefreshToken}",
+            "-Dspotify.pollIntervalSeconds=${spotifyPollInterval}",
+            "-Dspotify.httpTimeoutMs=${spotifyHttpTimeout}",
+            "-Dspotify.dashboardUrl=${spotifyDashboardUrl}",
+            "-Dspotify.authorizationGuideUrl=${spotifyAuthGuideUrl}",
+            "-Dspotify.authorizationScopes=${spotifyAuthScopes}",
+            "-Dspotify.authorizationRedirectPort=${spotifyAuthRedirectPort}",
+            "-Dspotify.authorizationRedirectPath=${spotifyAuthRedirectPath}",
+    ]
+}
+
+configurations {
+    lunarMixin
+    lunarEngineLibraries
+    lunarAsm
+    lunarScriptEngine
+    external
+    compile.extendsFrom(external)
+
+    runtimeOnly.canBeResolved = true
+}
+
+// The injection boundary has no dependency on FDP's Kotlin classes or Forge initialization.
+sourceSets {
+    lunar {
+        java.srcDir "src/lunar/java"
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+    lunarTest {
+        java.srcDir "src/lunarTest/java"
+        compileClasspath += sourceSets.lunar.output + sourceSets.lunar.compileClasspath
+        runtimeClasspath += output + compileClasspath
+    }
+    lunarEngine {
+        java.srcDir "src/lunarEngine/java"
+        compileClasspath = configurations.lunarMixin + sourceSets.lunar.compileClasspath + sourceSets.lunar.output
+    }
+}
+
+tasks.register("generateLunarEngineServices") {
+    def directory = file("${buildDir}/generated/lunarEngine/META-INF/services")
+    outputs.dir(directory)
+    doLast {
+        directory.mkdirs()
+        new File(directory, "net.ccbluex.liquidbounce.libraries.mixin.service.IMixinService").text =
+            "net.ccbluex.liquidbounce.injection.lunar.engine.RuntimeMixinService\n"
+        new File(directory, "net.ccbluex.liquidbounce.libraries.mixin.service.IGlobalPropertyService").text =
+            "net.ccbluex.liquidbounce.injection.lunar.engine.RuntimeProperties\n"
+    }
+}
+sourceSets.lunarEngine.resources.srcDir("${buildDir}/generated/lunarEngine")
+tasks.named("processLunarEngineResources") { dependsOn("generateLunarEngineServices") }
+
+sourceSets.main.compileClasspath += sourceSets.lunar.output
+sourceSets.main.runtimeClasspath += sourceSets.lunar.output
+sourceSets.test.runtimeClasspath += sourceSets.lunar.output
+
+tasks.register("generateLunarMixins") {
+    def source = file("src/main/resources/fdpclient.forge.mixins.json")
+    def output = file("${buildDir}/generated/lunar/fdpclient.lunar.mixins.json")
+    inputs.file(source)
+    outputs.file(output)
+    doLast {
+        def config = new groovy.json.JsonSlurper().parse(source)
+        config.minVersion = "0.8"
+        config.refmap = "fdpclient.lunar.refmap.json"
+        config.mixins.removeAll { it in ["gui.MixinGuiButtonExt", "gui.MixinGuiSlider"] }
+        config.client.removeAll { it == "client.MixinMcefExampleMod" }
+        config.injectors = [defaultRequire: 0]
+        output.parentFile.mkdirs()
+        output.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(config))
+    }
+}
+
+sourceSets.lunar.resources.srcDir("${buildDir}/generated/lunar")
+tasks.named("processLunarResources") { dependsOn("generateLunarMixins") }
+tasks.named("compileKotlin") { dependsOn("lunarClasses") }
+tasks.named("compileJava") { dependsOn("lunarClasses") }
+
+tasks.register("verifyLunarBridge", JavaExec) {
+    group = "verification"
+    description = "Checks Lunar mapping parsing, bytecode adaptation and payload class-loader isolation."
+    dependsOn("lunarTestClasses")
+    classpath = sourceSets.lunarTest.runtimeClasspath
+    main = "net.ccbluex.liquidbounce.injection.bootstrap.LunarBridgeVerification"
+}
+
+check.dependsOn("verifyLunarBridge")
+
+tasks.register("lunarLateVerificationAgent", Jar) {
+    dependsOn("lunarTestClasses")
+    archiveFileName.set("fdp-late-verification-agent.jar")
+    destinationDirectory.set(file("${buildDir}/lunar-tests"))
+    from(sourceSets.lunarTest.output) { include "**/LunarLateVerification*.class" }
+    manifest.attributes("Premain-Class": "net.ccbluex.liquidbounce.injection.bootstrap.LunarLateVerification",
+        "Can-Redefine-Classes": "true", "Can-Retransform-Classes": "true")
+}
+
+tasks.register("verifyLunarLate", JavaExec) {
+    group = "verification"
+    description = "Uses real Java 17 class redefinition to verify runtime mixin state and schema preservation."
+    dependsOn("lunarLateVerificationAgent")
+    classpath = sourceSets.lunarTest.runtimeClasspath
+    executable = project.findProperty("lunarJavaExecutable") ?: "java"
+    main = "net.ccbluex.liquidbounce.injection.bootstrap.LunarLateVerification"
+    jvmArgs "-javaagent:${buildDir}/lunar-tests/fdp-late-verification-agent.jar"
+}
+
+tasks.register("verifyLunarLateAudit", JavaExec) {
+    group = "verification"
+    description = "Audits an installed Lunar bake cache without starting Minecraft or accessing an account."
+    dependsOn("lunarAgentJar", "lunarTestClasses")
+    classpath = sourceSets.lunarTest.runtimeClasspath
+    maxHeapSize = "1G"
+    executable = project.findProperty("lunarJavaExecutable") ?: "java"
+    main = "net.ccbluex.liquidbounce.injection.bootstrap.LunarLateAudit"
+    if (project.hasProperty("lunarAuditHotSwap")) {
+        dependsOn("lunarLateVerificationAgent")
+        systemProperty "fdpclient.audit.hotswap", "true"
+        jvmArgs "-javaagent:${buildDir}/lunar-tests/fdp-late-verification-agent.jar",
+            "-Xlog:redefine+class*=debug:file=build/lunar-tests/installed-hotswap.log"
+    }
+    doFirst {
+        if (!project.hasProperty("lunarBakeCache") || !project.hasProperty("lunarMappings"))
+            throw new GradleException("Pass -PlunarBakeCache and -PlunarMappings for the installed Lunar profile.")
+        args tasks.shadowJar.archiveFile.get().asFile.absolutePath,
+            tasks.lunarAgentJar.archiveFile.get().asFile.absolutePath,
+            project.property("lunarBakeCache"), project.property("lunarMappings"),
+            "${buildDir}/lunar-tests/audit", project.findProperty("lunarClassPath") ?: ""
+    }
+}
+
+tasks.register("verifyLunarArtifact", Exec) {
+    group = "verification"
+    description = "Verifies that the production JAR preserves Forge and includes the Lunar entry and remapped hooks."
+    dependsOn("lunarAgentJar", "lunarBundleJar")
+    commandLine System.getProperty("os.name").toLowerCase().contains("windows") ? "python" : "python3",
+        "verification/verify_lunar_artifact.py", "${buildDir}/libs/${archivesBaseName}-${project.version}.jar",
+        "--agent", "${buildDir}/lunar-engine/fdpclient-inject-bootstrap.jar",
+        "--bundle", "${buildDir}/libs/fdpclient-inject-${project.version}.jar"
+}
+
+check.dependsOn("verifyLunarArtifact")
+
+dependencies {
+    implementation("org.ow2.asm:asm:9.11.1")
+    implementation("org.ow2.asm:asm-tree:9.11.1")
+    implementation("org.ow2.asm:asm-commons:9.11.1")
+    implementation("org.ow2.asm:asm-util:9.11.1")
+    lunarAsm "org.ow2.asm:asm:9.11.1"
+    lunarAsm "org.ow2.asm:asm-tree:9.11.1"
+    lunarAsm "org.ow2.asm:asm-commons:9.11.1"
+    lunarAsm "org.ow2.asm:asm-util:9.11.1"
+    lunarMixin("org.spongepowered:mixin:0.8.7") { transitive = false }
+    lunarScriptEngine "org.openjdk.nashorn:nashorn-core:15.7"
+    lunarEngineLibraries("com.google.guava:guava:23.0") { transitive = false }
+    lunarEngineLibraries("com.google.code.gson:gson:2.15.0") { transitive = false }
+    annotationProcessor("org.spongepowered:mixin:0.7.11-SNAPSHOT")
+    implementation("org.spongepowered:mixin:0.7.11-SNAPSHOT") {
+        transitive = false
+        exclude module: "guava"
+        exclude module: "commons-io"
+        exclude module: "gson"
+        exclude module: "launchwrapper"
+        exclude module: "log4j-core"
+        exclude module: "slf4j-api"
+    }
+
+    annotationProcessor("org.spongepowered:mixin:0.7.11-SNAPSHOT")
+
+    implementation('com.github.half-cambodian-hacker-man:Koffee:d8cee73') {
+        exclude module: 'asm-commons'
+        exclude module: 'asm-tree'
+        exclude module: 'asm'
+    }
+
+    implementation "com.jagrosh:DiscordIPC:0.4"
+
+    implementation("com.github.CCBlueX:Elixir:1.2.6") {
+        exclude module: "kotlin-stdlib"
+        exclude module: "authlib"
+    }
+
+    final axochat4jVersion = "0.3.0"
+    implementation("com.github.MukjepScarlet.axochat4j:axochat4j-core:$axochat4jVersion")
+    implementation("com.github.MukjepScarlet.axochat4j:axochat4j-codec-gson:$axochat4jVersion") {
+        transitive = false
+    }
+    implementation("com.github.MukjepScarlet.axochat4j:axochat4j-client-netty:$axochat4jVersion") {
+        transitive = false
+    }
+
+    implementation("com.github.UnlegitMC:Astar3d:bec2291cf2")
+    implementation 'com.jhlabs:filters:2.0.235'
+
+    // XChart 4.x targets Java 11 (class-file version 55) and crashes the Java 8
+    // module scanner while resolving ChartRecorderModule. 3.8.8 is the latest
+    // Java 8-compatible line and exposes the same chart API used by the recorders.
+    implementation("org.knowm.xchart:xchart:3.8.8")
+
+    // HTTP Client
+    implementation("com.squareup.okhttp3:okhttp:5.5.1") {
+        exclude module: "kotlin-stdlib"
+    }
+
+    // Kotlin
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$kotlin_coroutines_version"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$kotlin_coroutines_version"
+
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$kotlin_version"
+
+    // Swing LookAndFeel
+    implementation "com.formdev:flatlaf:3.8"
+
+    implementation fileTree(include: ["*.jar"], dir: "libs")
+
+    implementation "org.apache.logging.log4j:log4j-core:2.0-beta9"
+    implementation "org.apache.logging.log4j:log4j-api:2.0-beta9"
+}
+
+tasks.register("verifyRotations", JavaExec) {
+    group = "verification"
+    description = "Runs deterministic rotation math and request arbitration checks."
+    dependsOn(testClasses)
+    classpath = sourceSets.test.runtimeClasspath
+    main = "net.ccbluex.liquidbounce.utils.rotation.RotationVerification"
+}
+
+tasks.register("verifyFoundations", JavaExec) {
+    group = "verification"
+    description = "Runs deterministic geometry, color and refreshable-range checks."
+    dependsOn(testClasses)
+    classpath = sourceSets.test.runtimeClasspath
+    main = "net.ccbluex.liquidbounce.utils.FoundationVerification"
+}
+
+tasks.register("verifyWorldFoundations", JavaExec) {
+    group = "verification"
+    description = "Runs bounded graph-search and block-placement foundation checks."
+    dependsOn(testClasses)
+    classpath = sourceSets.test.runtimeClasspath
+    main = "net.ccbluex.liquidbounce.utils.WorldFoundationVerification"
+}
+
+tasks.register("verifySimulation", JavaExec) {
+    group = "verification"
+    description = "Runs projectile solving and bounded prediction checks."
+    dependsOn(testClasses)
+    classpath = sourceSets.test.runtimeClasspath
+    main = "net.ccbluex.liquidbounce.utils.SimulationVerification"
+}
+
+check.dependsOn("verifyRotations", "verifyFoundations", "verifyWorldFoundations", "verifySimulation")
+
+tasks.register("verifyBundledLibraries") {
+    group = "verification"
+    description = "Verifies every bundled library against the tracked SHA-256 provenance manifest."
+
+    def checksumFile = file("libs/checksums.sha256")
+    inputs.file(checksumFile)
+    inputs.files(fileTree("libs") { include "*.jar" })
+
+    doLast {
+        if (!checksumFile.isFile()) {
+            throw new GradleException("Missing bundled-library checksum manifest: ${checksumFile}")
+        }
+
+        def expected = [:]
+        checksumFile.eachLine("UTF-8") { rawLine ->
+            def line = rawLine.trim()
+            if (!line || line.startsWith("#")) return
+            def matcher = line =~ /^([0-9a-fA-F]{64})\s{2}(.+)$/
+            if (!matcher.matches()) {
+                throw new GradleException("Malformed checksum manifest line: ${rawLine}")
+            }
+            expected[matcher.group(2)] = matcher.group(1).toLowerCase(Locale.ROOT)
+        }
+
+        def jars = fileTree("libs") { include "*.jar" }.files.sort { it.name }
+        def actualNames = jars.collect { it.name } as Set
+        if (actualNames != expected.keySet()) {
+            throw new GradleException("Bundled-library manifest mismatch. jars=${actualNames}, manifest=${expected.keySet()}")
+        }
+
+        jars.each { jarFile ->
+            def digest = java.security.MessageDigest.getInstance("SHA-256")
+            jarFile.withInputStream { input ->
+                byte[] buffer = new byte[64 * 1024]
+                int read
+                while ((read = input.read(buffer)) >= 0) {
+                    if (read > 0) digest.update(buffer, 0, read)
+                }
+            }
+            def actual = digest.digest().collect { String.format("%02x", it & 0xff) }.join()
+            if (actual != expected[jarFile.name]) {
+                throw new GradleException("SHA-256 mismatch for bundled library ${jarFile.name}")
+            }
+        }
+    }
+}
+
+check.dependsOn("verifyBundledLibraries")
+
+shadowJar {
+    exclude "META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA"
+    from sourceSets.lunar.output
+    // Forge's Mixin remapper must share Forge's org.objectweb.asm type identity.
+    // The Lunar runtime copy and its separate agent isolate ASM instead.
+    archiveClassifier.set("")
+    duplicatesStrategy DuplicatesStrategy.EXCLUDE
+
+    exclude "LICENSE.txt"
+    exclude "module-info.class"
+
+    exclude "META-INF/maven/**"
+    exclude "META-INF/versions/**"
+
+    exclude "org/apache/log4j/**"
+    exclude "org/apache/logging/log4j/**"
+    exclude "org/apache/commons/**"
+    exclude "org/junit/**"
+
+    // FML scans every .class entry with ASM 5, which rejects class files newer than Java 8
+    // (major > 52) and then ignores the WHOLE mod jar. Fail the build instead.
+    doLast {
+        def packagedClient = archiveFile.get().asFile
+        project.javaexec {
+            classpath = sourceSets.lunar.output + project.configurations.lunarAsm
+            main = "net.ccbluex.liquidbounce.injection.bootstrap.McefJarCompat"
+            args packagedClient.absolutePath
+        }
+        def badClasses = []
+        def zip = new java.util.zip.ZipFile(archiveFile.get().asFile)
+        try {
+            zip.entries().each { entry ->
+                if (!entry.name.endsWith(".class")) return
+                def input = zip.getInputStream(entry)
+                try {
+                    byte[] header = new byte[8]
+                    int offset = 0
+                    while (offset < 8) {
+                        int read = input.read(header, offset, 8 - offset)
+                        if (read < 0) break
+                        offset += read
+                    }
+                    if (offset == 8) {
+                        int major = ((header[6] & 0xff) << 8) | (header[7] & 0xff)
+                        if (major > 52) {
+                            badClasses << "${entry.name} (class file major version ${major})"
+                        }
+                    }
+                } finally {
+                    input.close()
+                }
+            }
+        } finally {
+            zip.close()
+        }
+
+        if (!badClasses.isEmpty()) {
+            throw new GradleException(
+                "Fat jar contains classes newer than Java 8; FML/ASM5 would ignore the whole jar at runtime:\n" +
+                badClasses.take(20).join("\n")
+            )
+        }
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mcversion", project.minecraft.version
+
+    filesMatching("mcmod.info") {
+        expand "version": project.version, "mcversion": project.minecraft.version
+    }
+
+    rename "(.+_at.cfg)", "META-INF/\$1"
+}
+
+tasks.register('copyRefMap') {
+    doLast {
+        copy {
+            from "${buildDir}/tmp/compileJava/fdpclient.mixins.refmap.json"
+            into "${buildDir}/resources/main"
+        }
+    }
+    it.dependsOn(compileJava)
+}
+
+tasks.register('moveResources') {
+    doLast {
+        copy {
+            from "${buildDir}/resources/main"
+            into "${buildDir}/classes/java"
+        }
+    }
+    it.dependsOn(processResources, copyRefMap)
+}
+
+classes.dependsOn(moveResources)
+
+jar {
+    def revision = System.getenv("GITHUB_SHA")
+    if (!revision) {
+        try {
+            revision = ["git", "rev-parse", "HEAD"].execute(null, rootDir).text.trim()
+        } catch (ignored) {
+            revision = "unknown"
+        }
+    }
+
+    manifest.attributes(
+            "Implementation-Title": archivesBaseName,
+            "Implementation-Version": project.version,
+            "Build-Revision": revision ?: "unknown",
+            "Build-Jdk": System.getProperty("java.version"),
+            "FMLCorePlugin": "net.ccbluex.liquidbounce.injection.forge.MixinLoader",
+            "FMLCorePluginContainsFMLMod": true,
+            "ForceLoadAsMod": true,
+            "MixinConfigs": "fdpclient.forge.mixins.json",
+            "ModSide": "CLIENT",
+            "TweakClass": "org.spongepowered.asm.launch.MixinTweaker",
+            "TweakOrder": "0",
+            "FMLAT": "fdpclient_at.cfg",
+            "Main-Class": "net.setup.FDPInstructionsKt",
+            "FDP-Lunar-Mode": "javaagent-1.8.9",
+    )
+
+    enabled = false
+
+    dependsOn("shadowJar")
+}
+
+mixin {
+    disableRefMapWarning = true
+    defaultObfuscationEnv searge
+    add sourceSets.main, "fdpclient.mixins.refmap.json"
+}
+
+reobf {
+    shadowJar {
+        mappingType = "SEARGE"
+    }
+}
+
+configurations {
+    compileClasspath {
+        attributes.attribute(Attribute.of("org.gradle.jvm.environment", String), "standard-jvm")
+    }
+    include {
+        attributes.attribute(Attribute.of("org.gradle.jvm.environment", String), "standard-jvm")
+    }
+}
+
+tasks.reobfShadowJar.mustRunAfter("shadowJar")
+// jar is disabled above; only the shaded artifact may own production reobfuscation.
+tasks.reobfJar.enabled = false
+tasks.assemble.dependsOn("reobfShadowJar")
+
+// The separate Lunar agent can carry Java 11 scripting classes; the Forge mod remains Java 8.
+tasks.register("lunarScriptsJar", com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar) {
+    archiveClassifier.set("lunar-scripts")
+    destinationDirectory.set(file("${buildDir}/lunar-engine"))
+    configurations = [project.configurations.lunarScriptEngine]
+    exclude "META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA", "module-info.class", "META-INF/versions/**"
+    relocate "org.objectweb.asm", "net.ccbluex.liquidbounce.libraries.lunar.scriptAsm"
+}
+
+tasks.register("lunarAgentJar", com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar) {
+    group = "build"
+    description = "Builds the small early-start agent for Lunar, alongside the unchanged Forge mod JAR."
+    dependsOn("reobfShadowJar", "lunarScriptsJar")
+    archiveFileName.set("fdpclient-inject-bootstrap.jar")
+    destinationDirectory.set(file("${buildDir}/lunar-engine"))
+    doFirst {
+        delete fileTree(file("${buildDir}/libs")) {
+            include "${archivesBaseName}-*-lunar-agent.jar", "${archivesBaseName}-*-lunar.jar"
+        }
+    }
+    configurations = []
+    exclude "META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA"
+    exclude "module-info.class", "META-INF/versions/**"
+    from sourceSets.lunarEngine.output
+    from(sourceSets.lunar.output) { include "net/ccbluex/liquidbounce/injection/bootstrap/**" }
+    from({ zipTree(tasks.lunarScriptsJar.archiveFile.get().asFile) }) { exclude "META-INF/MANIFEST.MF" }
+    from({ project.configurations.lunarAsm.collect { zipTree(it) } }) { exclude "META-INF/MANIFEST.MF" }
+    from({ project.configurations.lunarMixin.collect { zipTree(it) } }) {
+        exclude "META-INF/MANIFEST.MF", "META-INF/services/**", "META-INF/versions/**"
+        exclude "org/spongepowered/tools/**"
+        exclude "org/spongepowered/asm/launch/MixinLaunchPlugin.class"
+        exclude "org/spongepowered/asm/launch/MixinTransformationService.class"
+        exclude "org/spongepowered/asm/launch/platform/container/ContainerHandleModLauncherEx*.class"
+    }
+    from({ project.configurations.lunarEngineLibraries.collect { zipTree(it) } }) {
+        exclude "META-INF/MANIFEST.MF", "META-INF/services/**"
+    }
+    relocate "org.spongepowered.asm", "net.ccbluex.liquidbounce.libraries.mixin"
+    relocate "org.objectweb.asm", "net.ccbluex.liquidbounce.libraries.asm"
+    relocate "com.google.common", "net.ccbluex.liquidbounce.libraries.mixinGuava"
+    relocate "com.google.gson", "net.ccbluex.liquidbounce.libraries.mixinGson"
+    manifest.attributes(
+        "Premain-Class": "net.ccbluex.liquidbounce.injection.bootstrap.LunarAgent",
+        "Agent-Class": "net.ccbluex.liquidbounce.injection.bootstrap.LunarAgent",
+        "Can-Redefine-Classes": "true",
+        "Can-Retransform-Classes": "true",
+        "FDP-Payload-File": "${archivesBaseName}-${project.version}.jar"
+    )
+}
+
+tasks.build.dependsOn("lunarAgentJar")
+
+tasks.register("lunarBundleJar", Jar) {
+    group = "build"
+    description = "Packages the current Lunar agent and its payload for ZAVZ native delivery."
+    dependsOn("lunarAgentJar", "reobfShadowJar")
+    archiveClassifier.set("lunar")
+    archiveFileName.set("fdpclient-inject-${project.version}.jar")
+    from({ zipTree(tasks.lunarAgentJar.archiveFile.get().asFile) }) { exclude "META-INF/MANIFEST.MF" }
+    from(tasks.shadowJar.archiveFile) { rename { "FDPClient.jar" } }
+    manifest.attributes(
+        "Premain-Class": "net.ccbluex.liquidbounce.injection.bootstrap.LunarAgent",
+        "Agent-Class": "net.ccbluex.liquidbounce.injection.bootstrap.LunarAgent",
+        "Can-Redefine-Classes": "true",
+        "Can-Retransform-Classes": "true",
+        "FDP-Lunar-Bundle": "1.8.9",
+        "FDP-Payload-Resource": "FDPClient.jar",
+        "FDP-Lunar-Runtime-Attach": "true"
+    )
+}
+tasks.build.dependsOn("lunarBundleJar")
+
+// Keep the optional sibling ZAVZ checkout on the same payload after every build.
+tasks.register("stageLunarForZavz", Copy) {
+    group = "build"
+    description = "Updates the current Lunar bundle in an existing YZYInjector checkout."
+    dependsOn("lunarBundleJar")
+    def zavz = file(findProperty("zavzDir") ?: "../YZYInjector")
+    onlyIf { new File(zavz, "src-tauri/Cargo.toml").isFile() }
+    from(tasks.lunarBundleJar.archiveFile) { rename { "fdpclient-inject.jar" } }
+    into(new File(zavz, "src/load"))
+}
+tasks.build.dependsOn("stageLunarForZavz")
+
+tasks.register("verifyLunarShadedBridge", JavaExec) {
+    group = "verification"
+    description = "Runs the injection checks against the actual shaded agent, including descriptor relocation."
+    dependsOn("lunarAgentJar", "lunarTestClasses")
+    classpath = files(tasks.lunarAgentJar.archiveFile) + sourceSets.lunarTest.runtimeClasspath
+    main = "net.ccbluex.liquidbounce.injection.bootstrap.LunarBridgeVerification"
+}
+check.dependsOn("verifyLunarShadedBridge")
+
+tasks.register("writeSmokeClasspath") {
+    group = "verification"
+    description = "Writes the mapped compile classpath for real-game compatibility probes."
+    def output = file("${buildDir}/smoke-classpath.txt")
+    outputs.file(output)
+    doLast { output.text = sourceSets.main.compileClasspath.asPath }
+}
+
+tasks.register('copyZipInclude', Copy) {
+    from 'zip_include/'
+    into 'build/libs/zip'
+}
+
+tasks.build.dependsOn("copyZipInclude")
