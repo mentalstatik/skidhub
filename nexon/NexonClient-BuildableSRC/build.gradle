@@ -1,0 +1,26 @@
+plugins { id 'fabric-loom' version '1.14.10' }
+version = '1.0.0'
+group = 'com.nexonclient'
+base { archivesName = 'NexonClientCRACKEDBYM4' }
+repositories { mavenCentral(); maven { url = 'https://maven.fabricmc.net/' } }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.6:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+    compileOnly files('src/main/resources/META-INF/jars/lwjgl-nanovg-3.3.3.jar')
+    compileOnly files('src/main/resources/META-INF/jars/mixinextras-fabric-0.5.4.jar')
+}
+loom { accessWidenerPath = file('src/main/resources/nexonclient.accesswidener') }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+tasks.named('remapJar') { archiveFileName = 'NexonClientCRACKEDBYM4.jar' }
+tasks.register('writeCompileClasspath') {
+    doLast {
+        file('build/compile-classpath.txt').text = sourceSets.main.compileClasspath.files.collect { it.absolutePath }.join(System.lineSeparator())
+    }
+}

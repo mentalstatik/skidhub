@@ -1,0 +1,232 @@
+{
+  "mappings": {
+    "Yuki/lumiclient/mixin/AbstractClientPlayerMixin": {
+      "getSkin": "Lnet/minecraft/class_742;method_52814()Lnet/minecraft/class_8685;"
+    },
+    "Yuki/lumiclient/mixin/AbstractContainerScreenAccessor": {
+      "backgroundHeight": "field_2779:I",
+      "backgroundWidth": "field_2792:I",
+      "focusedSlot": "field_2787:Lnet/minecraft/class_1735;",
+      "x": "field_2776:I",
+      "y": "field_2800:I"
+    },
+    "Yuki/lumiclient/mixin/CameraFreeLookMixin": {
+      "Lnet/minecraft/client/render/Camera;setRotation(FF)V": "Lnet/minecraft/class_4184;method_19325(FF)V",
+      "clipToSpace": "Lnet/minecraft/class_4184;method_19318(F)F",
+      "update": "Lnet/minecraft/class_4184;method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"
+    },
+    "Yuki/lumiclient/mixin/CameraFreecamMixin": {
+      "update": "Lnet/minecraft/class_4184;method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"
+    },
+    "Yuki/lumiclient/mixin/ChatComponentMixin": {
+      "addMessage(Lnet/minecraft/text/Text;Lnet/minecraft/network/message/MessageSignatureData;Lnet/minecraft/client/gui/hud/MessageIndicator;)V": "Lnet/minecraft/class_338;method_44811(Lnet/minecraft/class_2561;Lnet/minecraft/class_7469;Lnet/minecraft/class_7591;)V"
+    },
+    "Yuki/lumiclient/mixin/ClientInputAccessor": {
+      "movementVector": "field_55868:Lnet/minecraft/class_241;",
+      "playerInput": "field_54155:Lnet/minecraft/class_10185;"
+    },
+    "Yuki/lumiclient/mixin/ClientPacketListenerMixin": {
+      "onBlockBreakingProgress": "Lnet/minecraft/class_634;method_11116(Lnet/minecraft/class_2620;)V",
+      "onBlockEntityUpdate": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+      "onBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+      "onChunkData": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+      "onChunkDeltaUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+      "sendChatCommand": "Lnet/minecraft/class_634;method_45730(Ljava/lang/String;)V"
+    },
+    "Yuki/lumiclient/mixin/EntityFreeLookMixin": {
+      "changeLookDirection(DD)V": "Lnet/minecraft/class_1297;method_5872(DD)V"
+    },
+    "Yuki/lumiclient/mixin/EntityFreecamMixin": {
+      "isInvisibleTo": "Lnet/minecraft/class_1297;method_5756(Lnet/minecraft/class_1657;)Z"
+    },
+    "Yuki/lumiclient/mixin/EntityHitboxMixin": {
+      "getBoundingBox": "Lnet/minecraft/class_1297;method_5829()Lnet/minecraft/class_238;"
+    },
+    "Yuki/lumiclient/mixin/EntityNameTagMixin": {
+      "renderLabelIfPresent": "Lnet/minecraft/class_897;method_3926(Lnet/minecraft/class_10017;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;)V"
+    },
+    "Yuki/lumiclient/mixin/GameRendererMixin": {
+      "Lcom/mojang/blaze3d/systems/RenderSystem;setProjectionMatrix(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lcom/mojang/blaze3d/systems/ProjectionType;)V": "Lcom/mojang/blaze3d/systems/RenderSystem;setProjectionMatrix(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lnet/minecraft/class_10366;)V",
+      "Lnet/minecraft/client/gl/GlobalSettings;set(IIDJLnet/minecraft/client/render/RenderTickCounter;ILnet/minecraft/client/render/Camera;Z)V": "Lnet/minecraft/class_11284;method_71116(IIDJLnet/minecraft/class_9779;ILnet/minecraft/class_4184;Z)V",
+      "Lnet/minecraft/client/gui/render/GuiRenderer;incrementFrame()V": "Lnet/minecraft/class_11228;method_70879()V",
+      "Lnet/minecraft/client/option/Perspective;isFirstPerson()Z": "Lnet/minecraft/class_5498;method_31034()Z",
+      "render(Lnet/minecraft/client/render/RenderTickCounter;Z)V": "Lnet/minecraft/class_757;method_3192(Lnet/minecraft/class_9779;Z)V",
+      "renderHand": "Lnet/minecraft/class_757;method_3172(FZLorg/joml/Matrix4f;)V",
+      "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V": "Lnet/minecraft/class_757;method_3188(Lnet/minecraft/class_9779;)V"
+    },
+    "Yuki/lumiclient/mixin/GuiNametagEquipmentMixin": {
+      "render(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V": "Lnet/minecraft/class_329;method_1753(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"
+    },
+    "Yuki/lumiclient/mixin/GuiSidebarMixin": {
+      "Lnet/minecraft/client/font/TextRenderer;getWidth(Lnet/minecraft/text/StringVisitable;)I": "Lnet/minecraft/class_327;method_27525(Lnet/minecraft/class_5348;)I",
+      "Lnet/minecraft/client/gui/DrawContext;drawText(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIIZ)V": "Lnet/minecraft/class_332;method_51439(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;IIIZ)V",
+      "renderScoreboardSidebar(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/scoreboard/ScoreboardObjective;)V": "Lnet/minecraft/class_329;method_1757(Lnet/minecraft/class_332;Lnet/minecraft/class_266;)V"
+    },
+    "Yuki/lumiclient/mixin/InGameHudFreecamMixin": {
+      "Lnet/minecraft/client/option/Perspective;isFirstPerson()Z": "Lnet/minecraft/class_5498;method_31034()Z",
+      "renderCrosshair": "Lnet/minecraft/class_329;method_1736(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"
+    },
+    "Yuki/lumiclient/mixin/KeyMappingAccessor": {
+      "boundKey": "field_1655:Lnet/minecraft/class_3675$class_306;"
+    },
+    "Yuki/lumiclient/mixin/KeyboardHandlerMixin": {
+      "onKey(JILnet/minecraft/client/input/KeyInput;)V": "Lnet/minecraft/class_309;method_1466(JILnet/minecraft/class_11908;)V"
+    },
+    "Yuki/lumiclient/mixin/KeyboardInputFreecamMixin": {
+      "tick": "Lnet/minecraft/class_743;method_3129()V"
+    },
+    "Yuki/lumiclient/mixin/LevelRendererMixin": {
+      "renderTargetBlockOutline(Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;Lnet/minecraft/client/util/math/MatrixStack;ZLnet/minecraft/client/render/state/WorldRenderState;)V": "Lnet/minecraft/class_761;method_62210(Lnet/minecraft/class_4597$class_4598;Lnet/minecraft/class_4587;ZLnet/minecraft/class_11658;)V"
+    },
+    "Yuki/lumiclient/mixin/LightPacketMixin": {
+      "onChunkData": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+      "onLightUpdate": "Lnet/minecraft/class_634;method_11143(Lnet/minecraft/class_2676;)V"
+    },
+    "Yuki/lumiclient/mixin/LightTextureMixin": {
+      "Lnet/minecraft/client/option/GameOptions;getGamma()Lnet/minecraft/client/option/SimpleOption;": "Lnet/minecraft/class_315;method_42473()Lnet/minecraft/class_7172;",
+      "Lnet/minecraft/client/option/SimpleOption;getValue()Ljava/lang/Object;": "Lnet/minecraft/class_7172;method_41753()Ljava/lang/Object;",
+      "update": "Lnet/minecraft/class_765;method_3313(F)V"
+    },
+    "Yuki/lumiclient/mixin/LivingEntitySwingMixin": {
+      "getHandSwingDuration": "Lnet/minecraft/class_1309;method_6028()I"
+    },
+    "Yuki/lumiclient/mixin/LocalPlayerFreecamMixin": {
+      "sendMovementPackets": "Lnet/minecraft/class_746;method_3136()V",
+      "tickMovement": "Lnet/minecraft/class_746;method_6007()V"
+    },
+    "Yuki/lumiclient/mixin/MinecraftAccessor": {
+      "doAttack": "method_1536()Z",
+      "doItemUse": "method_1583()V",
+      "itemUseCooldown": "field_1752:I"
+    },
+    "Yuki/lumiclient/mixin/MouseHandlerFreecamMixin": {
+      "updateMouse": "Lnet/minecraft/class_312;method_1606(D)V"
+    },
+    "Yuki/lumiclient/mixin/MouseHandlerMixin": {
+      "onMouseButton(JLnet/minecraft/client/input/MouseInput;I)V": "Lnet/minecraft/class_312;method_1601(JLnet/minecraft/class_11910;I)V",
+      "onMouseScroll(JDD)V": "Lnet/minecraft/class_312;method_1598(JDD)V"
+    },
+    "Yuki/lumiclient/mixin/MultiPlayerGameModeAttackMixin": {
+      "attackEntity": "Lnet/minecraft/class_636;method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"
+    },
+    "Yuki/lumiclient/mixin/PlayerTabOverlayMixin": {
+      "getPlayerName": "Lnet/minecraft/class_355;method_1918(Lnet/minecraft/class_640;)Lnet/minecraft/class_2561;"
+    }
+  },
+  "data": {
+    "named:intermediary": {
+      "Yuki/lumiclient/mixin/AbstractClientPlayerMixin": {
+        "getSkin": "Lnet/minecraft/class_742;method_52814()Lnet/minecraft/class_8685;"
+      },
+      "Yuki/lumiclient/mixin/AbstractContainerScreenAccessor": {
+        "backgroundHeight": "field_2779:I",
+        "backgroundWidth": "field_2792:I",
+        "focusedSlot": "field_2787:Lnet/minecraft/class_1735;",
+        "x": "field_2776:I",
+        "y": "field_2800:I"
+      },
+      "Yuki/lumiclient/mixin/CameraFreeLookMixin": {
+        "Lnet/minecraft/client/render/Camera;setRotation(FF)V": "Lnet/minecraft/class_4184;method_19325(FF)V",
+        "clipToSpace": "Lnet/minecraft/class_4184;method_19318(F)F",
+        "update": "Lnet/minecraft/class_4184;method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"
+      },
+      "Yuki/lumiclient/mixin/CameraFreecamMixin": {
+        "update": "Lnet/minecraft/class_4184;method_19321(Lnet/minecraft/class_1937;Lnet/minecraft/class_1297;ZZF)V"
+      },
+      "Yuki/lumiclient/mixin/ChatComponentMixin": {
+        "addMessage(Lnet/minecraft/text/Text;Lnet/minecraft/network/message/MessageSignatureData;Lnet/minecraft/client/gui/hud/MessageIndicator;)V": "Lnet/minecraft/class_338;method_44811(Lnet/minecraft/class_2561;Lnet/minecraft/class_7469;Lnet/minecraft/class_7591;)V"
+      },
+      "Yuki/lumiclient/mixin/ClientInputAccessor": {
+        "movementVector": "field_55868:Lnet/minecraft/class_241;",
+        "playerInput": "field_54155:Lnet/minecraft/class_10185;"
+      },
+      "Yuki/lumiclient/mixin/ClientPacketListenerMixin": {
+        "onBlockBreakingProgress": "Lnet/minecraft/class_634;method_11116(Lnet/minecraft/class_2620;)V",
+        "onBlockEntityUpdate": "Lnet/minecraft/class_634;method_11094(Lnet/minecraft/class_2622;)V",
+        "onBlockUpdate": "Lnet/minecraft/class_634;method_11136(Lnet/minecraft/class_2626;)V",
+        "onChunkData": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+        "onChunkDeltaUpdate": "Lnet/minecraft/class_634;method_11100(Lnet/minecraft/class_2637;)V",
+        "sendChatCommand": "Lnet/minecraft/class_634;method_45730(Ljava/lang/String;)V"
+      },
+      "Yuki/lumiclient/mixin/EntityFreeLookMixin": {
+        "changeLookDirection(DD)V": "Lnet/minecraft/class_1297;method_5872(DD)V"
+      },
+      "Yuki/lumiclient/mixin/EntityFreecamMixin": {
+        "isInvisibleTo": "Lnet/minecraft/class_1297;method_5756(Lnet/minecraft/class_1657;)Z"
+      },
+      "Yuki/lumiclient/mixin/EntityHitboxMixin": {
+        "getBoundingBox": "Lnet/minecraft/class_1297;method_5829()Lnet/minecraft/class_238;"
+      },
+      "Yuki/lumiclient/mixin/EntityNameTagMixin": {
+        "renderLabelIfPresent": "Lnet/minecraft/class_897;method_3926(Lnet/minecraft/class_10017;Lnet/minecraft/class_4587;Lnet/minecraft/class_11659;Lnet/minecraft/class_12075;)V"
+      },
+      "Yuki/lumiclient/mixin/GameRendererMixin": {
+        "Lcom/mojang/blaze3d/systems/RenderSystem;setProjectionMatrix(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lcom/mojang/blaze3d/systems/ProjectionType;)V": "Lcom/mojang/blaze3d/systems/RenderSystem;setProjectionMatrix(Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lnet/minecraft/class_10366;)V",
+        "Lnet/minecraft/client/gl/GlobalSettings;set(IIDJLnet/minecraft/client/render/RenderTickCounter;ILnet/minecraft/client/render/Camera;Z)V": "Lnet/minecraft/class_11284;method_71116(IIDJLnet/minecraft/class_9779;ILnet/minecraft/class_4184;Z)V",
+        "Lnet/minecraft/client/gui/render/GuiRenderer;incrementFrame()V": "Lnet/minecraft/class_11228;method_70879()V",
+        "Lnet/minecraft/client/option/Perspective;isFirstPerson()Z": "Lnet/minecraft/class_5498;method_31034()Z",
+        "render(Lnet/minecraft/client/render/RenderTickCounter;Z)V": "Lnet/minecraft/class_757;method_3192(Lnet/minecraft/class_9779;Z)V",
+        "renderHand": "Lnet/minecraft/class_757;method_3172(FZLorg/joml/Matrix4f;)V",
+        "renderWorld(Lnet/minecraft/client/render/RenderTickCounter;)V": "Lnet/minecraft/class_757;method_3188(Lnet/minecraft/class_9779;)V"
+      },
+      "Yuki/lumiclient/mixin/GuiNametagEquipmentMixin": {
+        "render(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V": "Lnet/minecraft/class_329;method_1753(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"
+      },
+      "Yuki/lumiclient/mixin/GuiSidebarMixin": {
+        "Lnet/minecraft/client/font/TextRenderer;getWidth(Lnet/minecraft/text/StringVisitable;)I": "Lnet/minecraft/class_327;method_27525(Lnet/minecraft/class_5348;)I",
+        "Lnet/minecraft/client/gui/DrawContext;drawText(Lnet/minecraft/client/font/TextRenderer;Lnet/minecraft/text/Text;IIIZ)V": "Lnet/minecraft/class_332;method_51439(Lnet/minecraft/class_327;Lnet/minecraft/class_2561;IIIZ)V",
+        "renderScoreboardSidebar(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/scoreboard/ScoreboardObjective;)V": "Lnet/minecraft/class_329;method_1757(Lnet/minecraft/class_332;Lnet/minecraft/class_266;)V"
+      },
+      "Yuki/lumiclient/mixin/InGameHudFreecamMixin": {
+        "Lnet/minecraft/client/option/Perspective;isFirstPerson()Z": "Lnet/minecraft/class_5498;method_31034()Z",
+        "renderCrosshair": "Lnet/minecraft/class_329;method_1736(Lnet/minecraft/class_332;Lnet/minecraft/class_9779;)V"
+      },
+      "Yuki/lumiclient/mixin/KeyMappingAccessor": {
+        "boundKey": "field_1655:Lnet/minecraft/class_3675$class_306;"
+      },
+      "Yuki/lumiclient/mixin/KeyboardHandlerMixin": {
+        "onKey(JILnet/minecraft/client/input/KeyInput;)V": "Lnet/minecraft/class_309;method_1466(JILnet/minecraft/class_11908;)V"
+      },
+      "Yuki/lumiclient/mixin/KeyboardInputFreecamMixin": {
+        "tick": "Lnet/minecraft/class_743;method_3129()V"
+      },
+      "Yuki/lumiclient/mixin/LevelRendererMixin": {
+        "renderTargetBlockOutline(Lnet/minecraft/client/render/VertexConsumerProvider$Immediate;Lnet/minecraft/client/util/math/MatrixStack;ZLnet/minecraft/client/render/state/WorldRenderState;)V": "Lnet/minecraft/class_761;method_62210(Lnet/minecraft/class_4597$class_4598;Lnet/minecraft/class_4587;ZLnet/minecraft/class_11658;)V"
+      },
+      "Yuki/lumiclient/mixin/LightPacketMixin": {
+        "onChunkData": "Lnet/minecraft/class_634;method_11128(Lnet/minecraft/class_2672;)V",
+        "onLightUpdate": "Lnet/minecraft/class_634;method_11143(Lnet/minecraft/class_2676;)V"
+      },
+      "Yuki/lumiclient/mixin/LightTextureMixin": {
+        "Lnet/minecraft/client/option/GameOptions;getGamma()Lnet/minecraft/client/option/SimpleOption;": "Lnet/minecraft/class_315;method_42473()Lnet/minecraft/class_7172;",
+        "Lnet/minecraft/client/option/SimpleOption;getValue()Ljava/lang/Object;": "Lnet/minecraft/class_7172;method_41753()Ljava/lang/Object;",
+        "update": "Lnet/minecraft/class_765;method_3313(F)V"
+      },
+      "Yuki/lumiclient/mixin/LivingEntitySwingMixin": {
+        "getHandSwingDuration": "Lnet/minecraft/class_1309;method_6028()I"
+      },
+      "Yuki/lumiclient/mixin/LocalPlayerFreecamMixin": {
+        "sendMovementPackets": "Lnet/minecraft/class_746;method_3136()V",
+        "tickMovement": "Lnet/minecraft/class_746;method_6007()V"
+      },
+      "Yuki/lumiclient/mixin/MinecraftAccessor": {
+        "doAttack": "method_1536()Z",
+        "doItemUse": "method_1583()V",
+        "itemUseCooldown": "field_1752:I"
+      },
+      "Yuki/lumiclient/mixin/MouseHandlerFreecamMixin": {
+        "updateMouse": "Lnet/minecraft/class_312;method_1606(D)V"
+      },
+      "Yuki/lumiclient/mixin/MouseHandlerMixin": {
+        "onMouseButton(JLnet/minecraft/client/input/MouseInput;I)V": "Lnet/minecraft/class_312;method_1601(JLnet/minecraft/class_11910;I)V",
+        "onMouseScroll(JDD)V": "Lnet/minecraft/class_312;method_1598(JDD)V"
+      },
+      "Yuki/lumiclient/mixin/MultiPlayerGameModeAttackMixin": {
+        "attackEntity": "Lnet/minecraft/class_636;method_2918(Lnet/minecraft/class_1657;Lnet/minecraft/class_1297;)V"
+      },
+      "Yuki/lumiclient/mixin/PlayerTabOverlayMixin": {
+        "getPlayerName": "Lnet/minecraft/class_355;method_1918(Lnet/minecraft/class_640;)Lnet/minecraft/class_2561;"
+      }
+    }
+  }
+}

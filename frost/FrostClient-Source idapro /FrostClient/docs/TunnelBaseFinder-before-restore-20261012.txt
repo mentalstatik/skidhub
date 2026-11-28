@@ -1,0 +1,1431 @@
+package com.zenya.module.modules.misc;
+
+import com.zenya.module.Category;
+import com.zenya.module.ModuleManager;
+import com.zenya.module.modules.smps.ChunkSearchProvider;
+import com.zenya.setting.OptionMultiSelectSetting;
+import com.zenya.setting.OptionEntry;
+import com.zenya.module.Module;
+import com.zenya.module.modules.common.ClientModuleTools;
+import com.zenya.setting.Setting;
+import com.zenya.utils.RenderUtils;
+import com.zenya.utils.InventoryUtils;
+import com.zenya.utils.PvpInputManager;
+import com.zenya.utils.schematic.AuctionSession;
+import java.awt.Color;
+import java.util.HashSet;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.block.entity.MobSpawnerBlockEntity;
+import java.util.Random;
+import java.util.Set;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.text.Text;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.World;
+import net.minecraft.util.math.ChunkPos;
+import net.minecraft.block.Blocks;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
+import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.network.packet.Packet;
+import net.minecraft.network.packet.s2c.play.EntityStatusS2CPacket;
+import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.registry.Registries;
+import net.minecraft.world.RaycastContext;
+
+/** Conservative two-high tunnel navigator. It never deliberately enters fluids or large openings. */
+public final class TunnelBaseFinder extends Module {
+    private static final String MINING_INPUT_OWNER = "tunnel-base-finder";
+    private static final String MOVE_INPUT_OWNER = "tunnel-base-finder-move";
+    private static final String JUMP_INPUT_OWNER = "tunnel-base-finder-jump";
+    private static volatile boolean forceForwardInput;
+    private final Setting<Integer> minY = new Setting<>("Min Y", -60, -64, 319);
+    private final Setting<Integer> maxY = new Setting<>("Max Y", 0, -64, 319);
+    private final Setting<Boolean> onlyUnderYZero = new Setting<>("Only Detect Under Y Level 0", false);
+    private final Setting<Integer> storageThreshold = new Setting<>("Storage Threshold", 8, 1, 500);
+    private final Setting<Integer> maxRaidChance = new Setting<>("Max Raid Chance", 30, 0, 100);
+    private final Setting<Integer> hazardRange = new Setting<>("Hazard Scan", 12, 6, 24);
+    private final Setting<Boolean> autoPickaxe = new Setting<>("Auto Pickaxe", true);
+    private final Setting<Boolean> autoMend = new Setting<>("Auto Mend Pickaxe", true);
+    private final Setting<Float> turnSpeed = new Setting<>("Turn Speed", 4.0f, 0.5f, 12.0f);
+    private final Setting<Boolean> humanizedMining = new Setting<>("Humanized Mining", true);
+    private final Setting<Boolean> leftToRightMining = new Setting<>("Left To Right Mining", true);
+    private final Setting<Boolean> blockRotate = new Setting<>("Block Rotate", true);
+    private final Setting<Boolean> pearlGlitch = new Setting<>("Pearl Glitch", false);
+    private final Setting<Boolean> pearlGlitchV2 = new Setting<>("Pearl Glitch V2", false);
+    private final Setting<Boolean> wallDrift = new Setting<>("Occasional Wall Drift", true);
+    private final Setting<Boolean> routeLine = new Setting<>("Route Line", true);
+    private final Setting<Boolean> dangerZones = new Setting<>("Danger Zone Grid", true);
+    private final Setting<Boolean> disconnectOnTotem = new Setting<>("Disconnect On Last Totem", true);
+    private final Setting<Boolean> disconnectOnPlayer = new Setting<>("Disconnect On Player In Chunk", true);
+    private final Setting<Boolean> autoRestock = new Setting<>("Auto Buy Supplies", true);
+    private final Setting<Boolean> mineFinderAreas=new Setting<>("Mine Finder Areas",false);
+    private final OptionMultiSelectSetting finderSources=new OptionMultiSelectSetting("Finder Sources",
+        Set.of("Highly Suspicious Chunks","Legacy Chunk Finder","Sus Chunk Finder"),()->
+        ModuleManager.INSTANCE.getModules().stream().filter(m->m instanceof ChunkSearchProvider)
+            .map(m->new OptionEntry(m.getName(),m.getName(),ItemStack.EMPTY)).toList());
+    private ChunkPos finderTarget;
+    private final AuctionSession supplyAuction = new AuctionSession(message -> status("Restock: " + message));
+    private final Random random = new Random();
+    private final Set<ChunkPos> scannedChunks = new HashSet<>();
+    private int direction;
+    private int pauseTicks;
+    private int decisionCooldown;
+    private int habitCooldown;
+    private int actionDelay;
+    private int savedPickaxeSlot = -1;
+    private int savedXpSlot = -1;
+    private int savedFoodSlot = -1;
+    private int foodInventorySlot = -1;
+    private boolean eating;
+    private int eatingTicks,eatRetryCooldown;
+    private int pearlSlot = -1;
+    private static TunnelBaseFinder frameInstance;
+    private final com.zenya.utils.FrameTurn frameTurn = new com.zenya.utils.FrameTurn();
+    public static void updateFrameTurn() {
+        if(frameInstance!=null)frameInstance.frameTurn.frame(frameInstance.isEnabled() && !frameInstance.found && !frameInstance.mending && !frameInstance.pearlAction && !frameInstance.pearlV2Action && frameInstance.pauseTicks==0);
+    }
+    private float turnVelocity;
+    private float lookNoise;
+    private boolean mending;
+    private boolean pearlAction;
+    private int pearlV1ScheduleTicks;
+    private boolean pearlV1ThrowRight;
+    private boolean pearlV2Action;
+    private int pearlV2MiningTicks;
+    private int pearlV2AimTicks;
+    private float pearlAimYaw,pearlAimPitch;
+    private boolean gravelTouched;
+    private int stuckTicks;
+    private int calculatingTicks;
+    private double lastX;
+    private double lastZ;
+    private int initialDirection;
+    private int routeOriginX, routeOriginZ;
+    private List<DangerCell> dangerCells=List.of();
+    private record DangerCell(int x,int z,int severity) {}
+    private int initialLockTicks;
+    private int sessionTicks;
+    private boolean navigatingStorage;
+    private int storageTargetX;
+    private int storageTargetZ;
+    private int storageScanCooldown;
+    private int restockCooldown;
+    private int lastKnownTotems;
+    private int totemEquipCooldown;
+    private int pearlLandingWatchTicks;
+    private BlockPos lastRouteBlock;
+    private final Map<BlockPos,Integer> recentRouteCells=new HashMap<>();
+    private int lastTravelDirection=-1;
+    private int straightTravelBlocks;
+    private int noSafeRouteTicks;
+    private BlockPos behaviorTarget;
+    private boolean waitForCurrentBlock;
+    private int wallPushTicks;
+    private boolean pushLeft;
+    private int routeGraceTicks;
+    private int repeatedPlans;
+    private int gravelAvoidanceAttempts;
+    private int noMiningTicks;
+    private int sameBlockMiningTicks;
+    private BlockPos watchedMiningBlock;
+    private boolean sweepCurrentBlock;
+    private float miningSweepOffset;
+    private boolean blockRotateActive;
+    private int blockRotateStage;
+    private int blockRotateStageTicks;
+    private int blockRotateCooldown;
+    private boolean sideMiningActive;
+    private int sideMiningTicks;
+    private int sideMiningDecisionTicks;
+    private int sideMiningDirection;
+    private boolean returningFromPearl;
+    private double pearlReturnX;
+    private double pearlReturnZ;
+    private int pearlReturnTicks;
+    private boolean caveDetourActive;
+    private int caveDetourDirection;
+    private int caveForwardDirection;
+    private int caveDetourTicks;
+    private boolean found;
+    private List<BlockPos> projectedRoute=List.of();
+    private int lastProjectedDirection=-1;
+    private BlockPos lastProjectedOrigin;
+    private float neutralMiningPitch;
+    private int lastReportedDirection = -1;
+    private int statusCooldown;
+
+    private static final int[][] DIRS = {{0, 1}, {-1, 0}, {0, -1}, {1, 0}};
+    private static final int UNSAFE_ROUTE = -1_000_000;
+
+    public TunnelBaseFinder() {
+        super("Tunnel Base Finder", Category.SMPS);
+        frameInstance = this;
+        setDescription("Safely mines one forward block at a time at deep Y levels, avoids lava and caves, and stops when the configured storage threshold is found.");
+        addSetting(minY); addSetting(maxY); addSetting(onlyUnderYZero); addSetting(storageThreshold); addSetting(maxRaidChance); addSetting(hazardRange); addSetting(autoPickaxe); addSetting(autoMend);
+        addSetting(turnSpeed); addSetting(humanizedMining); addSetting(leftToRightMining);
+        addSetting(blockRotate); addSetting(pearlGlitch); addSetting(pearlGlitchV2);
+        addSetting(wallDrift); addSetting(routeLine); addSetting(dangerZones); addSetting(disconnectOnTotem); addSetting(disconnectOnPlayer);
+        addSetting(autoRestock);addSetting(mineFinderAreas);addSetting(finderSources);
+    }
+
+    @Override public void onEnable() {
+        forceForwardInput = false;
+        direction = directionForYaw(mc.player == null ? 0.0f : mc.player.getYaw());
+        neutralMiningPitch = mc.player == null ? 2.0f : Math.max(-8.0f, Math.min(18.0f, mc.player.getPitch()));
+        initialDirection = direction; initialLockTicks = 100;
+        routeOriginX=mc.player==null?0:mc.player.getBlockX();routeOriginZ=mc.player==null?0:mc.player.getBlockZ();dangerCells=List.of();
+        sessionTicks = 0; navigatingStorage = false;finderTarget=null; storageScanCooldown = 0;restockCooldown=0;projectedRoute=List.of();lastProjectedDirection=-1;lastProjectedOrigin=null;
+        behaviorTarget = null; waitForCurrentBlock = false; wallPushTicks = 0;
+        routeGraceTicks = repeatedPlans = gravelAvoidanceAttempts = 0;
+        noMiningTicks = sameBlockMiningTicks = 0; watchedMiningBlock = null;
+        sweepCurrentBlock = false; miningSweepOffset = 0.0f;
+        blockRotateActive = false; blockRotateStage = blockRotateStageTicks = 0;
+        blockRotateCooldown = 300 + random.nextInt(900);
+        sideMiningActive = false; sideMiningTicks = 0;
+        sideMiningDecisionTicks = 80 + random.nextInt(161);
+        sideMiningDirection = direction;
+        returningFromPearl = false; pearlReturnTicks = 0;
+        caveDetourActive = false; caveDetourDirection = caveForwardDirection = direction; caveDetourTicks = 0;
+        pauseTicks = decisionCooldown = habitCooldown = actionDelay = 0;
+        savedPickaxeSlot = savedXpSlot = pearlSlot = -1;
+        savedFoodSlot = foodInventorySlot = -1; eating = false; eatingTicks=eatRetryCooldown=0; supplyAuction.cancel();
+        lastKnownTotems=mc.player==null?0:totemCount();totemEquipCooldown=0;pearlLandingWatchTicks=0;
+        lastRouteBlock=mc.player==null?null:mc.player.getBlockPos();lastTravelDirection=-1;straightTravelBlocks=0;
+        recentRouteCells.clear();
+        noSafeRouteTicks=0;
+        mending = pearlAction = pearlV2Action = false;
+        pearlV1ScheduleTicks = nextPearlV1Interval();
+        pearlV1ThrowRight = random.nextBoolean();
+        pearlV2MiningTicks = pearlV2AimTicks = 0;
+        turnVelocity = lookNoise = 0.0f;
+        gravelTouched = false; stuckTicks = calculatingTicks = 0;
+        if (mc.player != null) { lastX = mc.player.getX(); lastZ = mc.player.getZ(); }
+        found = false; scannedChunks.clear();
+        lastReportedDirection = direction; statusCooldown = 0;
+        status("Started; scanning a safe tunnel route.");
+    }
+
+    @Override public void onDisable() { restoreHeldItems(); restoreFood(); supplyAuction.cancel(); releaseKeys(); scannedChunks.clear(); recentRouteCells.clear(); dangerCells=List.of(); }
+    @Override public void onWorldChange() { restoreHeldItems(); restoreFood(); supplyAuction.cancel(); supplyAuction.clearOwed(); releaseKeys(); scannedChunks.clear(); recentRouteCells.clear(); dangerCells=List.of(); found = false; }
+
+    @Override public void onTick() {
+        if (mc.player == null || mc.world == null || mc.interactionManager == null || found) { releaseKeys(); return; }
+        if(emergencyDisconnect())return;
+        lastKnownTotems=totemCount();
+        if(totemEquipCooldown>0)totemEquipCooldown--;
+        if(restockCooldown>0)restockCooldown--;
+        if(eatRetryCooldown>0)eatRetryCooldown--;
+        if (supplyAuction.state() != AuctionSession.State.IDLE) {
+            releaseKeys(); supplyAuction.tick();
+            if (supplyAuction.state() == AuctionSession.State.DONE || supplyAuction.state() == AuctionSession.State.FAILED) {
+                status(supplyAuction.state() == AuctionSession.State.DONE ? "Supply restock complete." : "Supply restock will retry later.");
+                restockCooldown=supplyAuction.state()==AuctionSession.State.FAILED?300:0;
+                supplyAuction.cancel(); pauseTicks = 60;
+            }
+            return;
+        }
+        scanStorage();
+        if(found)return;
+        if(sessionTicks%60==0)updateFinderTarget();
+        if(!mending&&!pearlAction&&!pearlV2Action&&mc.currentScreen==null&&equipTotem())return;
+        // A full stock-up is not a prerequisite to taking the first mining step.
+        if (autoRestock.getValue() && sessionTicks>200 && beginSupplyRestock()) return;
+        if (mc.currentScreen != null) { releaseKeys(); return; }
+        if (handleHunger()) return;
+        if (disconnectOnPlayer.getValue() && hasPlayerInCurrentChunk()) {
+            releaseKeys();
+            ClientModuleTools.disconnect("Player nearby");
+            return;
+        }
+        ++sessionTicks;
+        if(sessionTicks==1||sessionTicks%20==0)updateDangerZones();
+        if (statusCooldown > 0) --statusCooldown;
+        int y = mc.player.getBlockY();
+        if (y < Math.min(minY.getValue(), maxY.getValue()) || y > Math.max(minY.getValue(), maxY.getValue())) {
+            releaseKeys();
+            if(sessionTicks==1)status("Move into the configured tunnel Y range ("+minY.getValue()+" to "+maxY.getValue()+").");
+            return;
+        }
+        if (mending) { tickMending(); return; }
+        if (pearlV2Action) { tickPearlV2(); return; }
+        if (pearlAction) { tickPearl(); return; }
+        if (autoMend.getValue() && shouldMend() && beginMending()) { return; }
+        if (pauseTicks > 0) { --pauseTicks; releaseKeys(); return; }
+        if (calculatingTicks > 0) {
+            calculatingTicks=0;
+            direction=smartestEscapeDirection();
+            projectedRoute=List.of();
+            stuckTicks=0;
+        }
+        if (autoPickaxe.getValue() && !ensurePickaxe()) {
+            releaseKeys(); ClientModuleTools.chat("Tunnel Base Finder", "No pickaxe was found in your hotbar.");
+            setEnabled(false); return;
+        }
+        if (pearlGlitchV2.getValue() && ++pearlV2MiningTicks >= 2400) {
+            pearlV2MiningTicks = 0;
+            if (beginPearlV2()) return;
+        } else if (!pearlGlitchV2.getValue()) {
+            pearlV2MiningTicks = 0;
+        }
+        updateStuckDetector();
+        if (stuckTicks >= 38) {
+            direction=smartestEscapeDirection();
+            projectedRoute=List.of();
+            stuckTicks=0;
+        }
+
+        if (routeGraceTicks > 0) --routeGraceTicks;
+        refreshProjectedRoute();
+        BlockPos committedStep=nextRouteStep();
+        int committedDirection=committedStep==null?-1:directionTo(mc.player.getBlockPos(),committedStep);
+        boolean followingRoute=committedDirection>=0&&routeSafety(committedStep,committedDirection)>UNSAFE_ROUTE;
+        if(!followingRoute){
+            direction=safestDirection();
+            updateProjectedRoute();
+            committedStep=nextRouteStep();
+            committedDirection=committedStep==null?-1:directionTo(mc.player.getBlockPos(),committedStep);
+            followingRoute=committedDirection>=0&&routeSafety(committedStep,committedDirection)>UNSAFE_ROUTE;
+        }
+        if(!followingRoute){
+            releaseKeys();
+            // A temporary absence of a visible route is never a reason to
+            // disconnect. Retry as nearby chunks and block updates arrive.
+            if(++noSafeRouteTicks%100==1)
+                status("Searching side and height detours around the visible obstacle.");
+            projectedRoute=List.of();
+            return;
+        }
+        noSafeRouteTicks=0;
+        if(followingRoute){
+            direction=committedDirection;
+            caveDetourActive=false;
+            blockRotateActive=false;
+            sideMiningActive=false;
+        } else if (caveDetourActive) {
+            if (!isCaveAhead(caveForwardDirection) && score(caveForwardDirection) >= 0) {
+                direction = caveForwardDirection;
+                caveDetourActive = false;
+                decisionCooldown = 35 + random.nextInt(40);
+            } else if (++caveDetourTicks > 800) {
+                caveDetourActive = false;
+                calculatingTicks = 1;
+                releaseKeys();
+                return;
+            } else if (isCaveAhead(caveDetourDirection) || score(caveDetourDirection) < 0) {
+                caveDetourDirection = chooseCaveDetour(caveForwardDirection);
+            }
+            direction = caveDetourDirection;
+        } else if (routeGraceTicks == 0 && isCaveAhead(direction)) {
+            caveForwardDirection = direction;
+            caveDetourDirection = chooseCaveDetour(direction);
+            caveDetourTicks = 0;
+            caveDetourActive = true;
+            direction = caveDetourDirection;
+            decisionCooldown = 40 + random.nextInt(45);
+        }
+        if (!followingRoute && caveDetourActive) {
+            // The detour owns navigation until the original corridor is safe.
+            direction = caveDetourDirection;
+        } else if (!followingRoute && initialLockTicks > 0 && isSafeGravelFreeLane(initialDirection)) {
+            --initialLockTicks;
+            direction = initialDirection;
+        } else if (!followingRoute && (--decisionCooldown <= 0 || score(direction) < 0)) {
+            int oldDirection = direction;
+            int storageDirection = navigatingStorage ? directionTowardStorage() :
+                finderTarget==null?-1:directionToward(finderTarget.getCenterX(),finderTarget.getCenterZ());
+            direction = storageDirection >= 0 && isSafeGravelFreeLane(storageDirection) ? storageDirection : chooseHumanDirection();
+            // Commit to the selected corridor for several seconds. Hazards still
+            // interrupt immediately, but ordinary ticks cannot create bot-like zigzags.
+            decisionCooldown = 80 + random.nextInt(141);
+            if (direction != oldDirection) {
+                turnVelocity = 0.18f + random.nextFloat() * 0.55f;
+                reportTurn(oldDirection, direction, navigatingStorage ? "toward storage" : "to avoid a hazard");
+            }
+        }
+        if(!followingRoute){updateProjectedRoute();committedStep=nextRouteStep();}
+        BlockPos nextStep=followingRoute?committedStep:null;
+        boolean plannedClimb=nextStep!=null&&nextStep.getY()==mc.player.getBlockY()+1;
+        boolean plannedDescent=nextStep!=null&&nextStep.getY()==mc.player.getBlockY()-1;
+        // This server tool breaks the surrounding 3x3 from one center hit.
+        // The old saved 1x1 mode made the camera alternate head/foot targets.
+        boolean centerOnly3x3=true;
+        if(nextStep!=null){int dx=nextStep.getX()-mc.player.getBlockX(),dz=nextStep.getZ()-mc.player.getBlockZ();
+            if(Math.abs(dx)+Math.abs(dz)==1)direction=dx>0?3:dx<0?1:dz>0?0:2;
+        }
+        if(plannedClimb||plannedDescent||centerOnly3x3){blockRotateActive=false;sideMiningActive=false;sideMiningTicks=0;}
+        if (--habitCooldown <= 0) {
+            habitCooldown = 180 + random.nextInt(1300);
+        }
+        if (pearlGlitch.getValue() && --pearlV1ScheduleTicks <= 0) {
+            pearlV1ScheduleTicks = nextPearlV1Interval();
+            pearlV1ThrowRight = random.nextBoolean();
+            if (beginPearl()) return;
+        }
+        if (!blockRotate.getValue()) blockRotateActive = false;
+        if (!centerOnly3x3 && !followingRoute && !plannedClimb && !plannedDescent && !blockRotateActive && blockRotate.getValue() && --blockRotateCooldown <= 0 && random.nextInt(5) == 0) {
+            blockRotateActive = true; blockRotateStage = 0; blockRotateStageTicks = 0;
+            behaviorTarget = null;
+        }
+        if (caveDetourActive) {
+            blockRotateActive = false;
+            sideMiningActive = false;
+            sideMiningTicks = 0;
+        } else if (blockRotateActive) {
+            sideMiningActive = false;
+            sideMiningTicks = 0;
+        } else if (sideMiningActive) {
+            if (--sideMiningTicks <= 0) {
+                sideMiningActive = false;
+                sideMiningDecisionTicks = 80 + random.nextInt(161);
+                behaviorTarget = null;
+            }
+        } else if (!centerOnly3x3 && !followingRoute && !plannedClimb && !plannedDescent && --sideMiningDecisionTicks <= 0) {
+            // At each randomized decision, there is a 40% chance to inspect/mine
+            // one side. Left and right are selected with equal probability.
+            sideMiningDecisionTicks = 80 + random.nextInt(161);
+            if (random.nextInt(100) < 40) {
+                sideMiningActive = true;
+                sideMiningTicks = 18 + random.nextInt(33);
+                sideMiningDirection = (direction + (random.nextBoolean() ? 3 : 1)) & 3;
+                behaviorTarget = null;
+            }
+        }
+        int miningDirection = blockRotateActive
+                ? ((blockRotateStage & 1) == 0 ? (direction + 3) & 3 : (direction + 1) & 3)
+                : sideMiningActive ? sideMiningDirection : direction;
+        BlockPos lowerTarget = blockInDirection(miningDirection, 1, false);
+        BlockPos upperTarget = blockInDirection(miningDirection, 1, true);
+        boolean lowerClear = mc.world.getBlockState(lowerTarget).isAir();
+        boolean upperClear = mc.world.getBlockState(upperTarget).isAir();
+        BlockPos climbUpper=upperTarget.up();
+        BlockPos descentCenter=blockInDirection(miningDirection,2,false).down();
+        boolean descentFloorClear=plannedDescent&&mc.world.getBlockState(nextStep).isAir();
+        BlockPos target = plannedClimb ? (mc.world.getBlockState(climbUpper).isAir() ? upperTarget : climbUpper)
+                : plannedDescent ? (!upperClear ? upperTarget : !lowerClear ? lowerTarget : descentCenter)
+                : centerOnly3x3 ? upperTarget
+                : (upperClear ? lowerTarget : upperTarget);
+        boolean clear = plannedClimb ? upperClear && mc.world.getBlockState(climbUpper).isAir()
+                : plannedDescent ? upperClear && lowerClear && descentFloorClear
+                : lowerClear && upperClear;
+        if(!clear&&exposedFluidAt(target)){
+            // Breaking this face would expose a fluid pocket. Stop the click
+            // immediately and search for a side or height approach instead.
+            projectedRoute=List.of();
+            direction=bestDifferentDirection(direction);
+            releaseKeys();
+            return;
+        }
+        if (centerOnly3x3) {
+            sweepCurrentBlock = false;
+            miningSweepOffset = 0.0f;
+        } else if (sweepCurrentBlock && leftToRightMining.getValue()) {
+            miningSweepOffset = Math.min(3.6f, miningSweepOffset + 0.10f + random.nextFloat() * 0.22f);
+        } else {
+            miningSweepOffset *= 0.72f;
+        }
+        float targetYaw = yawToBlock(target) + miningSweepOffset;
+        // The 3x3 tool breaks the surrounding blocks from a center hit. Keep
+        // level tunneling truly horizontal; never pitch down to clear its edge.
+        float targetPitch = centerOnly3x3 && !plannedClimb && !plannedDescent
+                ? 0.0f
+                : plannedDescent && target.equals(descentCenter)
+                    ? pitchToBlockTop(target) : pitchToBlock(target);
+        frameTurn.target(targetYaw, targetPitch,
+                Math.min(4f,turnSpeed.getValue()));
+        // Gravel remains a penalized route, but if the planner selected it over
+        // lava or an open cave, mine it instead of repeatedly changing lanes.
+        if (blockRotateActive && (clear || ++blockRotateStageTicks >= 120)) {
+            ++blockRotateStage;
+            blockRotateStageTicks = 0;
+            behaviorTarget = null;
+            if (blockRotateStage >= 4) {
+                blockRotateActive = false;
+                blockRotateCooldown = 500 + random.nextInt(1800);
+            }
+            releaseKeys();
+            return;
+        }
+        if (behaviorTarget == null || !behaviorTarget.equals(target)) {
+            behaviorTarget = target.toImmutable();
+            waitForCurrentBlock = !centerOnly3x3 && humanizedMining.getValue() && random.nextInt(100) < 19;
+            sweepCurrentBlock = !centerOnly3x3 && leftToRightMining.getValue() && random.nextInt(100) < 34;
+            miningSweepOffset = sweepCurrentBlock ? -3.6f - random.nextFloat() * 0.8f : 0.0f;
+            if (!centerOnly3x3 && humanizedMining.getValue() && random.nextInt(100) < 13) {
+                wallPushTicks = 4 + random.nextInt(16);
+                pushLeft = random.nextBoolean();
+            }
+        }
+        // Never sneak. Sprint stays enabled, and most blocks are mined while
+        // pushing forward; Humanized Mining occasionally waits for one block.
+        mc.options.sneakKey.setPressed(false);
+        boolean moveForward = (!plannedClimb && !plannedDescent) || clear;
+        if (plannedClimb) PvpInputManager.holdKey(JUMP_INPUT_OWNER, mc.options.jumpKey);
+        else PvpInputManager.release(JUMP_INPUT_OWNER);
+        if (moveForward) PvpInputManager.holdKey(MOVE_INPUT_OWNER, mc.options.forwardKey);
+        else PvpInputManager.release(MOVE_INPUT_OWNER);
+        mc.options.jumpKey.setPressed(plannedClimb);
+        forceForwardInput = false;
+        mc.options.sprintKey.setPressed(true);
+        mc.player.setSprinting(true);
+        mc.options.forwardKey.setPressed(moveForward);
+        BlockHitResult vanillaHit = currentLookBlock();
+        boolean hasVanillaBlockTarget = vanillaHit != null
+                && !mc.world.getBlockState(vanillaHit.getBlockPos()).isAir()
+                && vanillaHit.getBlockPos().equals(target);
+        boolean facingCenter = Math.abs(wrapDegrees(targetYaw - mc.player.getYaw())) < 7.0f
+                && Math.abs(targetPitch - mc.player.getPitch()) < 7.0f;
+        boolean holdAttack = facingCenter && !mc.world.getBlockState(target).isAir()
+                && (vanillaHit == null || vanillaHit.getBlockPos().equals(target));
+        if (!clear || hasVanillaBlockTarget) {
+            if (holdAttack) {
+                PvpInputManager.holdMouse(MINING_INPUT_OWNER, PvpInputManager.MouseButton.ATTACK);
+            } else {
+                PvpInputManager.release(MINING_INPUT_OWNER);
+            }
+            mc.options.attackKey.setPressed(holdAttack);
+            if (!hasVanillaBlockTarget) {
+                float yawError = Math.abs(wrapDegrees(targetYaw - mc.player.getYaw()));
+                float pitchError = Math.abs(targetPitch - mc.player.getPitch());
+                if (yawError < 8.0f && pitchError < 8.0f) ++noMiningTicks;
+                else noMiningTicks = 0;
+                sameBlockMiningTicks = 0; watchedMiningBlock = null;
+            } else {
+                noMiningTicks = 0;
+                BlockPos lookedAt = vanillaHit.getBlockPos();
+                if (watchedMiningBlock != null && watchedMiningBlock.equals(lookedAt)) ++sameBlockMiningTicks;
+                else { watchedMiningBlock = lookedAt.toImmutable(); sameBlockMiningTicks = 0; }
+            }
+            if (noMiningTicks >= 20 || sameBlockMiningTicks >= 200) {
+                recoverFromMiningFailure();
+                return;
+            }
+        } else {
+            PvpInputManager.release(MINING_INPUT_OWNER);
+            mc.interactionManager.cancelBlockBreaking();
+            mc.options.attackKey.setPressed(false);
+            mc.options.forwardKey.setPressed(moveForward);
+            noMiningTicks = sameBlockMiningTicks = 0; watchedMiningBlock = null;
+            sweepCurrentBlock = false; miningSweepOffset = 0.0f;
+        }
+        boolean drift = !centerOnly3x3 && wallDrift.getValue() && humanizedMining.getValue() && (wallPushTicks > 0 || random.nextInt(220) == 0);
+        if (wallPushTicks > 0) --wallPushTicks;
+        mc.options.leftKey.setPressed(drift && pushLeft);
+        mc.options.rightKey.setPressed(drift && !pushLeft);
+        mc.options.forwardKey.setPressed(moveForward);
+        mc.options.sprintKey.setPressed(true);
+        mc.player.setSprinting(true);
+    }
+
+    private boolean beginSupplyRestock() {
+        if(restockCooldown>0)return false;
+        int food = supplyAuction.count(Items.GOLDEN_CARROT);
+        int xp = supplyAuction.count(Items.EXPERIENCE_BOTTLE);
+        int pearls = supplyAuction.count(Items.ENDER_PEARL);
+        int totems = totemCount();
+        java.util.LinkedHashMap<net.minecraft.item.Item,Integer> needs = new java.util.LinkedHashMap<>();
+        if (food < 16) needs.put(Items.GOLDEN_CARROT, 64 - food);
+        if (autoMend.getValue() && xp < 16) needs.put(Items.EXPERIENCE_BOTTLE, 64 - xp);
+        if ((pearlGlitch.getValue() || pearlGlitchV2.getValue()) && pearls < 4) needs.put(Items.ENDER_PEARL, 16 - pearls);
+        if (totems < 3) needs.put(Items.TOTEM_OF_UNDYING, 8 - totems);
+        if (needs.isEmpty()) return false;
+        releaseKeys();
+        supplyAuction.beginAutomatic(needs, 40, 30);
+        // Rank listings by the number of still-useful units they cover. This
+        // makes a reasonably priced stack beat an apparently cheap singleton,
+        // while AuctionSession keeps any surplus for the rest of the run.
+        supplyAuction.valueAgainstPlan(needs);
+        status("Restocking food, totems, and enabled route supplies.");
+        return true;
+    }
+
+    private int totemCount(){
+        if(mc.player==null)return 0;
+        int total=mc.player.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)
+                ?mc.player.getOffHandStack().getCount():0;
+        for(int slot=0;slot<36;slot++){
+            ItemStack stack=mc.player.getInventory().getStack(slot);
+            if(stack.isOf(Items.TOTEM_OF_UNDYING))total+=stack.getCount();
+        }
+        return total;
+    }
+
+    private boolean equipTotem(){
+        if(mc.player.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING))return false;
+        if(totemEquipCooldown>0)return false;
+        for(int slot=0;slot<36;slot++){
+            if(!mc.player.getInventory().getStack(slot).isOf(Items.TOTEM_OF_UNDYING))continue;
+            releaseKeys();
+            int handlerSlot=slot<9?slot+36:slot;
+            mc.interactionManager.clickSlot(mc.player.playerScreenHandler.syncId,handlerSlot,40,
+                    SlotActionType.SWAP,(PlayerEntity)mc.player);
+            totemEquipCooldown=8;
+            return true;
+        }
+        return false;
+    }
+
+    private boolean emergencyDisconnect(){
+        float effectiveHealth=mc.player.getHealth()+mc.player.getAbsorptionAmount();
+        boolean noTotem=totemCount()==0;
+        boolean trapped=false;
+        if(pearlLandingWatchTicks>0){
+            pearlLandingWatchTicks--;
+            BlockPos feet=mc.player.getBlockPos();
+            trapped=mc.world.getBlockState(feet).isSolidBlock(mc.world,feet)
+                    ||mc.world.getBlockState(feet.up()).isSolidBlock(mc.world,feet.up());
+        }
+        if(effectiveHealth>8.0f&&(!noTotem||effectiveHealth>12.0f)
+                &&!mc.player.isInLava()&&!trapped)return false;
+        releaseKeys();found=true;
+        String reason=trapped?"unsafe pearl landing":mc.player.isInLava()?"lava hazard":"critical health";
+        BlockPos p=mc.player.getBlockPos();
+        ClientModuleTools.disconnect("Tunnel Base Finder: "+reason+" at X: "+p.getX()+" Y: "+p.getY()+" Z: "+p.getZ());
+        return true;
+    }
+
+    private boolean handleHunger() {
+        if (mc.player.getHungerManager().getFoodLevel() >= 14) {
+            if (eating) restoreFood();
+            return false;
+        }
+        if(eatRetryCooldown>0)return false;
+        if (!eating) {
+            int slot = findFood();
+            if (slot < 0) return false;
+            savedFoodSlot = mc.player.getInventory().getSelectedSlot();
+            foodInventorySlot = slot;
+            if (slot >= 9) swapInventoryWithHotbar(slot, savedFoodSlot);
+            else InventoryUtils.setSelectedSlot(slot);
+            if (slot >= 9) InventoryUtils.setSelectedSlot(savedFoodSlot);
+            eating = true;
+            eatingTicks=0;
+        }
+        if(++eatingTicks>80){restoreFood();eatRetryCooldown=100;return false;}
+        releaseKeys();
+        PvpInputManager.holdMouse(MINING_INPUT_OWNER + "-food", PvpInputManager.MouseButton.USE);
+        return true;
+    }
+
+    private int findFood() {
+        for (int i=0;i<36;i++) {
+            ItemStack stack=mc.player.getInventory().getStack(i);
+            if (!stack.isEmpty() && stack.getComponents().contains(DataComponentTypes.FOOD)) return i;
+        }
+        return -1;
+    }
+
+    private void restoreFood() {
+        PvpInputManager.release(MINING_INPUT_OWNER + "-food");
+        if (!eating || mc.player == null || mc.interactionManager == null) { eating=false; return; }
+        if (foodInventorySlot >= 9 && savedFoodSlot >= 0) swapInventoryWithHotbar(foodInventorySlot, savedFoodSlot);
+        if (savedFoodSlot >= 0) InventoryUtils.setSelectedSlot(savedFoodSlot);
+        savedFoodSlot=foodInventorySlot=-1; eating=false;eatingTicks=0;
+    }
+
+    public static void onAuctionMessage(Text text, boolean overlay) {
+        if (overlay || frameInstance == null || !frameInstance.isEnabled()) return;
+        frameInstance.supplyAuction.serverMessage(text.getString());
+    }
+
+    private void updateStuckDetector() {
+        // Standing still is expected while vanilla is actively breaking a block.
+        // Never interpret normal mining progress as a navigation lockup.
+        if (mc.options.attackKey.isPressed()) {
+            stuckTicks = 0;
+            lastX = mc.player.getX(); lastZ = mc.player.getZ();
+            return;
+        }
+        double x = mc.player.getX(), z = mc.player.getZ();
+        double dx = x - lastX, dz = z - lastZ;
+        if (dx * dx + dz * dz < 0.0009) ++stuckTicks; else stuckTicks = Math.max(0, stuckTicks - 6);
+        lastX = x; lastZ = z;
+    }
+
+    private int bestDifferentDirection(int oldDirection) {
+        int best = (oldDirection + 1) & 3, bestScore = Integer.MIN_VALUE;
+        for (int d = 0; d < 4; d++) {
+            if (d == oldDirection || d == ((oldDirection + 2) & 3)) continue;
+            if(!isSafeGravelFreeLane(d))continue;
+            int value = score(d);
+            if (value > bestScore) { bestScore = value; best = d; }
+        }
+        return bestScore==Integer.MIN_VALUE?oldDirection:best;
+    }
+
+    private void recoverFromMiningFailure() {
+        int oldDirection = direction;
+        direction = bestDifferentDirection(oldDirection);
+        if (direction == oldDirection) direction = (oldDirection + (random.nextBoolean() ? 1 : 3)) & 3;
+        decisionCooldown = 80 + random.nextInt(81);
+        routeGraceTicks = 60 + random.nextInt(61);
+        turnVelocity = 0.2f + random.nextFloat() * 0.5f;
+        behaviorTarget = watchedMiningBlock = null;
+        noMiningTicks = sameBlockMiningTicks = stuckTicks = 0;
+        releaseKeys();
+    }
+
+    private int bestNonGravelDirection(int oldDirection) {
+        int best = oldDirection, bestScore = Integer.MIN_VALUE;
+        for (int d = 0; d < 4; d++) {
+            if (!isSafeGravelFreeLane(d)) continue;
+            int value = score(d) + (d == oldDirection ? -100 : 0);
+            if (value > bestScore) { bestScore = value; best = d; }
+        }
+        return bestScore == Integer.MIN_VALUE ? bestDifferentDirection(oldDirection) : best;
+    }
+
+    /** Picks a side corridor rather than stopping at a cave, then keeps that
+     * direction until the original forward tunnel becomes safe again. */
+    private int chooseCaveDetour(int forward) {
+        int left = (forward + 3) & 3;
+        int right = (forward + 1) & 3;
+        int best = left;
+        int bestScore = Integer.MIN_VALUE;
+        for (int candidate : new int[] {left, right}) {
+            if (isCaveAhead(candidate) || score(candidate) < 0) continue;
+            int value = score(candidate);
+            BlockPos next = blockInDirection(candidate, 1, false);
+            if (isGravel(next)) value -= 1200;
+            if (value > bestScore) { bestScore = value; best = candidate; }
+        }
+        return bestScore == Integer.MIN_VALUE ? smartestEscapeDirection() : best;
+    }
+
+    private int smartestEscapeDirection() {
+        int best = direction, bestScore = Integer.MIN_VALUE;
+        for (int d = 0; d < 4; d++) {
+            int value = score(d);
+            if (value <= -10000) continue;
+            BlockPos first = blockInDirection(d, 1, false);
+            BlockPos second = blockInDirection(d, 2, false);
+            if (mc.world.getBlockState(first).isAir()) value += 90;
+            if (mc.world.getBlockState(second).isAir()) value += 35;
+            if (d == direction) value += stuckTicks > 20 ? -80 : 12;
+            if (isGravel(first) || isGravel(second)) value -= 1200;
+            if (navigatingStorage) {
+                int[] v = DIRS[d];
+                int px = mc.player.getBlockX(), pz = mc.player.getBlockZ();
+                int before = Math.abs(storageTargetX - px) + Math.abs(storageTargetZ - pz);
+                int after = Math.abs(storageTargetX - (px + v[0])) + Math.abs(storageTargetZ - (pz + v[1]));
+                value += after < before ? 260 : -190;
+            }
+            if (value > bestScore) { bestScore = value; best = d; }
+        }
+        return best;
+    }
+
+    private boolean isCaveAhead(int d) {
+        BlockPos p = mc.player.getBlockPos(); int[] v = DIRS[d]; int open = 0;
+        for (int n = 1; n <= Math.min(5, hazardRange.getValue()); n++) {
+            for (int side = -2; side <= 2; side++) for (int up = -1; up <= 3; up++) {
+                BlockPos q = new BlockPos(p.getX() + v[0] * n + v[1] * side,
+                    p.getY() + up, p.getZ() + v[1] * n - v[0] * side);
+                var state = mc.world.getBlockState(q);
+                if (state.getBlock() == Blocks.LAVA || !state.getFluidState().isEmpty()) {
+                    BlockPos below = new BlockPos(q.getX(), q.getY() - 1, q.getZ());
+                    boolean exposedToTunnel = up <= 1 || mc.world.getBlockState(below).isAir()
+                            || !mc.world.getBlockState(below).getFluidState().isEmpty();
+                    if (exposedToTunnel) return true;
+                    continue;
+                }
+                if (state.isAir()) ++open;
+            }
+        }
+        return open >= 24;
+    }
+
+    private int directionTowardStorage() {
+        int dx = storageTargetX - mc.player.getBlockX();
+        int dz = storageTargetZ - mc.player.getBlockZ();
+        if (Math.abs(dx) > Math.abs(dz)) return dx >= 0 ? 3 : 1;
+        return dz >= 0 ? 0 : 2;
+    }
+
+    private int directionToward(double targetX, double targetZ) {
+        double dx = targetX - mc.player.getX();
+        double dz = targetZ - mc.player.getZ();
+        if (Math.abs(dx) > Math.abs(dz)) return dx >= 0.0 ? 3 : 1;
+        return dz >= 0.0 ? 0 : 2;
+    }
+
+    private BlockPos blockInDirection(int d, int distance, boolean head) {
+        BlockPos p = mc.player.getBlockPos(); int[] v = DIRS[d];
+        return new BlockPos(p.getX() + v[0] * distance, p.getY() + (head ? 1 : 0), p.getZ() + v[1] * distance);
+    }
+
+    private float pitchToBlock(BlockPos target) {
+        Vec3d aim = Vec3d.ofCenter(target);
+        Vec3d offset = aim.subtract(mc.player.getEyePos());
+        return (float)-Math.toDegrees(Math.atan2(offset.y, Math.hypot(offset.x, offset.z)));
+    }
+
+    private float pitchToBlockTop(BlockPos target){
+        double dx=target.getX()+0.5-mc.player.getX();
+        double dy=target.getY()+1.01-mc.player.getEyeY();
+        double dz=target.getZ()+0.5-mc.player.getZ();
+        return (float)-Math.toDegrees(Math.atan2(dy,Math.sqrt(dx*dx+dz*dz)));
+    }
+
+    private float yawToBlock(BlockPos target) {
+        double dx=target.getX()+0.5-mc.player.getX();
+        double dz=target.getZ()+0.5-mc.player.getZ();
+        return (float)Math.toDegrees(Math.atan2(-dx,dz));
+    }
+
+    private Direction miningFace(int miningDirection) {
+        return switch (miningDirection & 3) {
+            case 0 -> Direction.NORTH;
+            case 1 -> Direction.EAST;
+            case 2 -> Direction.SOUTH;
+            default -> Direction.WEST;
+        };
+    }
+
+    public static boolean shouldForceForwardInput() {
+        return forceForwardInput;
+    }
+
+    private BlockHitResult currentLookBlock() {
+        Vec3d start = mc.player.getCameraPosVec(1.0f);
+        Vec3d end = start.add(mc.player.getRotationVec(1.0f).multiply(5.0));
+        HitResult hit = mc.world.raycast(new RaycastContext(
+                start, end, RaycastContext.ShapeType.OUTLINE,
+                RaycastContext.FluidHandling.NONE, mc.player));
+        return hit instanceof BlockHitResult blockHit && hit.getType() == HitResult.Type.BLOCK
+                ? blockHit : null;
+    }
+
+    private boolean isGravel(BlockPos pos) {
+        return String.valueOf(Registries.BLOCK.getId(mc.world.getBlockState(pos).getBlock())).endsWith("gravel");
+    }
+
+    /** A mined block can release a fluid from any exposed neighboring face. */
+    private boolean exposedFluidAt(BlockPos pos){
+        if(!mc.world.getChunkManager().isChunkLoaded(pos.getX()>>4,pos.getZ()>>4))return true;
+        if(!mc.world.getBlockState(pos).getFluidState().isEmpty())return true;
+        for(Direction face:Direction.values()){
+            BlockPos neighbor=pos.offset(face);
+            if(!mc.world.getChunkManager().isChunkLoaded(neighbor.getX()>>4,neighbor.getZ()>>4))return true;
+            if(!mc.world.getBlockState(neighbor).getFluidState().isEmpty())return true;
+        }
+        return false;
+    }
+
+    /** Keep the current heading until a measured obstacle requires a detour. */
+    private int chooseHumanDirection() {
+        if (isSafeGravelFreeLane(direction)) return direction;
+        int left = (direction + 3) & 3, right = (direction + 1) & 3;
+        int first = random.nextBoolean() ? left : right;
+        if (isSafeGravelFreeLane(first)) return first;
+        int second = first == left ? right : left;
+        return isSafeGravelFreeLane(second) ? second : safestDirection();
+    }
+
+    private boolean shouldMend() {
+        ItemStack pick = mc.player.getMainHandStack();
+        if (!isPickaxe(pick) || pick.getMaxDamage() <= 0) return false;
+        int remainingDurability = pick.getMaxDamage() - pick.getDamage();
+        return remainingDurability <= Math.max(1, (int) Math.ceil(pick.getMaxDamage() * 0.01));
+    }
+
+    private boolean beginMending() {
+        int xp = findInventoryItem("experience_bottle");
+        if (xp < 0) return false;
+        releaseKeys();
+        savedPickaxeSlot = mc.player.getInventory().getSelectedSlot();
+        savedXpSlot = xp;
+        swapWithOffhand(savedPickaxeSlot);
+        if (xp >= 9) swapInventoryWithHotbar(xp, savedPickaxeSlot);
+        else InventoryUtils.setSelectedSlot(xp);
+        if (xp >= 9) InventoryUtils.setSelectedSlot(savedPickaxeSlot);
+        mending = true;
+        actionDelay = 2 + random.nextInt(8);
+        return true;
+    }
+
+    private void tickMending() {
+        releaseKeys();
+        ItemStack pick = mc.player.getOffHandStack();
+        if (!isPickaxe(pick) || pick.getDamage() <= 0 || findInventoryItem("experience_bottle") < 0) {
+            restoreHeldItems();
+            return;
+        }
+        if (actionDelay-- > 0) return;
+        mc.player.setPitch(82.0f + (random.nextFloat() - 0.5f) * 7.0f);
+        mc.interactionManager.interactItem((PlayerEntity)mc.player, Hand.MAIN_HAND);
+        mc.player.swingHand(Hand.MAIN_HAND);
+        actionDelay = random.nextInt(14) == 0 ? 9 + random.nextInt(24) : 2 + random.nextInt(8);
+    }
+
+    private boolean beginPearl() {
+        int slot = findInventoryItem("ender_pearl");
+        if (slot < 0) return false;
+        float cornerOffset=39.0f+random.nextFloat()*5.0f;
+        float cornerYaw=direction*90.0f+(pearlV1ThrowRight?cornerOffset:-cornerOffset);
+        if(safePearlThrow(cornerYaw,-36.0f)){pearlAimYaw=cornerYaw;pearlAimPitch=-36.0f;}
+        else if(safePearlThrow(direction*90.0f,4.0f)){
+            pearlAimYaw=direction*90.0f;pearlAimPitch=4.0f;
+        }else return false;
+        releaseKeys(); pearlSlot = slot;
+        int hotbar = mc.player.getInventory().getSelectedSlot();
+        savedPickaxeSlot = hotbar;
+        if (slot >= 9) swapInventoryWithHotbar(slot, hotbar); else InventoryUtils.setSelectedSlot(slot);
+        if (slot >= 9) InventoryUtils.setSelectedSlot(hotbar);
+        pearlAction = true; actionDelay = 4 + random.nextInt(15);
+        status("Preparing the scheduled one-minute pearl.");
+        return true;
+    }
+
+    private boolean beginPearlV2() {
+        int slot = findHotbarItem("ender_pearl");
+        if (slot < 0) return false;
+        float diagonalYaw=direction*90.0f+45.0f;
+        if(safePearlThrow(diagonalYaw,-38.0f)){pearlAimYaw=diagonalYaw;pearlAimPitch=-38.0f;}
+        else if(safePearlThrow(direction*90.0f,4.0f)){
+            pearlAimYaw=direction*90.0f;pearlAimPitch=4.0f;
+        }else return false;
+        releaseKeys();
+        savedPickaxeSlot = mc.player.getInventory().getSelectedSlot();
+        pearlSlot = slot;
+        InventoryUtils.setSelectedSlot(slot);
+        pearlV2Action = true;
+        pearlV2AimTicks = 14;
+        status("Preparing Pearl Glitch V2.");
+        return true;
+    }
+
+    private void tickPearlV2() {
+        releaseKeys();
+        float yawDelta = wrapDegrees(pearlAimYaw - mc.player.getYaw());
+        mc.player.setYaw(mc.player.getYaw() + yawDelta * 0.16f);
+        mc.player.setPitch(mc.player.getPitch() + (pearlAimPitch - mc.player.getPitch()) * 0.16f);
+        if (--pearlV2AimTicks > 0) return;
+        if(!safePearlThrow(pearlAimYaw,pearlAimPitch)){restoreHeldItems();return;}
+        mc.interactionManager.interactItem((PlayerEntity)mc.player, Hand.MAIN_HAND);
+        mc.player.swingHand(Hand.MAIN_HAND);
+        pearlLandingWatchTicks=80;
+        restoreHeldItems();
+        pauseTicks = 6;
+        decisionCooldown = Math.max(decisionCooldown, 30);
+        behaviorTarget = null;
+    }
+
+    private void tickPearl() {
+        releaseKeys();
+        if (actionDelay-- > 0) {
+            mc.player.setYaw(mc.player.getYaw() + wrapDegrees(pearlAimYaw - mc.player.getYaw()) * 0.14f);
+            mc.player.setPitch(mc.player.getPitch() + (pearlAimPitch - mc.player.getPitch()) * 0.14f);
+            return;
+        }
+        if(!safePearlThrow(pearlAimYaw,pearlAimPitch)){restoreHeldItems();return;}
+        mc.interactionManager.interactItem((PlayerEntity)mc.player, Hand.MAIN_HAND);
+        mc.player.swingHand(Hand.MAIN_HAND);
+        pearlLandingWatchTicks=80;
+        restoreHeldItems();
+        // Do not path back to the pre-throw coordinate. A successful pearl may
+        // put that point behind a wall or across a cave, which used to trap the
+        // navigator in a return loop. Re-evaluate the lane from the landing.
+        returningFromPearl = false;
+        behaviorTarget = null;
+        caveDetourActive = false;
+        routeGraceTicks = 80;
+        decisionCooldown = 0;
+        pauseTicks = 5 + random.nextInt(8);
+    }
+
+    /** Refuse blind wall/corner pearls unless the visible corridor and landing lane are clear. */
+    private boolean safePearlThrow(float yaw,float pitch){
+        if(mc.player==null||mc.world==null)return false;
+        double yawRadians=Math.toRadians(yaw),pitchRadians=Math.toRadians(pitch);
+        double horizontal=Math.cos(pitchRadians);
+        Vec3d motion=new Vec3d(-Math.sin(yawRadians)*horizontal,-Math.sin(pitchRadians),
+                Math.cos(yawRadians)*horizontal);
+        Vec3d start=mc.player.getEyePos();
+        Vec3d end=start.add(motion.multiply(16.0));
+        HitResult obstruction=mc.world.raycast(new RaycastContext(start,end,
+                RaycastContext.ShapeType.COLLIDER,RaycastContext.FluidHandling.ANY,mc.player));
+        if(obstruction.getType()!=HitResult.Type.MISS)return false;
+        int y=mc.player.getBlockY();
+        for(int distance=2;distance<=16;distance+=2){
+            Vec3d point=start.add(motion.multiply(distance));
+            BlockPos feet=BlockPos.ofFloored(point.x,y,point.z);
+            if(!mc.world.getChunkManager().isChunkLoaded(feet.getX()>>4,feet.getZ()>>4))return false;
+            BlockPos floor=feet.down(),head=feet.up();
+            if(!mc.world.getBlockState(feet).isAir()||!mc.world.getBlockState(head).isAir()
+                    ||mc.world.getBlockState(floor).isAir()
+                    ||!mc.world.getBlockState(floor).getFluidState().isEmpty())return false;
+        }
+        return true;
+    }
+
+    private void restoreHeldItems() {
+        if (mc.player == null || mc.interactionManager == null) {
+            mending = pearlAction = pearlV2Action = false;
+            return;
+        }
+        if (mending) {
+            if (savedXpSlot >= 9) swapInventoryWithHotbar(savedXpSlot, savedPickaxeSlot);
+            InventoryUtils.setSelectedSlot(savedPickaxeSlot);
+            swapWithOffhand(savedPickaxeSlot);
+        } else if (pearlAction) {
+            if (pearlSlot >= 9) swapInventoryWithHotbar(pearlSlot, savedPickaxeSlot);
+            InventoryUtils.setSelectedSlot(savedPickaxeSlot);
+        } else if (pearlV2Action) {
+            InventoryUtils.setSelectedSlot(savedPickaxeSlot);
+        }
+        mending = pearlAction = pearlV2Action = false;
+        savedPickaxeSlot = savedXpSlot = pearlSlot = -1;
+    }
+
+    private void swapWithOffhand(int hotbarSlot) {
+        mc.interactionManager.clickSlot(mc.player.playerScreenHandler.syncId, 36 + hotbarSlot, 40, SlotActionType.SWAP, (PlayerEntity)mc.player);
+    }
+
+    private void swapInventoryWithHotbar(int inventorySlot, int hotbarSlot) {
+        int handlerSlot = inventorySlot < 9 ? inventorySlot + 36 : inventorySlot;
+        mc.interactionManager.clickSlot(mc.player.playerScreenHandler.syncId, handlerSlot, hotbarSlot, SlotActionType.SWAP, (PlayerEntity)mc.player);
+    }
+
+    private int findInventoryItem(String path) {
+        for (int i = 0; i < 36; i++) {
+            ItemStack stack = mc.player.getInventory().getStack(i);
+            if (!stack.isEmpty() && String.valueOf(Registries.ITEM.getId(stack.getItem())).endsWith(path)) return i;
+        }
+        return -1;
+    }
+
+    private int findHotbarItem(String path) {
+        for (int i = 0; i < 9; i++) {
+            ItemStack stack = mc.player.getInventory().getStack(i);
+            if (!stack.isEmpty() && String.valueOf(Registries.ITEM.getId(stack.getItem())).endsWith(path)) return i;
+        }
+        return -1;
+    }
+
+    private int nextPearlV1Interval() {
+        // Roughly once per minute while actively mining (55-65 seconds).
+        return 1100 + random.nextInt(201);
+    }
+
+    private boolean isPickaxe(ItemStack stack) {
+        return stack != null && !stack.isEmpty() && String.valueOf(Registries.ITEM.getId(stack.getItem())).endsWith("_pickaxe");
+    }
+
+    private int safestDirection() {
+        int best = direction, bestScore = Integer.MIN_VALUE;
+        for (int d = 0; d < 4; d++) {
+            if (d == ((direction + 2) & 3)) continue;
+            if (!isSafeGravelFreeLane(d)) continue;
+            int s = score(d) + (d == direction ? 5 : 0) + random.nextInt(3);
+            if (s > bestScore) { bestScore = s; best = d; }
+        }
+        return best;
+    }
+
+    private int score(int d) {
+        BlockPos p = mc.player.getBlockPos();
+        int[] v = DIRS[d]; int score = 0; int air = 0;
+        for (int n = 1; n <= hazardRange.getValue(); n++) {
+            for (int side = -1; side <= 1; side++) for (int up = -1; up <= 2; up++) {
+                int x = p.getX() + v[0] * n + v[1] * side;
+                int z = p.getZ() + v[1] * n - v[0] * side;
+                BlockPos q = new BlockPos(x, p.getY() + up, z);
+                var state = mc.world.getBlockState(q);
+                if (state.getBlock() == Blocks.LAVA || !state.getFluidState().isEmpty()) {
+                    BlockPos below = new BlockPos(q.getX(), q.getY() - 1, q.getZ());
+                    boolean exposedToTunnel = up <= 1 || mc.world.getBlockState(below).isAir()
+                            || !mc.world.getBlockState(below).getFluidState().isEmpty();
+                    if (exposedToTunnel) return -10000;
+                    score += 2;
+                    continue;
+                }
+                if (String.valueOf(Registries.BLOCK.getId(state.getBlock())).endsWith("gravel")) score -= 90;
+                if (state.isAir()) air++; else score++;
+            }
+        }
+        if (air > hazardRange.getValue() * 5) score -= air * 3; // large cave/open drop
+        BlockPos floor = new BlockPos(p.getX() + v[0], p.getY() - 1, p.getZ() + v[1]);
+        if (mc.world.getBlockState(floor).isAir()) score -= 200;
+        return score;
+    }
+
+    private BlockPos frontBlock(int distance, boolean head) {
+        BlockPos p = mc.player.getBlockPos(); int[] v = DIRS[direction];
+        return new BlockPos(p.getX() + v[0] * distance, p.getY() + (head ? 1 : 0), p.getZ() + v[1] * distance);
+    }
+
+    private void updateFinderTarget(){
+        if(!mineFinderAreas.getValue()||mc.player==null){finderTarget=null;return;}
+        ChunkPos here=mc.player.getChunkPos();ChunkPos best=null;int distance=Integer.MAX_VALUE;
+        for(var module:ModuleManager.INSTANCE.getModules()){
+            if(!(module instanceof ChunkSearchProvider provider)||!module.isEnabled()||!finderSources.contains(module.getName()))continue;
+            for(ChunkPos pos:provider.searchChunks()){
+                int d=Math.abs(pos.x-here.x)+Math.abs(pos.z-here.z);
+                if(d<distance&&d>0){distance=d;best=pos;}
+            }
+        }
+        finderTarget=best;
+    }
+
+    private void foundBase(BlockPos pos){
+        found=true;releaseKeys();supplyAuction.cancel();
+        ClientModuleTools.disconnect("Tunnel Base Finder found base at X: "+pos.getX()+" Y: "+pos.getY()+" Z: "+pos.getZ());
+    }
+
+    private void scanStorage() {
+        if(storageScanCooldown-->0)return;
+        storageScanCooldown=20;
+        ChunkPos center=mc.player.getChunkPos();int view=ClientModuleTools.viewDistanceChunks();
+        Map<ChunkPos,List<BlockPos>> storages=new HashMap<>();
+        for(int cx=center.x-view;cx<=center.x+view;cx++)for(int cz=center.z-view;cz<=center.z+view;cz++){
+            WorldChunk chunk=mc.world.getChunkManager().getWorldChunk(cx,cz,false);if(chunk==null)continue;
+            for(BlockEntity be:chunk.getBlockEntities().values()){
+                BlockPos pos=be.getPos();if(onlyUnderYZero.getValue()&&pos.getY()>=0)continue;
+                if(be instanceof MobSpawnerBlockEntity){foundBase(pos);return;}
+                if(ClientModuleTools.isStorage(be))storages.computeIfAbsent(new ChunkPos(pos),ignored->new ArrayList<>()).add(pos);
+            }
+        }
+        int best=0;ChunkPos bestCenter=null;List<BlockPos> bestPositions=List.of();
+        for(ChunkPos candidate:storages.keySet()){
+            if(scannedChunks.contains(candidate))continue;
+            List<BlockPos> nearby=new ArrayList<>();
+            for(var entry:storages.entrySet())if(Math.max(Math.abs(candidate.x-entry.getKey().x),Math.abs(candidate.z-entry.getKey().z))<=1)
+                nearby.addAll(entry.getValue());
+            if(nearby.size()>best){best=nearby.size();bestCenter=candidate;bestPositions=nearby;}
+        }
+        if(best<storageThreshold.getValue())return;
+        long x=0,y=0,z=0;for(BlockPos pos:bestPositions){x+=pos.getX();y+=pos.getY();z+=pos.getZ();}
+        BlockPos find=new BlockPos((int)(x/best),(int)(y/best),(int)(z/best));
+        int raid=estimateRaidChance(find);
+        ClientModuleTools.chat("Tunnel Base Finder","Storage cluster at X: "+find.getX()+" Y: "+find.getY()+" Z: "+find.getZ()
+                +" | estimated raid chance "+raid+"% (visible damage clues, not certainty)");
+        if(raid>maxRaidChance.getValue()){
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)
+                scannedChunks.add(new ChunkPos(bestCenter.x+dx,bestCenter.z+dz));
+            status("Skipping this cluster: estimated raid chance exceeds "+maxRaidChance.getValue()+"%.");
+            return;
+        }
+        foundBase(find);
+    }
+
+    private int estimateRaidChance(BlockPos center){
+        int core=0,coreOpen=0,ring=0,ringOpen=0,flowing=0,exposedStorage=0;
+        for(int dx=-20;dx<=20;dx+=2)for(int dz=-20;dz<=20;dz+=2)for(int dy=-6;dy<=6;dy+=2){
+            BlockPos p=center.add(dx,dy,dz);
+            if(!mc.world.getChunkManager().isChunkLoaded(p.getX()>>4,p.getZ()>>4))continue;
+            var state=mc.world.getBlockState(p);
+            boolean near=Math.max(Math.abs(dx),Math.abs(dz))<=10;
+            boolean open=state.isAir()||!state.getFluidState().isEmpty();
+            if(near){core++;if(open)coreOpen++;if(!state.getFluidState().isEmpty()&&!state.getFluidState().isStill())flowing++;}
+            else{ring++;if(open)ringOpen++;}
+        }
+        if(core<60||ring<60)return 0;
+        double excess=coreOpen/(double)core-ringOpen/(double)ring;
+        // Open caves alone are weak evidence. Check for multiple independent
+        // damage clues near the actual storage before raising the estimate.
+        for(int dx=-6;dx<=6;dx+=2)for(int dz=-6;dz<=6;dz+=2){
+            BlockPos p=center.add(dx,0,dz);
+            if(!mc.world.getChunkManager().isChunkLoaded(p.getX()>>4,p.getZ()>>4))continue;
+            if(mc.world.getBlockState(p).isAir()&&mc.world.getBlockState(p.down()).isAir()
+                    &&mc.world.getBlockState(p.up()).isAir())exposedStorage++;
+        }
+        int clues=(excess>.12?1:0)+(flowing>=3?1:0)+(exposedStorage>=8?1:0);
+        if(clues<2)return Math.min(20,(int)Math.round(Math.max(0,excess)*45));
+        return Math.max(0,Math.min(90,(int)Math.round(Math.max(0,excess)*85
+                +Math.min(25,flowing*3)+Math.min(20,exposedStorage))));
+    }
+
+    /** A one-block, cached warning map of visible loaded terrain, never a claim
+     * about blocks hidden by the server or chunks outside render distance. */
+    private void updateDangerZones(){
+        if(!dangerZones.getValue()||mc.player==null||mc.world==null){dangerCells=List.of();return;}
+        ArrayList<DangerCell> cells=new ArrayList<>();
+        int px=mc.player.getBlockX(),pz=mc.player.getBlockZ(),y=mc.player.getBlockY();
+        int[] forward=DIRS[initialDirection];
+        int originX=px,originZ=pz;
+        // Include broad left/right escape lanes, while concentrating the map
+        // ahead of the direction the player chose when enabling the module.
+        for(int ahead=-6;ahead<=32;ahead++)
+            for(int side=-16;side<=16;side++){
+                int x=originX+forward[0]*ahead+forward[1]*side;
+                int z=originZ+forward[1]*ahead-forward[0]*side;
+                int severity=0;
+                {
+                    BlockPos p=new BlockPos(x,y,z);
+                    if(!mc.world.getChunkManager().isChunkLoaded(p.getX()>>4,p.getZ()>>4))continue;
+                    for(int up=0;up<=2;up++){
+                        BlockPos q=p.up(up);
+                        var state=mc.world.getBlockState(q);
+                        if(state.getBlock()==Blocks.LAVA){severity=3;break;}
+                        if(!state.getFluidState().isEmpty()||isGravel(q))severity=Math.max(severity,2);
+                        for(Direction face:Direction.values()){
+                            BlockPos neighbor=q.offset(face);
+                            if(!mc.world.getChunkManager().isChunkLoaded(neighbor.getX()>>4,neighbor.getZ()>>4))continue;
+                            var adjacent=mc.world.getBlockState(neighbor);
+                            if(adjacent.getBlock()==Blocks.LAVA){severity=3;break;}
+                            if(!adjacent.getFluidState().isEmpty())severity=Math.max(severity,2);
+                        }
+                    }
+                    if(mc.world.getBlockState(p.down()).isAir()&&mc.world.getBlockState(p).isAir())
+                        severity=Math.max(severity,2);
+                }
+                if(severity>0)cells.add(new DangerCell(x,z,severity));
+            }
+        dangerCells=List.copyOf(cells);
+    }
+
+    /** Keep the rendered route anchored to the same step that movement consumes. */
+    private void refreshProjectedRoute(){
+        if(mc.player==null||mc.world==null){projectedRoute=List.of();return;}
+        BlockPos here=mc.player.getBlockPos();
+        if(lastRouteBlock!=null&&!lastRouteBlock.equals(here)){
+            recentRouteCells.put(lastRouteBlock.toImmutable(),sessionTicks);
+            int traveled=directionTo(lastRouteBlock,here);
+            if(traveled>=0){
+                straightTravelBlocks=traveled==lastTravelDirection
+                        ?Math.min(64,straightTravelBlocks+1):1;
+                lastTravelDirection=traveled;
+            }
+            lastRouteBlock=here;
+        }
+        if(sessionTicks%40==0)recentRouteCells.entrySet().removeIf(e->sessionTicks-e.getValue()>600);
+        if(!projectedRoute.isEmpty()&&!projectedRoute.getFirst().equals(here)){
+            int reached=projectedRoute.indexOf(here);
+            projectedRoute=reached>=0&&reached<6
+                    ?List.copyOf(projectedRoute.subList(reached,projectedRoute.size())):List.of();
+        }
+        if(projectedRoute.size()<2||lastProjectedDirection!=direction||lastProjectedOrigin==null
+                ||lastProjectedOrigin.getSquaredDistance(here)>16||sessionTicks%40==0)updateProjectedRoute();
+    }
+    private BlockPos nextRouteStep(){
+        return mc.player!=null&&projectedRoute.size()>1
+                &&projectedRoute.getFirst().equals(mc.player.getBlockPos())?projectedRoute.get(1):null;
+    }
+    private static int directionTo(BlockPos from,BlockPos to){
+        int dx=to.getX()-from.getX(),dz=to.getZ()-from.getZ();
+        return Math.abs(dx)+Math.abs(dz)!=1?-1:dx>0?3:dx<0?1:dz>0?0:2;
+    }
+
+    /** Plan through currently loaded terrain; movement follows the first step. */
+    private void updateProjectedRoute(){
+        lastProjectedDirection=direction;
+        lastProjectedOrigin=mc.player==null?null:mc.player.getBlockPos();
+        if(mc.player==null||mc.world==null){projectedRoute=List.of();return;}
+        ArrayList<BlockPos> route=new ArrayList<>();BlockPos at=mc.player.getBlockPos();route.add(at);
+        int facing=direction;Set<BlockPos> visited=new HashSet<>();visited.add(at);
+        int straight=straightTravelBlocks;
+        for(int step=0;step<160;step++){
+            int best=-1,bestDy=0,bestScore=Integer.MIN_VALUE;
+            for(int d=0;d<4;d++){
+                // Never plan back across already explored ground. Side steps and
+                // climbs can bypass a hazard without losing forward progress.
+                if(d==((facing+2)&3)||d==((initialDirection+2)&3))continue;
+                int[] v=DIRS[d];
+                for(int dy:new int[]{0}){
+                    BlockPos next=at.add(v[0],dy,v[1]);
+                    if(visited.contains(next)||next.getY()<Math.min(minY.getValue(),maxY.getValue())
+                            ||next.getY()>Math.max(minY.getValue(),maxY.getValue())
+                            ||!mc.world.getChunkManager().isChunkLoaded(next.getX()>>4,next.getZ()>>4))continue;
+                    if(dy>0&&mc.world.getBlockState(next.down()).isAir())continue;
+                    // A 3x3 forward hit at foot height would remove the very
+                    // step needed for the jump. Use a higher center, or choose
+                    // another slope when that center is already open.
+                    if(dy>0&&!mc.world.getBlockState(next).isAir()
+                            &&mc.world.getBlockState(next.up()).isAir())continue;
+                    // Downward steps may mine their floor block before walking
+                    // forward into the newly opened one-block drop.
+                    if(dy<0&&mc.world.getBlockState(next.down()).isAir())continue;
+                    if(dy<0&&mc.world.getBlockState(next.add(v[0],0,v[1])).isAir())continue;
+                    int safety=routeSafety(next,d);
+                    if(safety==UNSAFE_ROUTE)continue;
+                    // Extra movement and mining time makes a level detour win
+                    // when it is shorter; climbing wins when sides are blocked.
+                    int bendCost=d==facing?0:8;
+                    int lateralOffset=Math.abs((next.getX()-routeOriginX)*DIRS[initialDirection][1]
+                            -(next.getZ()-routeOriginZ)*DIRS[initialDirection][0]);
+                    int score=safety+(d==initialDirection?55:0)+(d==facing?15:0)
+                            -bendCost-Math.min(64,lateralOffset*3)-(dy==0?0:22);
+                    if(recentRouteCells.containsKey(next))score-=180;
+                    if(finderTarget!=null)score+=
+                    (Math.abs(finderTarget.getCenterX()-at.getX())+Math.abs(finderTarget.getCenterZ()-at.getZ())
+                    -Math.abs(finderTarget.getCenterX()-next.getX())-Math.abs(finderTarget.getCenterZ()-next.getZ()))*40;
+                if(navigatingStorage)score+=
+                        (Math.abs(storageTargetX-at.getX())+Math.abs(storageTargetZ-at.getZ())
+                        -Math.abs(storageTargetX-next.getX())-Math.abs(storageTargetZ-next.getZ()))*40;
+                    if(score>bestScore){bestScore=score;best=d;bestDy=dy;}
+                }
+            }
+            if(best<0)break;
+            straight=best==facing?Math.min(64,straight+1):1;
+            facing=best;int[] v=DIRS[best];at=at.add(v[0],bestDy,v[1]);visited.add(at);route.add(at);
+        }
+        projectedRoute=List.copyOf(route);
+    }
+    private int routeSafety(BlockPos next,int d){
+        // An existing, supported two-block-high tunnel requires no breaking.
+        // Nearby water or lava only makes an unopened face dangerous to mine.
+        boolean openTunnel = mc.world.getBlockState(next).isAir()
+                && mc.world.getBlockState(next.up()).isAir()
+                && !mc.world.getBlockState(next.down()).isAir();
+        if(!openTunnel&&(exposedFluidAt(next)||exposedFluidAt(next.up())))return UNSAFE_ROUTE;
+        int[] v=DIRS[d];int score=0;
+        for(int n=0;n<=2;n++)for(int side=-2;side<=2;side++)for(int up=-1;up<=2;up++){
+            BlockPos q=next.add(v[0]*n+v[1]*side,up,v[1]*n-v[0]*side);
+            if(!mc.world.getChunkManager().isChunkLoaded(q.getX()>>4,q.getZ()>>4)){
+                if(side==0&&n==0)return UNSAFE_ROUTE;
+                continue;
+            }
+            var state=mc.world.getBlockState(q);
+            if(state.getBlock()==Blocks.LAVA||!state.getFluidState().isEmpty()){
+                if(side==0&&n==0&&up>=0&&up<=1)return UNSAFE_ROUTE;
+                score-=n==0?100:45;
+                continue;
+            }
+            if(isGravel(q)){
+                score-=side==0&&n<=1?55:12;
+            }
+            if(up==-1&&side==0&&state.isAir()){
+                if(n==0)return UNSAFE_ROUTE;
+                score-=80;
+            }
+            if(state.isAir())score--;
+        }
+        // Inspect ahead of the imminent mining face so a fluid pocket forces
+        // an earlier bend instead of being discovered only when broken open.
+        for(int n=3;n<=Math.min(8,hazardRange.getValue());n++)
+            for(int side=-1;side<=1;side++)for(int up=-1;up<=2;up++){
+                BlockPos q=next.add(v[0]*n+v[1]*side,up,v[1]*n-v[0]*side);
+                if(!mc.world.getChunkManager().isChunkLoaded(q.getX()>>4,q.getZ()>>4))continue;
+                var state=mc.world.getBlockState(q);
+                if(!state.getFluidState().isEmpty())score-=Math.max(10,80-n*8);
+                if(up==-1&&side==0&&state.isAir())score-=45;
+                if(side==0&&isGravel(q))score-=30;
+            }
+        return score;
+    }
+
+    private boolean isSafeGravelFreeLane(int d) {
+        int[] v=DIRS[d];
+        if(routeSafety(mc.player.getBlockPos().add(v[0],0,v[1]),d)==UNSAFE_ROUTE||isCaveAhead(d)||score(d)<0)return false;
+        int range = Math.min(hazardRange.getValue(), 8);
+        for (int n = 1; n <= range; n++) {
+            if (isGravel(blockInDirection(d, n, false)) || isGravel(blockInDirection(d, n, true))) return false;
+        }
+        return true;
+    }
+
+    private void reportTurn(int oldDirection, int newDirection, String reason) {
+        if (newDirection == lastReportedDirection || statusCooldown > 0) return;
+        int change = Math.floorMod(newDirection - oldDirection, 4);
+        String turn = change == 1 ? "right" : change == 3 ? "left" : "around";
+        status("Turning " + turn + " " + reason + ".");
+        lastReportedDirection = newDirection;
+    }
+
+    private void status(String message) {
+        ClientModuleTools.chat("Tunnel Base Finder", message);
+        statusCooldown = 20;
+    }
+
+    private boolean hasPlayerInCurrentChunk() {
+        ChunkPos mine = mc.player.getChunkPos();
+        for (PlayerEntity player : mc.world.getPlayers()) {
+            if (player == mc.player) continue;
+            ChunkPos other = player.getChunkPos();
+            if (other.x == mine.x && other.z == mine.z) return true;
+        }
+        return false;
+    }
+
+    @Override public void onPacketReceive(Packet<?> packet) {
+        if (!disconnectOnTotem.getValue() || mc.world == null || mc.player == null || !(packet instanceof EntityStatusS2CPacket status) || status.getStatus() != 35) return;
+        Entity entity = status.getEntity((World)mc.world);
+        if (entity != mc.player) return;
+        int beforePop=Math.max(lastKnownTotems,totemCount());
+        lastKnownTotems=Math.max(0,beforePop-1);
+        if(beforePop>1)return;
+        int x = mc.player.getBlockX(), y = mc.player.getBlockY(), z = mc.player.getBlockZ();
+        releaseKeys();found=true;
+        ClientModuleTools.disconnect("Tunnel Base Finder: last totem popped at X: " + x + " Y: " + y + " Z: " + z);
+    }
+
+    @Override public void onRender(MatrixStack matrices, float tickDelta) {
+        if(mc.player==null||found)return;
+        Camera camera=RenderUtils.getCamera();if(camera==null)return;
+        Vec3d cam=RenderUtils.getCameraPos(camera);
+        Color line=new Color(70,220,255,255);
+        var batch=RenderUtils.beginVisualBatch(matrices);
+        if(dangerZones.getValue()){
+            // Draw at the actual tunnel floor; a grid at Min Y could be dozens
+            // of blocks below the player and invisible during normal mining.
+            double y=mc.player.getBlockY()+.02-cam.y;
+            Set<Long> marked=new HashSet<>();
+            for(DangerCell cell:dangerCells)marked.add((((long)cell.x)<<32)^(cell.z&0xffffffffL));
+            for(DangerCell cell:dangerCells){
+                double x=cell.x-cam.x,z=cell.z-cam.z;
+                Color fill=cell.severity>=3?new Color(255,65,55,70):new Color(255,155,40,55);
+                Color edge=cell.severity>=3?new Color(255,75,65,210):new Color(255,180,50,170);
+                batch.renderQuad(new Vec3d(x,y,z),new Vec3d(x+1,y,z),
+                        new Vec3d(x+1,y,z+1),new Vec3d(x,y,z+1),fill);
+                batch.renderCrispScreenLine(edge,new Vec3d(x,y,z),new Vec3d(x+1,y,z),0.8f);
+                batch.renderCrispScreenLine(edge,new Vec3d(x,y,z),new Vec3d(x,y,z+1),0.8f);
+                if(!marked.contains(((((long)cell.x+1)<<32)^(cell.z&0xffffffffL))))
+                    batch.renderCrispScreenLine(edge,new Vec3d(x+1,y,z),new Vec3d(x+1,y,z+1),0.8f);
+                if(!marked.contains(((((long)cell.x)<<32)^((cell.z+1)&0xffffffffL))))
+                    batch.renderCrispScreenLine(edge,new Vec3d(x,y,z+1),new Vec3d(x+1,y,z+1),0.8f);
+            }
+        }
+        if(!routeLine.getValue()||projectedRoute.size()<2
+                ||!projectedRoute.getFirst().equals(mc.player.getBlockPos())){batch.flush();return;}
+        int start=0;
+        for(int i=2;i<=projectedRoute.size();i++){
+            boolean end=i==projectedRoute.size();
+            if(!end){BlockPos a=projectedRoute.get(i-2),b=projectedRoute.get(i-1),c=projectedRoute.get(i);
+                if(b.getX()-a.getX()==c.getX()-b.getX()
+                        &&b.getY()-a.getY()==c.getY()-b.getY()
+                        &&b.getZ()-a.getZ()==c.getZ()-b.getZ())continue;
+            }
+            BlockPos a=projectedRoute.get(start),b=projectedRoute.get(i-1);
+            batch.renderCrispScreenLine(line,
+                    new Vec3d(a.getX()+.5-cam.x,a.getY()+.18-cam.y,a.getZ()+.5-cam.z),
+                    new Vec3d(b.getX()+.5-cam.x,b.getY()+.18-cam.y,b.getZ()+.5-cam.z),1.6f);
+            start=i-1;
+        }
+        batch.flush();
+    }
+
+    private void releaseKeys() {
+        forceForwardInput = false;
+        PvpInputManager.release(MINING_INPUT_OWNER);
+        PvpInputManager.release(MOVE_INPUT_OWNER);
+        PvpInputManager.release(JUMP_INPUT_OWNER);
+        if (mc.options == null) return;
+        mc.options.forwardKey.setPressed(false); mc.options.leftKey.setPressed(false); mc.options.rightKey.setPressed(false);
+        mc.options.attackKey.setPressed(false); mc.options.jumpKey.setPressed(false);
+        mc.options.sneakKey.setPressed(false); mc.options.sprintKey.setPressed(false);
+        if (mc.interactionManager != null) mc.interactionManager.cancelBlockBreaking();
+    }
+    private boolean ensurePickaxe() {
+        String held = String.valueOf(Registries.ITEM.getId(mc.player.getMainHandStack().getItem()));
+        if (held.endsWith("_pickaxe")) return true;
+        return InventoryUtils.switchToHotbar(item -> String.valueOf(Registries.ITEM.getId(item)).endsWith("_pickaxe"));
+    }
+    private static int directionForYaw(float yaw) { return Math.floorMod(Math.round(yaw / 90.0f), 4); }
+    private static float wrapDegrees(float d) { d %= 360.0f; if (d >= 180.0f) d -= 360.0f; if (d < -180.0f) d += 360.0f; return d; }
+}
+
+

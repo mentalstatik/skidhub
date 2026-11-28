@@ -1,0 +1,45 @@
+============================================================
+REBUILD NOTICE
+============================================================
+Original mod : Cake Client Premium 6.9.8+1.21.11 (Fabric, client-side)
+Authors      : Cake Client contributors (MIT License - see LICENSE)
+Original jar : sha256 7d6953bcd8aa1a82af793f68fddf289188551e68722d10de06f5b3c41e1b72af
+
+Rebuilt from the author's embedded source project by 648k.exe
+(fabric-loom 1.14.10, Gradle 9.2.0, Temurin JDK 21.0.13, official Mojang
+mappings - same toolchain declared in build.gradle).
+
+What differs from the original build:
+  - Java classes under fr/cake/** are freshly compiled from the embedded
+    source, with one visible change: a small "rebuild · 648k.exe" tag under
+    the CAKE CLIENT logo in the menu header (UiCanvas).
+  - this REUPLOAD-NOTICE.txt file was added
+  - the "description" field in fabric.mod.json gained a rebuild tag
+  - the embedded project zip inside the jar (META-INF/cakeclient-project.zip)
+    is this rebuilt source project itself, so the jar carries the exact
+    source its classes were compiled from; the author's original jar embedded
+    their own pre-rebuild copy of the project instead. Inside that project,
+    build.gradle / settings.gradle additionally carry the repository mirror
+    lines used to download dependencies during the rebuild (no functional
+    change to the mod).
+  - binary assets (textures, sounds, meshes, fonts, packs) are NOT part of
+    the embedded source project; they are taken byte-identical from the
+    original audited build.
+
+Note for antivirus users: this mod runs two of its own bundled PowerShell
+scripts (assets/cakeclient/bridge/spotify.ps1 and audio-meter.ps1) via
+"powershell -WindowStyle Hidden -EncodedCommand" to read the Windows media
+session (track info) and the system audio peak meter for the Spotify
+visualizer. Both scripts are read-only (no network, no writes, no downloads)
+and are present unchanged in the author's original build; this pattern is
+known to trigger generic AV/Defender heuristics on jar files.
+
+All original licenses and notices remain intact and must stay with any
+further copy: MIT (Cake code), PolyForm Shield 1.0 (bundled Sodium),
+LGPL-3.0 (bundled Iris), MIT (Wings / Realis / XsRealism), plus the
+provenance notices for bundled assets (see THIRD-PARTY-6.9.txt and
+CS_ASSETS_NOTICE.txt).
+
+Static security triage of the original build: no license check or auth,
+no telemetry beyond lrclib.net lyrics lookup, no token/webhook grabbers.
+============================================================

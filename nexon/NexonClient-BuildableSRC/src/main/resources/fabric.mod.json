@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "nexonclient",
+  "version": "1.0.0",
+  "name": "NexonClientCRACKEDBYM4",
+  "description": "Client mod with license system, GUI, and module controls for Minecraft 1.21.11",
+  "icon": "assets/nexonclient/icon.png",
+  "authors": [
+    "pingpongble"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.nexonclient.NexonClient"
+    ]
+  },
+  "mixins": [
+    "nexonclient.mixins.json"
+  ],
+  "accessWidener": "nexonclient.accesswidener",
+  "depends": {
+    "fabricloader": "\u003e\u003d0.19.5",
+    "minecraft": "~1.21.11",
+    "java": "\u003e\u003d21",
+    "fabric-api": "\u003e\u003d0.141.6+1.21.11"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/lwjgl-nanovg-3.3.3-natives-windows.jar"
+    },
+    {
+      "file": "META-INF/jars/lwjgl-nanovg-3.3.3.jar"
+    },
+    {
+      "file": "META-INF/jars/mixinextras-fabric-0.5.4.jar"
+    }
+  ]
+}

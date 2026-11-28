@@ -1,0 +1,18 @@
+Nexon source project verification
+
+Full Java/Fabric Loom build: PASS using JDK 21 and Gradle 9.2.1.
+Gradle wrapper version/bootstrap: PASS.
+Fresh extraction of the distributed source ZIP, then wrapper clean build: PASS (1m 6s).
+Fresh-extraction output matches every JAR entry from the original project build.
+Main Java source files: 325.
+Original classes accounted for: 438/438; rebuilt classes: 438.
+Original non-synthetic fields checked: 2,711; methods checked: 3,257; missing declarations: 0.
+Mixin annotation inventories checked: 85; changed: 0.
+Concrete methods checked by bytecode stack/type analysis: 3,725; PASS.
+JVM class verification/linkage: 438 passed, 0 failed, without initialization.
+Source inputs include no compiled Nexon classes or original Nexon input JAR.
+Bundled third-party JARs remain under src/main/resources/META-INF/jars, as in the reference layout.
+
+Sources were reconstructed from the supplied compiled Nexon JAR because the uploaded Nexon ZIP contained no Java sources. Checks establish build/declaration integrity; they do not establish identical gameplay behavior. Minecraft startup and gameplay were not exercised.
+
+Original resource files checked: 53; contents unchanged, normalizing access-widener whitespace.

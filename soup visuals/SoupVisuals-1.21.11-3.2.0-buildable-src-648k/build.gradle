@@ -1,0 +1,50 @@
+plugins {
+        id 'fabric-loom' version '1.15.5'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+        archivesName = project.archives_base_name
+}
+
+loom {
+        accessWidenerPath = file("src/main/resources/soupapi.accesswidener")
+
+        mixin {
+                useLegacyMixinAp = true
+        }
+}
+
+repositories {
+}
+
+dependencies {
+        minecraft "com.mojang:minecraft:${project.minecraft_version}"
+        mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+        modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11"
+
+        compileOnly "org.projectlombok:lombok:1.18.36"
+        compileOnly "org.jetbrains:annotations:24.0.1"
+}
+
+processResources {
+}
+
+tasks.withType(JavaCompile).configureEach {
+        it.options.release = 21
+        it.options.encoding = "UTF-8"
+}
+
+java {
+        withSourcesJar()
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+        from("CREDITS.md")
+        from("LICENSE_SoupVisuals")
+}

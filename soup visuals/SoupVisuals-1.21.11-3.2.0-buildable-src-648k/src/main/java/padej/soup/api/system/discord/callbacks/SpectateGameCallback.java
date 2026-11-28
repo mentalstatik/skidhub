@@ -1,0 +1,11 @@
+// Sourced by 648k.exe
+package padej.soup.api.system.discord.callbacks;
+
+import com.sun.jna.Callback;
+import padej.protect.ProtIgnore;
+
+@ProtIgnore
+public interface SpectateGameCallback extends Callback {
+    void apply(String var1);
+}
+

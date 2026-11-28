@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "cakeclient",
+  "version": "${version}",
+  "name": "Cake Client Premium",
+  "description": "Premium visual client: imported animated wings, capes, Realis + 256x textures, 22 CS knives with 14 materials, blade trails, crosshairs, hit colors and death effects. EN / FR / RU. Rebuilt from source by 648k.exe.",
+  "authors": [
+    "Cake"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "fr.cake.client.CakeClient"
+    ]
+  },
+  "mixins": [
+    "cakeclient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-resource-loader-v1": "*",
+    "fabric-networking-api-v1": "*"
+  },
+  "license": "MIT",
+  "icon": "assets/cakeclient/icon.png",
+  "jars": [
+    {
+      "file": "META-INF/jars/sodium-fabric-0.8.14+mc1.21.11.jar"
+    },
+    {
+      "file": "META-INF/jars/iris-fabric-1.10.8+mc1.21.11.jar"
+    }
+  ]
+}

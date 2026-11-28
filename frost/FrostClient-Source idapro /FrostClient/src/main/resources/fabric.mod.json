@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "frost",
+  "version": "${version}",
+  "name": "Frost Client V3",
+  "description": "Best client for basehunting/undetected.",
+  "authors": [
+    "Frost"
+  ],
+  "contact": {},
+  "icon": "assets/zenya/textures/gui/logo.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.zenya.ZenyaClient"
+    ]
+  },
+  "mixins": [
+    "frost.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "litematica": ">=0.26.16",
+    "malilib": ">=0.27.20"
+  }
+}

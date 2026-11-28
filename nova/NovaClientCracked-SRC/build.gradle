@@ -1,0 +1,84 @@
+plugins {
+    id 'fabric-loom' version '1.16.3'
+    id 'maven-publish'
+}
+
+group = 'dev.nova'
+version = '1.21.11-reconstructed.1'
+base { archivesName = 'Nova-Client' }
+
+repositories { mavenCentral() }
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.6:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.19.5'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.6+1.21.11'
+    modCompileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+    withSourcesJar()
+}
+
+tasks.register('guardSelfTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.nova.client.network.GuardSelfTest'
+}
+
+tasks.named('check') { dependsOn 'guardSelfTest' }
+tasks.register('guiRenderSelfTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.nova.client.screen.render.GuiRenderMethodsSelfTest'
+}
+tasks.named('check') { dependsOn 'guiRenderSelfTest' }
+tasks.named('test') { failOnNoDiscoveredTests = false } // Checks run through the explicit guardSelfTest main.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+
+tasks.register('writeCompileClasspath') {
+    doLast {
+        file('build').mkdirs()
+        file('build/reconstruction-classpath.txt').text = sourceSets.main.compileClasspath.asPath
+    }
+}
+
+// Loom changes class bytes. Hash the final remapped artifact after that step.
+tasks.named('remapJar') {
+    doLast {
+        def artifact = archiveFile.get().asFile.toPath()
+        def temporary = artifact.resolveSibling(artifact.fileName.toString() + '.integrity.tmp')
+        def manifestPath = 'META-INF/nova/java-integrity.sha256'
+        def records = new StringBuilder()
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        new java.util.zip.ZipFile(artifact.toFile()).withCloseable { input ->
+            new java.util.zip.ZipOutputStream(java.nio.file.Files.newOutputStream(temporary)).withCloseable { output ->
+                input.entries().toList().sort { it.name }.each { entry ->
+                    if (!entry.directory && entry.name != manifestPath) {
+                        byte[] data = input.getInputStream(entry).withCloseable { it.readAllBytes() }
+                        def copied = new java.util.zip.ZipEntry(entry.name)
+                        copied.time = 0L
+                        output.putNextEntry(copied)
+                        output.write(data)
+                        output.closeEntry()
+                        records.append(java.util.HexFormat.of().formatHex(digest.digest(data)))
+                            .append('  ').append(entry.name).append('\n')
+                    }
+                }
+                def manifest = new java.util.zip.ZipEntry(manifestPath)
+                manifest.time = 0L
+                output.putNextEntry(manifest)
+                output.write(records.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8))
+                output.closeEntry()
+            }
+        }
+        java.nio.file.Files.move(temporary, artifact, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+}

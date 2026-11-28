@@ -1,0 +1,55 @@
+// leaked by 6/48k
+plugins {
+    id 'fabric-loom' version '1.17.17'
+    id 'maven-publish'
+}
+
+version = '1.0.0'
+group = 'dev.celeste'
+
+base {
+    archivesName = 'celeste-client'
+}
+
+loom {
+    runs.configureEach {
+        vmArgs '--enable-native-access=ALL-UNNAMED', '-Djoml.nounsafe=true'
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.11'
+    mappings 'net.fabricmc:yarn:1.21.11+build.6:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.19.3'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.139.5+1.21.11'
+}
+
+processResources {
+    inputs.property 'version', '1.0.0'
+
+    filesMatching('fabric.mod.json') {
+        expand version: '1.0.0'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            artifactId = 'celeste-client'
+            from components.java
+        }
+    }
+}

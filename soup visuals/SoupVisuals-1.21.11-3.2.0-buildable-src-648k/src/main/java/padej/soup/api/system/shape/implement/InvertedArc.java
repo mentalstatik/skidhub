@@ -1,0 +1,65 @@
+package padej.soup.api.system.shape.implement;
+
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.vertex.VertexFormat.DrawMode;
+import net.minecraft.client.gl.Defines;
+import net.minecraft.client.gl.ShaderProgramKey;
+import net.minecraft.client.render.BufferBuilder;
+import net.minecraft.client.render.VertexFormats;
+import net.minecraft.util.Identifier;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.joml.Vector4f;
+import padej.soup.api.system.shape.Shape;
+import padej.soup.api.system.shape.ShapeProperties;
+import padej.soup.base.QuickImports;
+import padej.soup.base.util.render.compat.GLCompat;
+import padej.soup.base.util.render.compat.LegacyShaderProgram;
+import padej.soup.base.util.render.compat.RawShaderDraw;
+
+public class InvertedArc implements Shape, QuickImports {
+    private final ShaderProgramKey SHADER_KEY = new ShaderProgramKey(Identifier.of("minecraft", "core/arc_inverted"), VertexFormats.POSITION, Defines.EMPTY);
+    private static final Vector3f SCRATCH_POS = new Vector3f();
+    private static final Vector3f SCRATCH_SIZE = new Vector3f();
+
+    @Override
+    public void render(ShapeProperties shape) {
+        InvertedArcBatch batch = InvertedArcBatch.active();
+        if (batch != null) {
+            batch.submit(shape);
+        } else {
+            GLCompat.enableBlend();
+            GLCompat.blendFuncSeparate(
+                GlStateManager.SrcFactor.ONE_MINUS_DST_COLOR,
+                GlStateManager.DstFactor.ONE_MINUS_SRC_COLOR,
+                GlStateManager.SrcFactor.ONE,
+                GlStateManager.DstFactor.ZERO
+            );
+            GLCompat.disableDepthTest();
+            GLCompat.enableCull();
+            float scale = mc.getWindow().getScaleFactor();
+            Matrix4f matrix4f = shape.getMatrix().peek().getPositionMatrix();
+            Vector3f pos = matrix4f.transformPosition(shape.getX(), shape.getY(), 0.0F, SCRATCH_POS).mul(scale);
+            Vector3f size = matrix4f.getScale(SCRATCH_SIZE).mul(scale);
+            Vector4f round = shape.getRound().mul(size.y);
+            float width = shape.getWidth() * size.x;
+            float height = shape.getHeight() * size.y;
+            BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION);
+            drawEngine.quad(matrix4f, buffer, shape.getX(), shape.getY(), shape.getWidth(), shape.getHeight());
+            LegacyShaderProgram shader = LegacyShaderProgram.bind(this.SHADER_KEY);
+            if (shader != null) {
+                shader.getUniformOrDefault("size").set(width, height);
+                shader.getUniformOrDefault("location").set(pos.x, window.getHeight() - height - pos.y);
+                shader.getUniformOrDefault("radius").set(round.x);
+                shader.getUniformOrDefault("thickness").set(shape.getThickness());
+                shader.getUniformOrDefault("start").set(shape.getStart());
+                shader.getUniformOrDefault("end").set(shape.getEnd());
+                RawShaderDraw.draw(buffer.end());
+                GLCompat.disableBlend();
+                GLCompat.defaultBlendFunc();
+// Sourced by 648k.exe
+            }
+        }
+    }
+}
+

@@ -1,0 +1,38 @@
+plugins { id 'fabric-loom' version '1.14.10' }
+version = '6.9.8+1.21.11'
+group = 'fr.cake'
+base { archivesName = 'CakeClient' }
+repositories { maven { url = 'https://maven.aliyun.com/repository/public' }; mavenCentral() }
+dependencies {
+ minecraft 'com.mojang:minecraft:1.21.11'
+ mappings loom.officialMojangMappings()
+ modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+ testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+ testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+ modImplementation include('net.fabricmc.fabric-api:fabric-networking-api-v1:5.1.5+ae1e07683e')
+ modImplementation include('net.fabricmc.fabric-api:fabric-api-base:1.0.5+4ebb5c083e')
+ modImplementation include('net.fabricmc.fabric-api:fabric-resource-loader-v1:1.0.10+78c8b4663e')
+}
+test { useJUnitPlatform() }
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
+
+tasks.register('writeClientClasspath') {
+ doLast { file('build/client-classpath.txt').text = sourceSets.main.runtimeClasspath.asPath }
+}
+
+def projectArchive = tasks.register('projectArchive', Zip) {
+ archiveFileName = 'cakeclient-project.zip'
+ destinationDirectory = layout.buildDirectory.dir('embedded-source')
+ from('src') { into 'src'; exclude '**/*.png','**/*.zip','**/*.ckm','**/*.avm','**/*.ogg','**/*.ttf','**/*.jar' }
+ from('tools') { into 'tools'; exclude 'imported-realism/*.jar', 'imported-realism/*.zip', '**/__pycache__/**', 'original-cs/**', 'imported-packs/*.zip' }
+ from('build.gradle', 'settings.gradle', 'LICENSE', 'FONT-LICENSE.txt', 'LISEZ-MOI.txt', 'CS_ASSETS_NOTICE.txt', 'THIRD-PARTY-6.9.txt')
+ preserveFileTimestamps = false
+ reproducibleFileOrder = true
+}
+jar {
+ dependsOn projectArchive
+ from(projectArchive.flatMap { it.archiveFile }) { into 'META-INF' }
+ from('LICENSE', 'FONT-LICENSE.txt', 'LISEZ-MOI.txt', 'CS_ASSETS_NOTICE.txt', 'THIRD-PARTY-6.9.txt')
+}
