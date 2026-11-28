@@ -1,0 +1,139 @@
+=== public final NativeImage G(@NotNull NativeImage param1, long param2) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/g4.a J
+      // 003: lload 2
+      // 004: lxor
+      // 005: lstore 2
+      // 006: aload 1
+      // 007: sipush 14151
+      // 00a: ldc2_w 2029661207885280599
+      // 00d: lload 2
+      // 00e: lxor
+      // 00f: invokedynamic t (IJ)Ljava/lang/String; bsm=su/catlean/g4.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 014: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 017: ldc2_w 8309174455356700391
+      // 01a: lload 2
+      // 01b: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 020: sipush 16114
+      // 023: ldc2_w 6979288303390735090
+      // 026: lload 2
+      // 027: lxor
+      // 028: invokedynamic m (IJ)I bsm=su/catlean/g4.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 02d: istore 5
+      // 02f: sipush 19004
+      // 032: ldc2_w 4468280194451459646
+      // 035: lload 2
+      // 036: lxor
+      // 037: invokedynamic m (IJ)I bsm=su/catlean/g4.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 03c: istore 6
+      // 03e: aload 1
+      // 03f: invokevirtual com/mojang/blaze3d/platform/NativeImage.getWidth ()I
+      // 042: istore 7
+      // 044: aload 1
+      // 045: invokevirtual com/mojang/blaze3d/platform/NativeImage.getHeight ()I
+      // 048: istore 8
+      // 04a: aload 1
+      // 04b: invokevirtual com/mojang/blaze3d/platform/NativeImage.getHeight ()I
+      // 04e: istore 9
+      // 050: istore 4
+      // 052: iload 5
+      // 054: iload 7
+      // 056: if_icmplt 08a
+      // 059: iload 6
+      // 05b: iload 9
+      // 05d: iload 4
+      // 05f: lload 2
+      // 060: lconst_0
+      // 061: lcmp
+      // 062: iflt 06a
+      // 065: ifeq 093
+      // 068: iload 4
+      // 06a: ifeq 093
+      // 06d: goto 07a
+      // 070: ldc2_w 8290011110364115536
+      // 073: lload 2
+      // 074: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 079: athrow
+      // 07a: if_icmpge 09b
+      // 07d: goto 08a
+      // 080: ldc2_w 8290011110364115536
+      // 083: lload 2
+      // 084: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 089: athrow
+      // 08a: iload 5
+      // 08c: bipush 2
+      // 08d: imul
+      // 08e: istore 5
+      // 090: iload 6
+      // 092: bipush 2
+      // 093: imul
+      // 094: istore 6
+      // 096: iload 4
+      // 098: ifne 052
+      // 09b: new com/mojang/blaze3d/platform/NativeImage
+      // 09e: dup
+      // 09f: iload 5
+      // 0a1: iload 6
+      // 0a3: bipush 1
+      // 0a4: invokespecial com/mojang/blaze3d/platform/NativeImage.<init> (IIZ)V
+      // 0a7: astore 10
+      // 0a9: bipush 0
+      // 0aa: lload 2
+      // 0ab: lconst_0
+      // 0ac: lcmp
+      // 0ad: iflt 05b
+      // 0b0: istore 11
+      // 0b2: iload 11
+      // 0b4: iload 7
+      // 0b6: if_icmpge 10d
+      // 0b9: iload 4
+      // 0bb: lload 2
+      // 0bc: lconst_0
+      // 0bd: lcmp
+      // 0be: ifle 0c5
+      // 0c1: ifeq 117
+      // 0c4: bipush 0
+      // 0c5: istore 12
+      // 0c7: iload 12
+      // 0c9: iload 8
+      // 0cb: if_icmpge 105
+      // 0ce: aload 10
+      // 0d0: iload 11
+      // 0d2: iload 12
+      // 0d4: aload 1
+      // 0d5: iload 11
+      // 0d7: iload 12
+      // 0d9: invokevirtual com/mojang/blaze3d/platform/NativeImage.getPixel (II)I
+      // 0dc: invokevirtual com/mojang/blaze3d/platform/NativeImage.setPixel (III)V
+      // 0df: iinc 12 1
+      // 0e2: iload 4
+      // 0e4: lload 2
+      // 0e5: lconst_0
+      // 0e6: lcmp
+      // 0e7: iflt 10a
+      // 0ea: ifeq 108
+      // 0ed: iload 4
+      // 0ef: ifne 0c7
+      // 0f2: lload 2
+      // 0f3: lconst_0
+      // 0f4: lcmp
+      // 0f5: iflt 0e2
+      // 0f8: goto 105
+      // 0fb: ldc2_w 8290011110364115536
+      // 0fe: lload 2
+      // 0ff: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 104: athrow
+      // 105: iinc 11 1
+      // 108: iload 4
+      // 10a: ifne 0b2
+      // 10d: aload 1
+      // 10e: invokevirtual com/mojang/blaze3d/platform/NativeImage.close ()V
+      // 111: lload 2
+      // 112: lconst_0
+      // 113: lcmp
+      // 114: ifle 117
+      // 117: aload 10
+      // 119: areturn
+

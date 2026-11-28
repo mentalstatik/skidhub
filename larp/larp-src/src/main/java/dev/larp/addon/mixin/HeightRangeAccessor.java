@@ -1,0 +1,12 @@
+package dev.larp.addon.mixin;
+
+import net.minecraft.world.gen.heightprovider.HeightProvider;
+import net.minecraft.world.gen.placementmodifier.HeightRangePlacementModifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin({HeightRangePlacementModifier.class})
+public interface HeightRangeAccessor {
+   @Accessor("height")
+   HeightProvider getHeight();
+}

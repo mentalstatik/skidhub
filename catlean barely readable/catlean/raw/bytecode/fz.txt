@@ -1,0 +1,2604 @@
+=== }
+   // $VF: Handled exception range with multiple entry points by splitting it
+   // $VF: Duplicated exception handlers to handle obfuscated exceptions
+
+=== private final void k(long param1, PoseStack param3) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/fz.a J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 21142859362935
+      // 00b: lxor
+      // 00c: lstore 4
+      // 00e: dup2
+      // 00f: ldc2_w 9424162111053
+      // 012: lxor
+      // 013: lstore 6
+      // 015: dup2
+      // 016: ldc2_w 23342251092967
+      // 019: lxor
+      // 01a: lstore 8
+      // 01c: dup2
+      // 01d: ldc2_w 100626341054110
+      // 020: lxor
+      // 021: dup2
+      // 022: bipush 48
+      // 024: lushr
+      // 025: l2i
+      // 026: istore 10
+      // 028: dup2
+      // 029: bipush 16
+      // 02b: lshl
+      // 02c: bipush 32
+      // 02e: lushr
+      // 02f: l2i
+      // 030: istore 11
+      // 032: dup2
+      // 033: bipush 48
+      // 035: lshl
+      // 036: bipush 48
+      // 038: lushr
+      // 039: l2i
+      // 03a: istore 12
+      // 03c: pop2
+      // 03d: pop2
+      // 03e: ldc2_w 1234519620426794547
+      // 041: lload 1
+      // 042: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 047: astore 13
+      // 049: getstatic su/catlean/fz.s Ljava/util/List;
+      // 04c: checkcast java/util/Collection
+      // 04f: invokeinterface java/util/Collection.isEmpty ()Z 1
+      // 054: aload 13
+      // 056: ifnull 06a
+      // 059: ifne 06d
+      // 05c: goto 069
+      // 05f: ldc2_w 1227307660289846498
+      // 062: lload 1
+      // 063: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 068: athrow
+      // 069: bipush 1
+      // 06a: goto 06e
+      // 06d: bipush 0
+      // 06e: lload 1
+      // 06f: lconst_0
+      // 070: lcmp
+      // 071: ifle 082
+      // 074: ifne 0ac
+      // 077: getstatic su/catlean/fz.W Ljava/util/List;
+      // 07a: checkcast java/util/Collection
+      // 07d: invokeinterface java/util/Collection.isEmpty ()Z 1
+      // 082: aload 13
+      // 084: ifnull 0a5
+      // 087: goto 094
+      // 08a: ldc2_w 1227307660289846498
+      // 08d: lload 1
+      // 08e: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 093: athrow
+      // 094: ifne 0a8
+      // 097: goto 0a4
+      // 09a: ldc2_w 1227307660289846498
+      // 09d: lload 1
+      // 09e: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0a3: athrow
+      // 0a4: bipush 1
+      // 0a5: goto 0a9
+      // 0a8: bipush 0
+      // 0a9: ifeq 201
+      // 0ac: new su/catlean/wg
+      // 0af: dup
+      // 0b0: getstatic com/mojang/blaze3d/vertex/DefaultVertexFormat.POSITION_COLOR Lcom/mojang/blaze3d/vertex/VertexFormat;
+      // 0b3: dup
+      // 0b4: sipush 11699
+      // 0b7: ldc2_w 9149587244113998719
+      // 0ba: lload 1
+      // 0bb: lxor
+      // 0bc: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c1: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0c4: getstatic su/catlean/fz.s Ljava/util/List;
+      // 0c7: invokeinterface java/util/List.size ()I 1
+      // 0cc: sipush 1521
+      // 0cf: ldc2_w 1492193658292799397
+      // 0d2: lload 1
+      // 0d3: lxor
+      // 0d4: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d9: imul
+      // 0da: getstatic su/catlean/fz.W Ljava/util/List;
+      // 0dd: invokeinterface java/util/List.size ()I 1
+      // 0e2: iadd
+      // 0e3: bipush 0
+      // 0e4: bipush 4
+      // 0e5: lload 6
+      // 0e7: aconst_null
+      // 0e8: invokespecial su/catlean/wg.<init> (Lcom/mojang/blaze3d/vertex/VertexFormat;IZIJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+      // 0eb: astore 14
+      // 0ed: getstatic su/catlean/fz.s Ljava/util/List;
+      // 0f0: checkcast java/lang/Iterable
+      // 0f3: astore 15
+      // 0f5: bipush 0
+      // 0f6: istore 16
+      // 0f8: aload 15
+      // 0fa: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 0ff: astore 17
+      // 101: aload 17
+      // 103: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 108: ifeq 15f
+      // 10b: aload 17
+      // 10d: lload 1
+      // 10e: lconst_0
+      // 10f: lcmp
+      // 110: ifle 172
+      // 113: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 118: astore 18
+      // 11a: aload 18
+      // 11c: checkcast su/catlean/gb
+      // 11f: astore 19
+      // 121: bipush 0
+      // 122: istore 20
+      // 124: getstatic su/catlean/fz.w Lsu/catlean/fz;
+      // 127: aload 14
+      // 129: aload 19
+      // 12b: invokevirtual su/catlean/gb.K ()Lnet/minecraft/world/phys/AABB;
+      // 12e: lload 4
+      // 130: dup2_x1
+      // 131: pop2
+      // 132: aload 19
+      // 134: invokevirtual su/catlean/gb.o ()Ljava/awt/Color;
+      // 137: aload 19
+      // 139: invokevirtual su/catlean/gb.G ()Ljava/awt/Color;
+      // 13c: invokevirtual su/catlean/fz.Z (Lsu/catlean/wg;JLnet/minecraft/world/phys/AABB;Ljava/awt/Color;Ljava/awt/Color;)V
+      // 13f: nop
+      // 140: nop
+      // 141: nop
+      // 142: aload 13
+      // 144: ifnull 16b
+      // 147: aload 13
+      // 149: ifnonnull 101
+      // 14c: lload 1
+      // 14d: lconst_0
+      // 14e: lcmp
+      // 14f: iflt 142
+      // 152: goto 15f
+      // 155: ldc2_w 1227307660289846498
+      // 158: lload 1
+      // 159: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 15e: athrow
+      // 15f: nop
+      // 160: getstatic su/catlean/fz.W Ljava/util/List;
+      // 163: checkcast java/lang/Iterable
+      // 166: astore 15
+      // 168: bipush 0
+      // 169: istore 16
+      // 16b: aload 15
+      // 16d: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 172: astore 17
+      // 174: aload 17
+      // 176: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 17b: ifeq 1d9
+      // 17e: aload 17
+      // 180: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 185: astore 18
+      // 187: aload 18
+      // 189: checkcast su/catlean/fp
+      // 18c: astore 19
+      // 18e: bipush 0
+      // 18f: istore 20
+      // 191: getstatic su/catlean/fz.w Lsu/catlean/fz;
+      // 194: aload 19
+      // 196: invokevirtual su/catlean/fp.N ()Lnet/minecraft/world/phys/AABB;
+      // 199: iload 10
+      // 19b: i2s
+      // 19c: swap
+      // 19d: iload 11
+      // 19f: swap
+      // 1a0: iload 12
+      // 1a2: i2c
+      // 1a3: swap
+      // 1a4: aload 14
+      // 1a6: aload 19
+      // 1a8: invokevirtual su/catlean/fp.o ()Ljava/awt/Color;
+      // 1ab: aload 19
+      // 1ad: invokevirtual su/catlean/fp.l ()Lnet/minecraft/core/Direction;
+      // 1b0: invokespecial su/catlean/fz.t (SICLnet/minecraft/world/phys/AABB;Lsu/catlean/wg;Ljava/awt/Color;Lnet/minecraft/core/Direction;)V
+      // 1b3: nop
+      // 1b4: nop
+      // 1b5: nop
+      // 1b6: aload 13
+      // 1b8: lload 1
+      // 1b9: lconst_0
+      // 1ba: lcmp
+      // 1bb: iflt 1c3
+      // 1be: ifnull 1da
+      // 1c1: aload 13
+      // 1c3: ifnonnull 174
+      // 1c6: lload 1
+      // 1c7: lconst_0
+      // 1c8: lcmp
+      // 1c9: ifle 1b6
+      // 1cc: goto 1d9
+      // 1cf: ldc2_w 1227307660289846498
+      // 1d2: lload 1
+      // 1d3: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1d8: athrow
+      // 1d9: nop
+      // 1da: aload 14
+      // 1dc: getstatic su/catlean/l0.f Lsu/catlean/l0;
+      // 1df: invokevirtual su/catlean/l0.k ()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+      // 1e2: aconst_null
+      // 1e3: aconst_null
+      // 1e4: aload 3
+      // 1e5: invokevirtual com/mojang/blaze3d/vertex/PoseStack.last ()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+      // 1e8: invokevirtual com/mojang/blaze3d/vertex/PoseStack$Pose.pose ()Lorg/joml/Matrix4f;
+      // 1eb: aconst_null
+      // 1ec: aconst_null
+      // 1ed: aconst_null
+      // 1ee: sipush 6721
+      // 1f1: ldc2_w 2714963986067888154
+      // 1f4: lload 1
+      // 1f5: lxor
+      // 1f6: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1fb: aconst_null
+      // 1fc: lload 8
+      // 1fe: invokestatic su/catlean/wg.P (Lsu/catlean/wg;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Matrix4f;Lorg/joml/Matrix3x2f;Ljava/util/Map;Lsu/catlean/v8;ILjava/lang/Object;J)V
+      // 201: return
+
+=== }
+   // $VF: Handled exception range with multiple entry points by splitting it
+   // $VF: Duplicated exception handlers to handle obfuscated exceptions
+
+=== private final void q(long param1, PoseStack param3) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/fz.a J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 36461682170483
+      // 00b: lxor
+      // 00c: lstore 4
+      // 00e: dup2
+      // 00f: ldc2_w 78835408333653
+      // 012: lxor
+      // 013: lstore 6
+      // 015: dup2
+      // 016: ldc2_w 109804345739087
+      // 019: lxor
+      // 01a: lstore 8
+      // 01c: dup2
+      // 01d: ldc2_w 60832770388905
+      // 020: lxor
+      // 021: lstore 10
+      // 023: dup2
+      // 024: ldc2_w 18731222611280
+      // 027: lxor
+      // 028: lstore 12
+      // 02a: dup2
+      // 02b: ldc2_w 6357303924685
+      // 02e: lxor
+      // 02f: dup2
+      // 030: bipush 32
+      // 032: lushr
+      // 033: lstore 14
+      // 035: dup2
+      // 036: bipush 32
+      // 038: lshl
+      // 039: bipush 32
+      // 03b: lushr
+      // 03c: l2i
+      // 03d: istore 16
+      // 03f: pop2
+      // 040: dup2
+      // 041: ldc2_w 131966185211892
+      // 044: lxor
+      // 045: dup2
+      // 046: bipush 56
+      // 048: lushr
+      // 049: l2i
+      // 04a: istore 17
+      // 04c: dup2
+      // 04d: bipush 8
+      // 04f: lshl
+      // 050: bipush 32
+      // 052: lushr
+      // 053: l2i
+      // 054: istore 18
+      // 056: dup2
+      // 057: bipush 40
+      // 059: lshl
+      // 05a: bipush 40
+      // 05c: lushr
+      // 05d: l2i
+      // 05e: istore 19
+      // 060: pop2
+      // 061: dup2
+      // 062: ldc2_w 13855418281145
+      // 065: lxor
+      // 066: dup2
+      // 067: bipush 48
+      // 069: lushr
+      // 06a: l2i
+      // 06b: istore 20
+      // 06d: dup2
+      // 06e: bipush 16
+      // 070: lshl
+      // 071: bipush 16
+      // 073: lushr
+      // 074: lstore 21
+      // 076: pop2
+      // 077: pop2
+      // 078: ldc2_w 1123332814192842884
+      // 07b: lload 1
+      // 07c: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 081: astore 26
+      // 083: getstatic su/catlean/fz.f Ljava/util/List;
+      // 086: checkcast java/util/Collection
+      // 089: invokeinterface java/util/Collection.isEmpty ()Z 1
+      // 08e: aload 26
+      // 090: ifnull 0a4
+      // 093: ifne 0a7
+      // 096: goto 0a3
+      // 099: ldc2_w 1134698076363698773
+      // 09c: lload 1
+      // 09d: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0a2: athrow
+      // 0a3: bipush 1
+      // 0a4: goto 0a8
+      // 0a7: bipush 0
+      // 0a8: lload 1
+      // 0a9: lconst_0
+      // 0aa: lcmp
+      // 0ab: iflt 0bc
+      // 0ae: ifne 121
+      // 0b1: getstatic su/catlean/fz.C Ljava/util/List;
+      // 0b4: checkcast java/util/Collection
+      // 0b7: invokeinterface java/util/Collection.isEmpty ()Z 1
+      // 0bc: aload 26
+      // 0be: ifnull 0df
+      // 0c1: goto 0ce
+      // 0c4: ldc2_w 1134698076363698773
+      // 0c7: lload 1
+      // 0c8: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0cd: athrow
+      // 0ce: ifne 0e2
+      // 0d1: goto 0de
+      // 0d4: ldc2_w 1134698076363698773
+      // 0d7: lload 1
+      // 0d8: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0dd: athrow
+      // 0de: bipush 1
+      // 0df: goto 0e3
+      // 0e2: bipush 0
+      // 0e3: lload 1
+      // 0e4: lconst_0
+      // 0e5: lcmp
+      // 0e6: iflt 0f7
+      // 0e9: ifne 121
+      // 0ec: getstatic su/catlean/fz.e Ljava/util/List;
+      // 0ef: checkcast java/util/Collection
+      // 0f2: invokeinterface java/util/Collection.isEmpty ()Z 1
+      // 0f7: aload 26
+      // 0f9: ifnull 11a
+      // 0fc: goto 109
+      // 0ff: ldc2_w 1134698076363698773
+      // 102: lload 1
+      // 103: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 108: athrow
+      // 109: ifne 11d
+      // 10c: goto 119
+      // 10f: ldc2_w 1134698076363698773
+      // 112: lload 1
+      // 113: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 118: athrow
+      // 119: bipush 1
+      // 11a: goto 11e
+      // 11d: bipush 0
+      // 11e: ifeq 3ef
+      // 121: lload 1
+      // 122: lconst_0
+      // 123: lcmp
+      // 124: ifle 184
+      // 127: getstatic su/catlean/GlobalSettings.y Lsu/catlean/GlobalSettings;
+      // 12a: lload 14
+      // 12c: iload 16
+      // 12e: invokevirtual su/catlean/GlobalSettings.L (JI)Lsu/catlean/io;
+      // 131: getstatic su/catlean/io.NEW Lsu/catlean/io;
+      // 134: if_acmpne 157
+      // 137: goto 144
+      // 13a: ldc2_w 1134698076363698773
+      // 13d: lload 1
+      // 13e: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 143: athrow
+      // 144: aload 0
+      // 145: lload 10
+      // 147: invokespecial su/catlean/fz.C (J)V
+      // 14a: goto 157
+      // 14d: ldc2_w 1134698076363698773
+      // 150: lload 1
+      // 151: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 156: athrow
+      // 157: sipush 20363
+      // 15a: ldc2_w 3933921499324928870
+      // 15d: lload 1
+      // 15e: lxor
+      // 15f: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 164: invokestatic org/lwjgl/opengl/GL32C.glEnable (I)V
+      // 167: sipush 12956
+      // 16a: ldc2_w 7829585976768769657
+      // 16d: lload 1
+      // 16e: lxor
+      // 16f: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 174: sipush 27359
+      // 177: ldc2_w 3984857018470364735
+      // 17a: lload 1
+      // 17b: lxor
+      // 17c: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 181: invokestatic org/lwjgl/opengl/GL32C.glHint (II)V
+      // 184: new su/catlean/wg
+      // 187: dup
+      // 188: getstatic com/mojang/blaze3d/vertex/DefaultVertexFormat.POSITION_COLOR Lcom/mojang/blaze3d/vertex/VertexFormat;
+      // 18b: dup
+      // 18c: sipush 11699
+      // 18f: ldc2_w 9149582904464453064
+      // 192: lload 1
+      // 193: lxor
+      // 194: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 199: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 19c: getstatic su/catlean/fz.e Ljava/util/List;
+      // 19f: invokeinterface java/util/List.size ()I 1
+      // 1a4: getstatic su/catlean/fz.C Ljava/util/List;
+      // 1a7: invokeinterface java/util/List.size ()I 1
+      // 1ac: bipush 4
+      // 1ad: imul
+      // 1ae: iadd
+      // 1af: getstatic su/catlean/fz.f Ljava/util/List;
+      // 1b2: invokeinterface java/util/List.size ()I 1
+      // 1b7: sipush 9476
+      // 1ba: ldc2_w 1367214206202395134
+      // 1bd: lload 1
+      // 1be: lxor
+      // 1bf: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c4: imul
+      // 1c5: iadd
+      // 1c6: bipush 1
+      // 1c7: istore 23
+      // 1c9: istore 24
+      // 1cb: astore 25
+      // 1cd: iload 17
+      // 1cf: i2b
+      // 1d0: iload 18
+      // 1d2: iload 19
+      // 1d4: aload 25
+      // 1d6: iload 24
+      // 1d8: iload 23
+      // 1da: invokespecial su/catlean/wg.<init> (BIILcom/mojang/blaze3d/vertex/VertexFormat;IZ)V
+      // 1dd: astore 27
+      // 1df: getstatic su/catlean/fz.f Ljava/util/List;
+      // 1e2: checkcast java/lang/Iterable
+      // 1e5: astore 28
+      // 1e7: bipush 0
+      // 1e8: istore 29
+      // 1ea: aload 28
+      // 1ec: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 1f1: astore 30
+      // 1f3: aload 30
+      // 1f5: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 1fa: ifeq 24e
+      // 1fd: aload 30
+      // 1ff: lload 1
+      // 200: lconst_0
+      // 201: lcmp
+      // 202: ifle 261
+      // 205: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 20a: astore 31
+      // 20c: aload 31
+      // 20e: checkcast su/catlean/gb
+      // 211: astore 32
+      // 213: bipush 0
+      // 214: istore 33
+      // 216: getstatic su/catlean/fz.w Lsu/catlean/fz;
+      // 219: aload 32
+      // 21b: invokevirtual su/catlean/gb.K ()Lnet/minecraft/world/phys/AABB;
+      // 21e: aload 27
+      // 220: aload 32
+      // 222: invokevirtual su/catlean/gb.o ()Ljava/awt/Color;
+      // 225: aload 32
+      // 227: invokevirtual su/catlean/gb.G ()Ljava/awt/Color;
+      // 22a: lload 6
+      // 22c: invokespecial su/catlean/fz.j (Lnet/minecraft/world/phys/AABB;Lsu/catlean/wg;Ljava/awt/Color;Ljava/awt/Color;J)V
+      // 22f: nop
+      // 230: nop
+      // 231: aload 26
+      // 233: ifnull 25a
+      // 236: aload 26
+      // 238: ifnonnull 1f3
+      // 23b: lload 1
+      // 23c: lconst_0
+      // 23d: lcmp
+      // 23e: ifle 231
+      // 241: goto 24e
+      // 244: ldc2_w 1134698076363698773
+      // 247: lload 1
+      // 248: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 24d: athrow
+      // 24e: nop
+      // 24f: getstatic su/catlean/fz.C Ljava/util/List;
+      // 252: checkcast java/lang/Iterable
+      // 255: astore 28
+      // 257: bipush 0
+      // 258: istore 29
+      // 25a: aload 28
+      // 25c: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 261: astore 30
+      // 263: aload 30
+      // 265: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 26a: ifeq 2c0
+      // 26d: aload 30
+      // 26f: lload 1
+      // 270: lconst_0
+      // 271: lcmp
+      // 272: iflt 2d3
+      // 275: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 27a: astore 31
+      // 27c: aload 31
+      // 27e: checkcast su/catlean/fp
+      // 281: astore 32
+      // 283: bipush 0
+      // 284: istore 33
+      // 286: getstatic su/catlean/fz.w Lsu/catlean/fz;
+      // 289: aload 32
+      // 28b: invokevirtual su/catlean/fp.N ()Lnet/minecraft/world/phys/AABB;
+      // 28e: aload 27
+      // 290: aload 32
+      // 292: invokevirtual su/catlean/fp.o ()Ljava/awt/Color;
+      // 295: lload 8
+      // 297: dup2_x1
+      // 298: pop2
+      // 299: aload 32
+      // 29b: invokevirtual su/catlean/fp.l ()Lnet/minecraft/core/Direction;
+      // 29e: invokespecial su/catlean/fz.X (Lnet/minecraft/world/phys/AABB;Lsu/catlean/wg;JLjava/awt/Color;Lnet/minecraft/core/Direction;)V
+      // 2a1: nop
+      // 2a2: nop
+      // 2a3: aload 26
+      // 2a5: ifnull 2cc
+      // 2a8: aload 26
+      // 2aa: ifnonnull 263
+      // 2ad: lload 1
+      // 2ae: lconst_0
+      // 2af: lcmp
+      // 2b0: ifle 2a3
+      // 2b3: goto 2c0
+      // 2b6: ldc2_w 1134698076363698773
+      // 2b9: lload 1
+      // 2ba: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2bf: athrow
+      // 2c0: nop
+      // 2c1: getstatic su/catlean/fz.e Ljava/util/List;
+      // 2c4: checkcast java/lang/Iterable
+      // 2c7: astore 28
+      // 2c9: bipush 0
+      // 2ca: istore 29
+      // 2cc: aload 28
+      // 2ce: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 2d3: astore 30
+      // 2d5: aload 30
+      // 2d7: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 2dc: ifeq 340
+      // 2df: aload 30
+      // 2e1: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 2e6: astore 31
+      // 2e8: aload 31
+      // 2ea: checkcast su/catlean/l3
+      // 2ed: astore 32
+      // 2ef: bipush 0
+      // 2f0: istore 33
+      // 2f2: getstatic su/catlean/fz.w Lsu/catlean/fz;
+      // 2f5: aload 27
+      // 2f7: aload 32
+      // 2f9: invokevirtual su/catlean/l3.o ()Lnet/minecraft/world/phys/Vec3;
+      // 2fc: iload 20
+      // 2fe: i2c
+      // 2ff: swap
+      // 300: aload 32
+      // 302: invokevirtual su/catlean/l3.E ()Lnet/minecraft/world/phys/Vec3;
+      // 305: aload 32
+      // 307: invokevirtual su/catlean/l3.v ()Ljava/awt/Color;
+      // 30a: lload 21
+      // 30c: dup2_x1
+      // 30d: pop2
+      // 30e: aload 32
+      // 310: invokevirtual su/catlean/l3.f ()Ljava/awt/Color;
+      // 313: aload 32
+      // 315: invokevirtual su/catlean/l3.m ()Z
+      // 318: invokespecial su/catlean/fz.i (Lsu/catlean/wg;CLnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;JLjava/awt/Color;Ljava/awt/Color;Z)V
+      // 31b: nop
+      // 31c: nop
+      // 31d: lload 1
+      // 31e: lconst_0
+      // 31f: lcmp
+      // 320: ifle 341
+      // 323: aload 26
+      // 325: ifnull 341
+      // 328: aload 26
+      // 32a: ifnonnull 2d5
+      // 32d: lload 1
+      // 32e: lconst_0
+      // 32f: lcmp
+      // 330: iflt 31d
+      // 333: goto 340
+      // 336: ldc2_w 1134698076363698773
+      // 339: lload 1
+      // 33a: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 33f: athrow
+      // 340: nop
+      // 341: aload 27
+      // 343: getstatic su/catlean/l0.f Lsu/catlean/l0;
+      // 346: invokevirtual su/catlean/l0.T ()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+      // 349: getstatic su/catlean/GlobalSettings.y Lsu/catlean/GlobalSettings;
+      // 34c: lload 14
+      // 34e: iload 16
+      // 350: invokevirtual su/catlean/GlobalSettings.L (JI)Lsu/catlean/io;
+      // 353: getstatic su/catlean/io.OLD Lsu/catlean/io;
+      // 356: if_acmpne 371
+      // 359: lload 4
+      // 35b: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 35e: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 361: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 364: goto 37b
+      // 367: ldc2_w 1134698076363698773
+      // 36a: lload 1
+      // 36b: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 370: athrow
+      // 371: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 374: dup
+      // 375: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 378: checkcast com/mojang/blaze3d/pipeline/RenderTarget
+      // 37b: astore 28
+      // 37d: aload 28
+      // 37f: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 382: aload 28
+      // 384: aconst_null
+      // 385: aload 3
+      // 386: invokevirtual com/mojang/blaze3d/vertex/PoseStack.last ()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+      // 389: invokevirtual com/mojang/blaze3d/vertex/PoseStack$Pose.pose ()Lorg/joml/Matrix4f;
+      // 38c: aconst_null
+      // 38d: aconst_null
+      // 38e: aconst_null
+      // 38f: sipush 14649
+      // 392: ldc2_w 9032987986342421983
+      // 395: lload 1
+      // 396: lxor
+      // 397: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39c: aconst_null
+      // 39d: lload 12
+      // 39f: invokestatic su/catlean/wg.P (Lsu/catlean/wg;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Matrix4f;Lorg/joml/Matrix3x2f;Ljava/util/Map;Lsu/catlean/v8;ILjava/lang/Object;J)V
+      // 3a2: lload 1
+      // 3a3: lconst_0
+      // 3a4: lcmp
+      // 3a5: iflt 3bd
+      // 3a8: sipush 20363
+      // 3ab: ldc2_w 3933921499324928870
+      // 3ae: lload 1
+      // 3af: lxor
+      // 3b0: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3b5: aload 26
+      // 3b7: ifnull 3e8
+      // 3ba: invokestatic org/lwjgl/opengl/GL32C.glDisable (I)V
+      // 3bd: getstatic su/catlean/GlobalSettings.y Lsu/catlean/GlobalSettings;
+      // 3c0: lload 14
+      // 3c2: iload 16
+      // 3c4: invokevirtual su/catlean/GlobalSettings.L (JI)Lsu/catlean/io;
+      // 3c7: getstatic su/catlean/io.NEW Lsu/catlean/io;
+      // 3ca: if_acmpne 3eb
+      // 3cd: goto 3da
+      // 3d0: ldc2_w 1134698076363698773
+      // 3d3: lload 1
+      // 3d4: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3d9: athrow
+      // 3da: bipush 1
+      // 3db: goto 3e8
+      // 3de: ldc2_w 1134698076363698773
+      // 3e1: lload 1
+      // 3e2: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3e7: athrow
+      // 3e8: goto 3ec
+      // 3eb: bipush 0
+      // 3ec: putstatic su/catlean/fz.M Z
+      // 3ef: return
+
+=== private final void L(Render2DEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/fz.a J
+      // 003: ldc2_w 117258551005768
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 120943094086763
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 45530067864729
+      // 014: lxor
+      // 015: lstore 6
+      // 017: dup2
+      // 018: ldc2_w 70883690055394
+      // 01b: lxor
+      // 01c: lstore 8
+      // 01e: dup2
+      // 01f: ldc2_w 103212701619016
+      // 022: lxor
+      // 023: lstore 10
+      // 025: dup2
+      // 026: ldc2_w 42785637916867
+      // 029: lxor
+      // 02a: dup2
+      // 02b: bipush 8
+      // 02d: lushr
+      // 02e: lstore 12
+      // 030: dup2
+      // 031: bipush 56
+      // 033: lshl
+      // 034: bipush 56
+      // 036: lushr
+      // 037: l2i
+      // 038: istore 14
+      // 03a: pop2
+      // 03b: pop2
+      // 03c: ldc2_w 2994522014413569692
+      // 03f: lload 2
+      // 040: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 045: astore 15
+      // 047: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 04a: aload 15
+      // 04c: ifnull 149
+      // 04f: ifnull 146
+      // 052: goto 05f
+      // 055: ldc2_w 3001382199549105229
+      // 058: lload 2
+      // 059: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 05e: athrow
+      // 05f: getstatic su/catlean/fz.N Z
+      // 062: aload 15
+      // 064: ifnull 143
+      // 067: goto 074
+      // 06a: ldc2_w 3001382199549105229
+      // 06d: lload 2
+      // 06e: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 073: athrow
+      // 074: ifeq 146
+      // 077: goto 084
+      // 07a: ldc2_w 3001382199549105229
+      // 07d: lload 2
+      // 07e: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 083: athrow
+      // 084: new su/catlean/wg
+      // 087: dup
+      // 088: aconst_null
+      // 089: bipush 0
+      // 08a: bipush 0
+      // 08b: sipush 29105
+      // 08e: ldc2_w 8455205531905739590
+      // 091: lload 2
+      // 092: lxor
+      // 093: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 098: lload 8
+      // 09a: aconst_null
+      // 09b: invokespecial su/catlean/wg.<init> (Lcom/mojang/blaze3d/vertex/VertexFormat;IZIJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+      // 09e: lload 6
+      // 0a0: invokevirtual su/catlean/wg.v (J)Lsu/catlean/wg;
+      // 0a3: getstatic su/catlean/l0.f Lsu/catlean/l0;
+      // 0a6: invokevirtual su/catlean/l0.q ()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+      // 0a9: lload 4
+      // 0ab: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0ae: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 0b1: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 0b4: dup
+      // 0b5: sipush 9642
+      // 0b8: ldc2_w 5388131613017244614
+      // 0bb: lload 2
+      // 0bc: lxor
+      // 0bd: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c2: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0c5: getstatic su/catlean/u8.j Lsu/catlean/u8;
+      // 0c8: invokevirtual su/catlean/u8.o ()Lnet/minecraft/client/renderer/DynamicUniformStorage;
+      // 0cb: new su/catlean/sa
+      // 0ce: dup
+      // 0cf: new net/minecraft/world/phys/Vec2
+      // 0d2: dup
+      // 0d3: fconst_1
+      // 0d4: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 0d7: dup
+      // 0d8: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0db: getfield com/mojang/blaze3d/pipeline/MainTarget.width I
+      // 0de: i2f
+      // 0df: fdiv
+      // 0e0: fconst_1
+      // 0e1: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 0e4: dup
+      // 0e5: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0e8: getfield com/mojang/blaze3d/pipeline/MainTarget.height I
+      // 0eb: i2f
+      // 0ec: fdiv
+      // 0ed: invokespecial net/minecraft/world/phys/Vec2.<init> (FF)V
+      // 0f0: lload 12
+      // 0f2: iload 14
+      // 0f4: i2b
+      // 0f5: invokespecial su/catlean/sa.<init> (Lnet/minecraft/world/phys/Vec2;JB)V
+      // 0f8: checkcast net/minecraft/client/renderer/DynamicUniformStorage$DynamicUniform
+      // 0fb: invokevirtual net/minecraft/client/renderer/DynamicUniformStorage.writeUniform (Lnet/minecraft/client/renderer/DynamicUniformStorage$DynamicUniform;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+      // 0fe: aconst_null
+      // 0ff: aconst_null
+      // 100: sipush 11909
+      // 103: ldc2_w 7335320447414307041
+      // 106: lload 2
+      // 107: lxor
+      // 108: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 10d: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 110: dup
+      // 111: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 114: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.getColorTextureView ()Lcom/mojang/blaze3d/textures/GpuTextureView;
+      // 117: dup
+      // 118: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 11b: invokestatic kotlin/TuplesKt.to (Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+      // 11e: invokestatic kotlin/collections/MapsKt.mapOf (Lkotlin/Pair;)Ljava/util/Map;
+      // 121: aconst_null
+      // 122: sipush 2864
+      // 125: ldc2_w 4486608446662554049
+      // 128: lload 2
+      // 129: lxor
+      // 12a: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 12f: aconst_null
+      // 130: lload 10
+      // 132: invokestatic su/catlean/wg.P (Lsu/catlean/wg;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Matrix4f;Lorg/joml/Matrix3x2f;Ljava/util/Map;Lsu/catlean/v8;ILjava/lang/Object;J)V
+      // 135: bipush 0
+      // 136: goto 143
+      // 139: ldc2_w 3001382199549105229
+      // 13c: lload 2
+      // 13d: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 142: athrow
+      // 143: putstatic su/catlean/fz.N Z
+      // 146: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 149: ifnull 233
+      // 14c: getstatic su/catlean/fz.M Z
+      // 14f: aload 15
+      // 151: ifnull 230
+      // 154: goto 161
+      // 157: ldc2_w 3001382199549105229
+      // 15a: lload 2
+      // 15b: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 160: athrow
+      // 161: ifeq 233
+      // 164: goto 171
+      // 167: ldc2_w 3001382199549105229
+      // 16a: lload 2
+      // 16b: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 170: athrow
+      // 171: new su/catlean/wg
+      // 174: dup
+      // 175: aconst_null
+      // 176: bipush 0
+      // 177: bipush 0
+      // 178: sipush 12214
+      // 17b: ldc2_w 4239080494771279177
+      // 17e: lload 2
+      // 17f: lxor
+      // 180: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 185: lload 8
+      // 187: aconst_null
+      // 188: invokespecial su/catlean/wg.<init> (Lcom/mojang/blaze3d/vertex/VertexFormat;IZIJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+      // 18b: lload 6
+      // 18d: invokevirtual su/catlean/wg.v (J)Lsu/catlean/wg;
+      // 190: getstatic su/catlean/l0.f Lsu/catlean/l0;
+      // 193: invokevirtual su/catlean/l0.y ()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+      // 196: lload 4
+      // 198: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 19b: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 19e: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 1a1: dup
+      // 1a2: sipush 9642
+      // 1a5: ldc2_w 5388131613017244614
+      // 1a8: lload 2
+      // 1a9: lxor
+      // 1aa: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1af: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 1b2: getstatic su/catlean/u8.j Lsu/catlean/u8;
+      // 1b5: invokevirtual su/catlean/u8.o ()Lnet/minecraft/client/renderer/DynamicUniformStorage;
+      // 1b8: new su/catlean/sa
+      // 1bb: dup
+      // 1bc: new net/minecraft/world/phys/Vec2
+      // 1bf: dup
+      // 1c0: fconst_1
+      // 1c1: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 1c4: dup
+      // 1c5: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1c8: getfield com/mojang/blaze3d/pipeline/MainTarget.width I
+      // 1cb: i2f
+      // 1cc: fdiv
+      // 1cd: fconst_1
+      // 1ce: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 1d1: dup
+      // 1d2: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1d5: getfield com/mojang/blaze3d/pipeline/MainTarget.height I
+      // 1d8: i2f
+      // 1d9: fdiv
+      // 1da: invokespecial net/minecraft/world/phys/Vec2.<init> (FF)V
+      // 1dd: lload 12
+      // 1df: iload 14
+      // 1e1: i2b
+      // 1e2: invokespecial su/catlean/sa.<init> (Lnet/minecraft/world/phys/Vec2;JB)V
+      // 1e5: checkcast net/minecraft/client/renderer/DynamicUniformStorage$DynamicUniform
+      // 1e8: invokevirtual net/minecraft/client/renderer/DynamicUniformStorage.writeUniform (Lnet/minecraft/client/renderer/DynamicUniformStorage$DynamicUniform;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;
+      // 1eb: aconst_null
+      // 1ec: aconst_null
+      // 1ed: sipush 2682
+      // 1f0: ldc2_w 2352653446190607378
+      // 1f3: lload 2
+      // 1f4: lxor
+      // 1f5: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1fa: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 1fd: dup
+      // 1fe: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 201: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.getColorTextureView ()Lcom/mojang/blaze3d/textures/GpuTextureView;
+      // 204: dup
+      // 205: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 208: invokestatic kotlin/TuplesKt.to (Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+      // 20b: invokestatic kotlin/collections/MapsKt.mapOf (Lkotlin/Pair;)Ljava/util/Map;
+      // 20e: aconst_null
+      // 20f: sipush 1737
+      // 212: ldc2_w 8468552598754343999
+      // 215: lload 2
+      // 216: lxor
+      // 217: invokedynamic n (IJ)I bsm=su/catlean/fz.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 21c: aconst_null
+      // 21d: lload 10
+      // 21f: invokestatic su/catlean/wg.P (Lsu/catlean/wg;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Matrix4f;Lorg/joml/Matrix3x2f;Ljava/util/Map;Lsu/catlean/v8;ILjava/lang/Object;J)V
+      // 222: bipush 0
+      // 223: goto 230
+      // 226: ldc2_w 3001382199549105229
+      // 229: lload 2
+      // 22a: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 22f: athrow
+      // 230: putstatic su/catlean/fz.M Z
+      // 233: return
+
+=== private final void i(wg param1, char param2, Vec3 param3, Vec3 param4, long param5, Color param7, Color param8, boolean param9) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: iload 2
+      // 001: i2l
+      // 002: bipush 48
+      // 004: lshl
+      // 005: lload 5
+      // 007: bipush 16
+      // 009: lshl
+      // 00a: bipush 16
+      // 00c: lushr
+      // 00d: lor
+      // 00e: getstatic su/catlean/fz.a J
+      // 011: lxor
+      // 012: lstore 10
+      // 014: lload 10
+      // 016: dup2
+      // 017: ldc2_w 57932644502725
+      // 01a: lxor
+      // 01b: lstore 12
+      // 01d: dup2
+      // 01e: ldc2_w 70499423098234
+      // 021: lxor
+      // 022: dup2
+      // 023: bipush 32
+      // 025: lushr
+      // 026: l2i
+      // 027: istore 14
+      // 029: dup2
+      // 02a: bipush 32
+      // 02c: lshl
+      // 02d: bipush 48
+      // 02f: lushr
+      // 030: l2i
+      // 031: istore 15
+      // 033: dup2
+      // 034: bipush 48
+      // 036: lshl
+      // 037: bipush 48
+      // 039: lushr
+      // 03a: l2i
+      // 03b: istore 16
+      // 03d: pop2
+      // 03e: dup2
+      // 03f: ldc2_w 63371975788642
+      // 042: lxor
+      // 043: lstore 17
+      // 045: pop2
+      // 046: ldc2_w 6422402067560549938
+      // 049: lload 10
+      // 04b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 050: astore 19
+      // 052: iload 9
+      // 054: aload 19
+      // 056: ifnull 090
+      // 059: ifne 094
+      // 05c: goto 06a
+      // 05f: ldc2_w 6415752028803654883
+      // 062: lload 10
+      // 064: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 069: athrow
+      // 06a: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 06d: invokevirtual su/catlean/h3.Z ()Lnet/minecraft/client/renderer/culling/Frustum;
+      // 070: aload 4
+      // 072: getfield net/minecraft/world/phys/Vec3.x D
+      // 075: aload 4
+      // 077: getfield net/minecraft/world/phys/Vec3.y D
+      // 07a: aload 4
+      // 07c: getfield net/minecraft/world/phys/Vec3.z D
+      // 07f: invokevirtual net/minecraft/client/renderer/culling/Frustum.pointInFrustum (DDD)Z
+      // 082: goto 090
+      // 085: ldc2_w 6415752028803654883
+      // 088: lload 10
+      // 08a: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 08f: athrow
+      // 090: ifne 094
+      // 093: return
+      // 094: lload 12
+      // 096: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 099: invokevirtual net/minecraft/client/Minecraft.getEntityRenderDispatcher ()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+      // 09c: getfield net/minecraft/client/renderer/entity/EntityRenderDispatcher.camera Lnet/minecraft/client/Camera;
+      // 09f: dup
+      // 0a0: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0a3: invokevirtual net/minecraft/client/Camera.position ()Lnet/minecraft/world/phys/Vec3;
+      // 0a6: dup
+      // 0a7: sipush 10925
+      // 0aa: ldc2_w 4485587550045633641
+      // 0ad: lload 10
+      // 0af: lxor
+      // 0b0: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b5: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0b8: astore 20
+      // 0ba: aload 3
+      // 0bb: getfield net/minecraft/world/phys/Vec3.x D
+      // 0be: aload 20
+      // 0c0: invokevirtual net/minecraft/world/phys/Vec3.x ()D
+      // 0c3: dsub
+      // 0c4: d2f
+      // 0c5: fstore 21
+      // 0c7: aload 3
+      // 0c8: getfield net/minecraft/world/phys/Vec3.y D
+      // 0cb: aload 20
+      // 0cd: invokevirtual net/minecraft/world/phys/Vec3.y ()D
+      // 0d0: dsub
+      // 0d1: d2f
+      // 0d2: fstore 22
+      // 0d4: aload 3
+      // 0d5: getfield net/minecraft/world/phys/Vec3.z D
+      // 0d8: aload 20
+      // 0da: invokevirtual net/minecraft/world/phys/Vec3.z ()D
+      // 0dd: dsub
+      // 0de: d2f
+      // 0df: fstore 23
+      // 0e1: aload 4
+      // 0e3: getfield net/minecraft/world/phys/Vec3.x D
+      // 0e6: aload 20
+      // 0e8: invokevirtual net/minecraft/world/phys/Vec3.x ()D
+      // 0eb: dsub
+      // 0ec: d2f
+      // 0ed: fstore 24
+      // 0ef: aload 4
+      // 0f1: getfield net/minecraft/world/phys/Vec3.y D
+      // 0f4: aload 20
+      // 0f6: invokevirtual net/minecraft/world/phys/Vec3.y ()D
+      // 0f9: dsub
+      // 0fa: d2f
+      // 0fb: fstore 25
+      // 0fd: aload 4
+      // 0ff: getfield net/minecraft/world/phys/Vec3.z D
+      // 102: aload 20
+      // 104: invokevirtual net/minecraft/world/phys/Vec3.z ()D
+      // 107: dsub
+      // 108: d2f
+      // 109: fstore 26
+      // 10b: aload 1
+      // 10c: fload 21
+      // 10e: fload 22
+      // 110: iload 14
+      // 112: iload 15
+      // 114: fload 23
+      // 116: iload 16
+      // 118: i2c
+      // 119: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 11c: aload 7
+      // 11e: lload 17
+      // 120: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 123: pop
+      // 124: aload 1
+      // 125: fload 24
+      // 127: fload 25
+      // 129: iload 14
+      // 12b: iload 15
+      // 12d: fload 26
+      // 12f: iload 16
+      // 131: i2c
+      // 132: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 135: aload 8
+      // 137: lload 17
+      // 139: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 13c: pop
+      // 13d: return
+
+=== private final void X(AABB param1, wg param2, long param3, Color param5, Direction param6) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/fz.a J
+      // 003: lload 3
+      // 004: lxor
+      // 005: lstore 3
+      // 006: lload 3
+      // 007: dup2
+      // 008: ldc2_w 101105023280947
+      // 00b: lxor
+      // 00c: lstore 7
+      // 00e: dup2
+      // 00f: ldc2_w 52064858095244
+      // 012: lxor
+      // 013: dup2
+      // 014: bipush 32
+      // 016: lushr
+      // 017: l2i
+      // 018: istore 9
+      // 01a: dup2
+      // 01b: bipush 32
+      // 01d: lshl
+      // 01e: bipush 48
+      // 020: lushr
+      // 021: l2i
+      // 022: istore 10
+      // 024: dup2
+      // 025: bipush 48
+      // 027: lshl
+      // 028: bipush 48
+      // 02a: lushr
+      // 02b: l2i
+      // 02c: istore 11
+      // 02e: pop2
+      // 02f: dup2
+      // 030: ldc2_w 95549438436244
+      // 033: lxor
+      // 034: lstore 12
+      // 036: pop2
+      // 037: lload 7
+      // 039: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 03c: invokevirtual net/minecraft/client/Minecraft.getEntityRenderDispatcher ()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+      // 03f: getfield net/minecraft/client/renderer/entity/EntityRenderDispatcher.camera Lnet/minecraft/client/Camera;
+      // 042: dup
+      // 043: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 046: invokevirtual net/minecraft/client/Camera.position ()Lnet/minecraft/world/phys/Vec3;
+      // 049: dup
+      // 04a: sipush 23481
+      // 04d: ldc2_w 4939438567290742407
+      // 050: lload 3
+      // 051: lxor
+      // 052: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 057: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 05a: astore 15
+      // 05c: ldc2_w 8274972765000525252
+      // 05f: lload 3
+      // 060: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 065: aload 1
+      // 066: getfield net/minecraft/world/phys/AABB.minX D
+      // 069: aload 15
+      // 06b: invokevirtual net/minecraft/world/phys/Vec3.x ()D
+      // 06e: dsub
+      // 06f: d2f
+      // 070: fstore 16
+      // 072: aload 1
+      // 073: getfield net/minecraft/world/phys/AABB.minY D
+      // 076: aload 15
+      // 078: invokevirtual net/minecraft/world/phys/Vec3.y ()D
+      // 07b: dsub
+      // 07c: d2f
+      // 07d: fstore 17
+      // 07f: aload 1
+      // 080: getfield net/minecraft/world/phys/AABB.minZ D
+      // 083: aload 15
+      // 085: invokevirtual net/minecraft/world/phys/Vec3.z ()D
+      // 088: dsub
+      // 089: d2f
+      // 08a: fstore 18
+      // 08c: astore 14
+      // 08e: aload 1
+      // 08f: getfield net/minecraft/world/phys/AABB.maxX D
+      // 092: aload 15
+      // 094: invokevirtual net/minecraft/world/phys/Vec3.x ()D
+      // 097: dsub
+      // 098: d2f
+      // 099: fstore 19
+      // 09b: aload 1
+      // 09c: getfield net/minecraft/world/phys/AABB.maxY D
+      // 09f: aload 15
+      // 0a1: invokevirtual net/minecraft/world/phys/Vec3.y ()D
+      // 0a4: dsub
+      // 0a5: d2f
+      // 0a6: fstore 20
+      // 0a8: aload 1
+      // 0a9: getfield net/minecraft/world/phys/AABB.maxZ D
+      // 0ac: aload 15
+      // 0ae: invokevirtual net/minecraft/world/phys/Vec3.z ()D
+      // 0b1: dsub
+      // 0b2: d2f
+      // 0b3: fstore 21
+      // 0b5: aload 14
+      // 0b7: ifnull 1b2
+      // 0ba: aload 6
+      // 0bc: getstatic su/catlean/qj.C [I
+      // 0bf: swap
+      // 0c0: invokevirtual net/minecraft/core/Direction.ordinal ()I
+      // 0c3: iaload
+      // 0c4: tableswitch 1275 1 6 50 265 467 669 871 1073
+      // 0ec: ldc2_w 8286406978026622741
+      // 0ef: lload 3
+      // 0f0: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f5: athrow
+      // 0f6: aload 2
+      // 0f7: fload 16
+      // 0f9: fload 20
+      // 0fb: iload 9
+      // 0fd: iload 10
+      // 0ff: fload 18
+      // 101: iload 11
+      // 103: i2c
+      // 104: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 107: aload 5
+      // 109: lload 12
+      // 10b: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 10e: pop
+      // 10f: aload 2
+      // 110: fload 19
+      // 112: fload 20
+      // 114: iload 9
+      // 116: iload 10
+      // 118: fload 18
+      // 11a: iload 11
+      // 11c: i2c
+      // 11d: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 120: aload 5
+      // 122: lload 12
+      // 124: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 127: pop
+      // 128: aload 2
+      // 129: fload 19
+      // 12b: fload 20
+      // 12d: iload 9
+      // 12f: iload 10
+      // 131: fload 18
+      // 133: iload 11
+      // 135: i2c
+      // 136: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 139: aload 5
+      // 13b: lload 12
+      // 13d: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 140: pop
+      // 141: aload 2
+      // 142: fload 19
+      // 144: fload 20
+      // 146: iload 9
+      // 148: iload 10
+      // 14a: fload 21
+      // 14c: iload 11
+      // 14e: i2c
+      // 14f: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 152: aload 5
+      // 154: lload 12
+      // 156: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 159: pop
+      // 15a: aload 2
+      // 15b: fload 19
+      // 15d: fload 20
+      // 15f: iload 9
+      // 161: iload 10
+      // 163: fload 21
+      // 165: iload 11
+      // 167: i2c
+      // 168: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 16b: aload 5
+      // 16d: lload 12
+      // 16f: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 172: pop
+      // 173: aload 2
+      // 174: fload 16
+      // 176: fload 20
+      // 178: iload 9
+      // 17a: iload 10
+      // 17c: fload 21
+      // 17e: iload 11
+      // 180: i2c
+      // 181: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 184: aload 5
+      // 186: lload 12
+      // 188: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 18b: pop
+      // 18c: aload 2
+      // 18d: fload 16
+      // 18f: fload 20
+      // 191: iload 9
+      // 193: iload 10
+      // 195: fload 21
+      // 197: iload 11
+      // 199: i2c
+      // 19a: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 19d: aload 5
+      // 19f: lload 12
+      // 1a1: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1a4: pop
+      // 1a5: goto 1b2
+      // 1a8: ldc2_w 8286406978026622741
+      // 1ab: lload 3
+      // 1ac: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1b1: athrow
+      // 1b2: aload 2
+      // 1b3: fload 16
+      // 1b5: fload 20
+      // 1b7: iload 9
+      // 1b9: iload 10
+      // 1bb: fload 18
+      // 1bd: iload 11
+      // 1bf: i2c
+      // 1c0: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1c3: aload 5
+      // 1c5: lload 12
+      // 1c7: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1ca: goto 5c7
+      // 1cd: aload 2
+      // 1ce: fload 16
+      // 1d0: fload 17
+      // 1d2: iload 9
+      // 1d4: iload 10
+      // 1d6: fload 18
+      // 1d8: iload 11
+      // 1da: i2c
+      // 1db: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1de: aload 5
+      // 1e0: lload 12
+      // 1e2: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1e5: pop
+      // 1e6: aload 2
+      // 1e7: fload 19
+      // 1e9: fload 17
+      // 1eb: iload 9
+      // 1ed: iload 10
+      // 1ef: fload 18
+      // 1f1: iload 11
+      // 1f3: i2c
+      // 1f4: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1f7: aload 5
+      // 1f9: lload 12
+      // 1fb: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1fe: pop
+      // 1ff: aload 2
+      // 200: fload 19
+      // 202: fload 17
+      // 204: iload 9
+      // 206: iload 10
+      // 208: fload 18
+      // 20a: iload 11
+      // 20c: i2c
+      // 20d: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 210: aload 5
+      // 212: lload 12
+      // 214: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 217: pop
+      // 218: aload 2
+      // 219: fload 19
+      // 21b: fload 17
+      // 21d: iload 9
+      // 21f: iload 10
+      // 221: fload 21
+      // 223: iload 11
+      // 225: i2c
+      // 226: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 229: aload 5
+      // 22b: lload 12
+      // 22d: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 230: pop
+      // 231: aload 2
+      // 232: fload 19
+      // 234: fload 17
+      // 236: iload 9
+      // 238: iload 10
+      // 23a: fload 21
+      // 23c: iload 11
+      // 23e: i2c
+      // 23f: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 242: aload 5
+      // 244: lload 12
+      // 246: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 249: pop
+      // 24a: aload 2
+      // 24b: fload 16
+      // 24d: fload 17
+      // 24f: iload 9
+      // 251: iload 10
+      // 253: fload 21
+      // 255: iload 11
+      // 257: i2c
+      // 258: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 25b: aload 5
+      // 25d: lload 12
+      // 25f: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 262: pop
+      // 263: aload 2
+      // 264: fload 16
+      // 266: fload 17
+      // 268: iload 9
+      // 26a: iload 10
+      // 26c: fload 21
+      // 26e: iload 11
+      // 270: i2c
+      // 271: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 274: aload 5
+      // 276: lload 12
+      // 278: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 27b: pop
+      // 27c: aload 2
+      // 27d: fload 16
+      // 27f: fload 17
+      // 281: iload 9
+      // 283: iload 10
+      // 285: fload 18
+      // 287: iload 11
+      // 289: i2c
+      // 28a: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 28d: aload 5
+      // 28f: lload 12
+      // 291: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 294: goto 5c7
+      // 297: aload 2
+      // 298: fload 16
+      // 29a: fload 17
+      // 29c: iload 9
+      // 29e: iload 10
+      // 2a0: fload 18
+      // 2a2: iload 11
+      // 2a4: i2c
+      // 2a5: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2a8: aload 5
+      // 2aa: lload 12
+      // 2ac: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2af: pop
+      // 2b0: aload 2
+      // 2b1: fload 19
+      // 2b3: fload 17
+      // 2b5: iload 9
+      // 2b7: iload 10
+      // 2b9: fload 18
+      // 2bb: iload 11
+      // 2bd: i2c
+      // 2be: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2c1: aload 5
+      // 2c3: lload 12
+      // 2c5: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2c8: pop
+      // 2c9: aload 2
+      // 2ca: fload 19
+      // 2cc: fload 17
+      // 2ce: iload 9
+      // 2d0: iload 10
+      // 2d2: fload 18
+      // 2d4: iload 11
+      // 2d6: i2c
+      // 2d7: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2da: aload 5
+      // 2dc: lload 12
+      // 2de: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2e1: pop
+      // 2e2: aload 2
+      // 2e3: fload 19
+      // 2e5: fload 20
+      // 2e7: iload 9
+      // 2e9: iload 10
+      // 2eb: fload 18
+      // 2ed: iload 11
+      // 2ef: i2c
+      // 2f0: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2f3: aload 5
+      // 2f5: lload 12
+      // 2f7: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2fa: pop
+      // 2fb: aload 2
+      // 2fc: fload 19
+      // 2fe: fload 20
+      // 300: iload 9
+      // 302: iload 10
+      // 304: fload 18
+      // 306: iload 11
+      // 308: i2c
+      // 309: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 30c: aload 5
+      // 30e: lload 12
+      // 310: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 313: pop
+      // 314: aload 2
+      // 315: fload 16
+      // 317: fload 20
+      // 319: iload 9
+      // 31b: iload 10
+      // 31d: fload 18
+      // 31f: iload 11
+      // 321: i2c
+      // 322: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 325: aload 5
+      // 327: lload 12
+      // 329: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 32c: pop
+      // 32d: aload 2
+      // 32e: fload 16
+      // 330: fload 20
+      // 332: iload 9
+      // 334: iload 10
+      // 336: fload 18
+      // 338: iload 11
+      // 33a: i2c
+      // 33b: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 33e: aload 5
+      // 340: lload 12
+      // 342: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 345: pop
+      // 346: aload 2
+      // 347: fload 16
+      // 349: fload 17
+      // 34b: iload 9
+      // 34d: iload 10
+      // 34f: fload 18
+      // 351: iload 11
+      // 353: i2c
+      // 354: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 357: aload 5
+      // 359: lload 12
+      // 35b: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 35e: goto 5c7
+      // 361: aload 2
+      // 362: fload 16
+      // 364: fload 17
+      // 366: iload 9
+      // 368: iload 10
+      // 36a: fload 21
+      // 36c: iload 11
+      // 36e: i2c
+      // 36f: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 372: aload 5
+      // 374: lload 12
+      // 376: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 379: pop
+      // 37a: aload 2
+      // 37b: fload 19
+      // 37d: fload 17
+      // 37f: iload 9
+      // 381: iload 10
+      // 383: fload 21
+      // 385: iload 11
+      // 387: i2c
+      // 388: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 38b: aload 5
+      // 38d: lload 12
+      // 38f: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 392: pop
+      // 393: aload 2
+      // 394: fload 19
+      // 396: fload 17
+      // 398: iload 9
+      // 39a: iload 10
+      // 39c: fload 21
+      // 39e: iload 11
+      // 3a0: i2c
+      // 3a1: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 3a4: aload 5
+      // 3a6: lload 12
+      // 3a8: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 3ab: pop
+      // 3ac: aload 2
+      // 3ad: fload 19
+      // 3af: fload 20
+      // 3b1: iload 9
+      // 3b3: iload 10
+      // 3b5: fload 21
+      // 3b7: iload 11
+      // 3b9: i2c
+      // 3ba: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 3bd: aload 5
+      // 3bf: lload 12
+      // 3c1: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 3c4: pop
+      // 3c5: aload 2
+      // 3c6: fload 19
+      // 3c8: fload 20
+      // 3ca: iload 9
+      // 3cc: iload 10
+      // 3ce: fload 21
+      // 3d0: iload 11
+      // 3d2: i2c
+      // 3d3: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 3d6: aload 5
+      // 3d8: lload 12
+      // 3da: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 3dd: pop
+      // 3de: aload 2
+      // 3df: fload 16
+      // 3e1: fload 20
+      // 3e3: iload 9
+      // 3e5: iload 10
+      // 3e7: fload 21
+      // 3e9: iload 11
+      // 3eb: i2c
+      // 3ec: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 3ef: aload 5
+      // 3f1: lload 12
+      // 3f3: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 3f6: pop
+      // 3f7: aload 2
+      // 3f8: fload 16
+      // 3fa: fload 20
+      // 3fc: iload 9
+      // 3fe: iload 10
+      // 400: fload 21
+      // 402: iload 11
+      // 404: i2c
+      // 405: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 408: aload 5
+      // 40a: lload 12
+      // 40c: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 40f: pop
+      // 410: aload 2
+      // 411: fload 16
+      // 413: fload 17
+      // 415: iload 9
+      // 417: iload 10
+      // 419: fload 21
+      // 41b: iload 11
+      // 41d: i2c
+      // 41e: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 421: aload 5
+      // 423: lload 12
+      // 425: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 428: goto 5c7
+      // 42b: aload 2
+      // 42c: fload 16
+      // 42e: fload 17
+      // 430: iload 9
+      // 432: iload 10
+      // 434: fload 18
+      // 436: iload 11
+      // 438: i2c
+      // 439: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 43c: aload 5
+      // 43e: lload 12
+      // 440: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 443: pop
+      // 444: aload 2
+      // 445: fload 16
+      // 447: fload 17
+      // 449: iload 9
+      // 44b: iload 10
+      // 44d: fload 21
+      // 44f: iload 11
+      // 451: i2c
+      // 452: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 455: aload 5
+      // 457: lload 12
+      // 459: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 45c: pop
+      // 45d: aload 2
+      // 45e: fload 16
+      // 460: fload 17
+      // 462: iload 9
+      // 464: iload 10
+      // 466: fload 21
+      // 468: iload 11
+      // 46a: i2c
+      // 46b: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 46e: aload 5
+      // 470: lload 12
+      // 472: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 475: pop
+      // 476: aload 2
+      // 477: fload 16
+      // 479: fload 20
+      // 47b: iload 9
+      // 47d: iload 10
+      // 47f: fload 21
+      // 481: iload 11
+      // 483: i2c
+      // 484: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 487: aload 5
+      // 489: lload 12
+      // 48b: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 48e: pop
+      // 48f: aload 2
+      // 490: fload 16
+      // 492: fload 20
+      // 494: iload 9
+      // 496: iload 10
+      // 498: fload 21
+      // 49a: iload 11
+      // 49c: i2c
+      // 49d: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 4a0: aload 5
+      // 4a2: lload 12
+      // 4a4: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 4a7: pop
+      // 4a8: aload 2
+      // 4a9: fload 16
+      // 4ab: fload 20
+      // 4ad: iload 9
+      // 4af: iload 10
+      // 4b1: fload 18
+      // 4b3: iload 11
+      // 4b5: i2c
+      // 4b6: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 4b9: aload 5
+      // 4bb: lload 12
+      // 4bd: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 4c0: pop
+      // 4c1: aload 2
+      // 4c2: fload 16
+      // 4c4: fload 20
+      // 4c6: iload 9
+      // 4c8: iload 10
+      // 4ca: fload 18
+      // 4cc: iload 11
+      // 4ce: i2c
+      // 4cf: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 4d2: aload 5
+      // 4d4: lload 12
+      // 4d6: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 4d9: pop
+      // 4da: aload 2
+      // 4db: fload 16
+      // 4dd: fload 17
+      // 4df: iload 9
+      // 4e1: iload 10
+      // 4e3: fload 18
+      // 4e5: iload 11
+      // 4e7: i2c
+      // 4e8: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 4eb: aload 5
+      // 4ed: lload 12
+      // 4ef: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 4f2: goto 5c7
+      // 4f5: aload 2
+      // 4f6: fload 19
+      // 4f8: fload 17
+      // 4fa: iload 9
+      // 4fc: iload 10
+      // 4fe: fload 18
+      // 500: iload 11
+      // 502: i2c
+      // 503: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 506: aload 5
+      // 508: lload 12
+      // 50a: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 50d: pop
+      // 50e: aload 2
+      // 50f: fload 19
+      // 511: fload 17
+      // 513: iload 9
+      // 515: iload 10
+      // 517: fload 21
+      // 519: iload 11
+      // 51b: i2c
+      // 51c: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 51f: aload 5
+      // 521: lload 12
+      // 523: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 526: pop
+      // 527: aload 2
+      // 528: fload 19
+      // 52a: fload 17
+      // 52c: iload 9
+      // 52e: iload 10
+      // 530: fload 21
+      // 532: iload 11
+      // 534: i2c
+      // 535: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 538: aload 5
+      // 53a: lload 12
+      // 53c: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 53f: pop
+      // 540: aload 2
+      // 541: fload 19
+      // 543: fload 20
+      // 545: iload 9
+      // 547: iload 10
+      // 549: fload 21
+      // 54b: iload 11
+      // 54d: i2c
+      // 54e: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 551: aload 5
+      // 553: lload 12
+      // 555: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 558: pop
+      // 559: aload 2
+      // 55a: fload 19
+      // 55c: fload 20
+      // 55e: iload 9
+      // 560: iload 10
+      // 562: fload 21
+      // 564: iload 11
+      // 566: i2c
+      // 567: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 56a: aload 5
+      // 56c: lload 12
+      // 56e: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 571: pop
+      // 572: aload 2
+      // 573: fload 19
+      // 575: fload 20
+      // 577: iload 9
+      // 579: iload 10
+      // 57b: fload 18
+      // 57d: iload 11
+      // 57f: i2c
+      // 580: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 583: aload 5
+      // 585: lload 12
+      // 587: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 58a: pop
+      // 58b: aload 2
+      // 58c: fload 19
+      // 58e: fload 20
+      // 590: iload 9
+      // 592: iload 10
+      // 594: fload 18
+      // 596: iload 11
+      // 598: i2c
+      // 599: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 59c: aload 5
+      // 59e: lload 12
+      // 5a0: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 5a3: pop
+      // 5a4: aload 2
+      // 5a5: fload 19
+      // 5a7: fload 17
+      // 5a9: iload 9
+      // 5ab: iload 10
+      // 5ad: fload 18
+      // 5af: iload 11
+      // 5b1: i2c
+      // 5b2: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 5b5: aload 5
+      // 5b7: lload 12
+      // 5b9: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 5bc: goto 5c7
+      // 5bf: new kotlin/NoWhenBranchMatchedException
+      // 5c2: dup
+      // 5c3: invokespecial kotlin/NoWhenBranchMatchedException.<init> ()V
+      // 5c6: athrow
+      // 5c7: pop
+      // 5c8: return
+
+=== private final void t(short param1, int param2, char param3, AABB param4, wg param5, Color param6, Direction param7) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: iload 1
+      // 001: i2l
+      // 002: bipush 48
+      // 004: lshl
+      // 005: iload 2
+      // 006: i2l
+      // 007: bipush 32
+      // 009: lshl
+      // 00a: bipush 16
+      // 00c: lushr
+      // 00d: lor
+      // 00e: iload 3
+      // 00f: i2l
+      // 010: bipush 48
+      // 012: lshl
+      // 013: bipush 48
+      // 015: lushr
+      // 016: lor
+      // 017: getstatic su/catlean/fz.a J
+      // 01a: lxor
+      // 01b: lstore 8
+      // 01d: lload 8
+      // 01f: dup2
+      // 020: ldc2_w 113930817108053
+      // 023: lxor
+      // 024: lstore 10
+      // 026: dup2
+      // 027: ldc2_w 21099131806186
+      // 02a: lxor
+      // 02b: dup2
+      // 02c: bipush 32
+      // 02e: lushr
+      // 02f: l2i
+      // 030: istore 12
+      // 032: dup2
+      // 033: bipush 32
+      // 035: lshl
+      // 036: bipush 48
+      // 038: lushr
+      // 039: l2i
+      // 03a: istore 13
+      // 03c: dup2
+      // 03d: bipush 48
+      // 03f: lshl
+      // 040: bipush 48
+      // 042: lushr
+      // 043: l2i
+      // 044: istore 14
+      // 046: pop2
+      // 047: dup2
+      // 048: ldc2_w 117149985717490
+      // 04b: lxor
+      // 04c: lstore 15
+      // 04e: pop2
+      // 04f: ldc2_w -1319370480293119326
+      // 052: lload 8
+      // 054: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 059: lload 10
+      // 05b: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 05e: invokevirtual net/minecraft/client/Minecraft.getEntityRenderDispatcher ()Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;
+      // 061: getfield net/minecraft/client/renderer/entity/EntityRenderDispatcher.camera Lnet/minecraft/client/Camera;
+      // 064: dup
+      // 065: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 068: invokevirtual net/minecraft/client/Camera.position ()Lnet/minecraft/world/phys/Vec3;
+      // 06b: dup
+      // 06c: sipush 23481
+      // 06f: ldc2_w 4939416754140232161
+      // 072: lload 8
+      // 074: lxor
+      // 075: invokedynamic g (IJ)Ljava/lang/String; bsm=su/catlean/fz.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 07a: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 07d: astore 18
+      // 07f: aload 4
+      // 081: getfield net/minecraft/world/phys/AABB.minX D
+      // 084: aload 18
+      // 086: invokevirtual net/minecraft/world/phys/Vec3.x ()D
+      // 089: dsub
+      // 08a: d2f
+      // 08b: fstore 19
+      // 08d: astore 17
+      // 08f: aload 4
+      // 091: getfield net/minecraft/world/phys/AABB.minY D
+      // 094: aload 18
+      // 096: invokevirtual net/minecraft/world/phys/Vec3.y ()D
+      // 099: dsub
+      // 09a: d2f
+      // 09b: fstore 20
+      // 09d: aload 4
+      // 09f: getfield net/minecraft/world/phys/AABB.minZ D
+      // 0a2: aload 18
+      // 0a4: invokevirtual net/minecraft/world/phys/Vec3.z ()D
+      // 0a7: dsub
+      // 0a8: d2f
+      // 0a9: fstore 21
+      // 0ab: aload 4
+      // 0ad: getfield net/minecraft/world/phys/AABB.maxX D
+      // 0b0: aload 18
+      // 0b2: invokevirtual net/minecraft/world/phys/Vec3.x ()D
+      // 0b5: dsub
+      // 0b6: d2f
+      // 0b7: fstore 22
+      // 0b9: aload 4
+      // 0bb: getfield net/minecraft/world/phys/AABB.maxY D
+      // 0be: aload 18
+      // 0c0: invokevirtual net/minecraft/world/phys/Vec3.y ()D
+      // 0c3: dsub
+      // 0c4: d2f
+      // 0c5: fstore 23
+      // 0c7: aload 4
+      // 0c9: getfield net/minecraft/world/phys/AABB.maxZ D
+      // 0cc: aload 18
+      // 0ce: invokevirtual net/minecraft/world/phys/Vec3.z ()D
+      // 0d1: dsub
+      // 0d2: d2f
+      // 0d3: fstore 24
+      // 0d5: aload 17
+      // 0d7: ifnull 173
+      // 0da: aload 7
+      // 0dc: getstatic su/catlean/qj.C [I
+      // 0df: swap
+      // 0e0: invokevirtual net/minecraft/core/Direction.ordinal ()I
+      // 0e3: iaload
+      // 0e4: tableswitch 701 1 6 51 171 277 383 489 595
+      // 10c: ldc2_w -1326020555634716557
+      // 10f: lload 8
+      // 111: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 116: athrow
+      // 117: aload 5
+      // 119: fload 19
+      // 11b: fload 23
+      // 11d: iload 12
+      // 11f: iload 13
+      // 121: fload 21
+      // 123: iload 14
+      // 125: i2c
+      // 126: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 129: aload 6
+      // 12b: lload 15
+      // 12d: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 130: pop
+      // 131: aload 5
+      // 133: fload 22
+      // 135: fload 23
+      // 137: iload 12
+      // 139: iload 13
+      // 13b: fload 21
+      // 13d: iload 14
+      // 13f: i2c
+      // 140: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 143: aload 6
+      // 145: lload 15
+      // 147: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 14a: pop
+      // 14b: aload 5
+      // 14d: fload 22
+      // 14f: fload 23
+      // 151: iload 12
+      // 153: iload 13
+      // 155: fload 24
+      // 157: iload 14
+      // 159: i2c
+      // 15a: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 15d: aload 6
+      // 15f: lload 15
+      // 161: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 164: pop
+      // 165: goto 173
+      // 168: ldc2_w -1326020555634716557
+      // 16b: lload 8
+      // 16d: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 172: athrow
+      // 173: aload 5
+      // 175: fload 19
+      // 177: fload 23
+      // 179: iload 12
+      // 17b: iload 13
+      // 17d: fload 24
+      // 17f: iload 14
+      // 181: i2c
+      // 182: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 185: aload 6
+      // 187: lload 15
+      // 189: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 18c: goto 3a9
+      // 18f: aload 5
+      // 191: fload 19
+      // 193: fload 20
+      // 195: iload 12
+      // 197: iload 13
+      // 199: fload 21
+      // 19b: iload 14
+      // 19d: i2c
+      // 19e: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1a1: aload 6
+      // 1a3: lload 15
+      // 1a5: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1a8: pop
+      // 1a9: aload 5
+      // 1ab: fload 22
+      // 1ad: fload 20
+      // 1af: iload 12
+      // 1b1: iload 13
+      // 1b3: fload 21
+      // 1b5: iload 14
+      // 1b7: i2c
+      // 1b8: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1bb: aload 6
+      // 1bd: lload 15
+      // 1bf: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1c2: pop
+      // 1c3: aload 5
+      // 1c5: fload 22
+      // 1c7: fload 20
+      // 1c9: iload 12
+      // 1cb: iload 13
+      // 1cd: fload 24
+      // 1cf: iload 14
+      // 1d1: i2c
+      // 1d2: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1d5: aload 6
+      // 1d7: lload 15
+      // 1d9: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1dc: pop
+      // 1dd: aload 5
+      // 1df: fload 19
+      // 1e1: fload 20
+      // 1e3: iload 12
+      // 1e5: iload 13
+      // 1e7: fload 24
+      // 1e9: iload 14
+      // 1eb: i2c
+      // 1ec: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1ef: aload 6
+      // 1f1: lload 15
+      // 1f3: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1f6: goto 3a9
+      // 1f9: aload 5
+      // 1fb: fload 19
+      // 1fd: fload 20
+      // 1ff: iload 12
+      // 201: iload 13
+      // 203: fload 21
+      // 205: iload 14
+      // 207: i2c
+      // 208: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 20b: aload 6
+      // 20d: lload 15
+      // 20f: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 212: pop
+      // 213: aload 5
+      // 215: fload 22
+      // 217: fload 20
+      // 219: iload 12
+      // 21b: iload 13
+      // 21d: fload 21
+      // 21f: iload 14
+      // 221: i2c
+      // 222: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 225: aload 6
+      // 227: lload 15
+      // 229: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 22c: pop
+      // 22d: aload 5
+      // 22f: fload 22
+      // 231: fload 23
+      // 233: iload 12
+      // 235: iload 13
+      // 237: fload 21
+      // 239: iload 14
+      // 23b: i2c
+      // 23c: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 23f: aload 6
+      // 241: lload 15
+      // 243: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 246: pop
+      // 247: aload 5
+      // 249: fload 19
+      // 24b: fload 23
+      // 24d: iload 12
+      // 24f: iload 13
+      // 251: fload 21
+      // 253: iload 14
+      // 255: i2c
+      // 256: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 259: aload 6
+      // 25b: lload 15
+      // 25d: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 260: goto 3a9
+      // 263: aload 5
+      // 265: fload 19
+      // 267: fload 20
+      // 269: iload 12
+      // 26b: iload 13
+      // 26d: fload 24
+      // 26f: iload 14
+      // 271: i2c
+      // 272: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 275: aload 6
+      // 277: lload 15
+      // 279: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 27c: pop
+      // 27d: aload 5
+      // 27f: fload 22
+      // 281: fload 20
+      // 283: iload 12
+      // 285: iload 13
+      // 287: fload 24
+      // 289: iload 14
+      // 28b: i2c
+      // 28c: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 28f: aload 6
+      // 291: lload 15
+      // 293: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 296: pop
+      // 297: aload 5
+      // 299: fload 22
+      // 29b: fload 23
+      // 29d: iload 12
+      // 29f: iload 13
+      // 2a1: fload 24
+      // 2a3: iload 14
+      // 2a5: i2c
+      // 2a6: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2a9: aload 6
+      // 2ab: lload 15
+      // 2ad: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2b0: pop
+      // 2b1: aload 5
+      // 2b3: fload 19
+      // 2b5: fload 23
+      // 2b7: iload 12
+      // 2b9: iload 13
+      // 2bb: fload 24
+      // 2bd: iload 14
+      // 2bf: i2c
+      // 2c0: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2c3: aload 6
+      // 2c5: lload 15
+      // 2c7: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2ca: goto 3a9
+      // 2cd: aload 5
+      // 2cf: fload 19
+      // 2d1: fload 20
+      // 2d3: iload 12
+      // 2d5: iload 13
+      // 2d7: fload 21
+      // 2d9: iload 14
+      // 2db: i2c
+      // 2dc: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2df: aload 6
+      // 2e1: lload 15
+      // 2e3: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2e6: pop
+      // 2e7: aload 5
+      // 2e9: fload 19
+      // 2eb: fload 20
+      // 2ed: iload 12
+      // 2ef: iload 13
+      // 2f1: fload 24
+      // 2f3: iload 14
+      // 2f5: i2c
+      // 2f6: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2f9: aload 6
+      // 2fb: lload 15
+      // 2fd: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 300: pop
+      // 301: aload 5
+      // 303: fload 19
+      // 305: fload 23
+      // 307: iload 12
+      // 309: iload 13
+      // 30b: fload 24
+      // 30d: iload 14
+      // 30f: i2c
+      // 310: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 313: aload 6
+      // 315: lload 15
+      // 317: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 31a: pop
+      // 31b: aload 5
+      // 31d: fload 19
+      // 31f: fload 23
+      // 321: iload 12
+      // 323: iload 13
+      // 325: fload 21
+      // 327: iload 14
+      // 329: i2c
+      // 32a: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 32d: aload 6
+      // 32f: lload 15
+      // 331: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 334: goto 3a9
+      // 337: aload 5
+      // 339: fload 22
+      // 33b: fload 20
+      // 33d: iload 12
+      // 33f: iload 13
+      // 341: fload 21
+      // 343: iload 14
+      // 345: i2c
+      // 346: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 349: aload 6
+      // 34b: lload 15
+      // 34d: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 350: pop
+      // 351: aload 5
+      // 353: fload 22
+      // 355: fload 20
+      // 357: iload 12
+      // 359: iload 13
+      // 35b: fload 24
+      // 35d: iload 14
+      // 35f: i2c
+      // 360: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 363: aload 6
+      // 365: lload 15
+      // 367: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 36a: pop
+      // 36b: aload 5
+      // 36d: fload 22
+      // 36f: fload 23
+      // 371: iload 12
+      // 373: iload 13
+      // 375: fload 24
+      // 377: iload 14
+      // 379: i2c
+      // 37a: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 37d: aload 6
+      // 37f: lload 15
+      // 381: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 384: pop
+      // 385: aload 5
+      // 387: fload 22
+      // 389: fload 23
+      // 38b: iload 12
+      // 38d: iload 13
+      // 38f: fload 21
+      // 391: iload 14
+      // 393: i2c
+      // 394: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 397: aload 6
+      // 399: lload 15
+      // 39b: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 39e: goto 3a9
+      // 3a1: new kotlin/NoWhenBranchMatchedException
+      // 3a4: dup
+      // 3a5: invokespecial kotlin/NoWhenBranchMatchedException.<init> ()V
+      // 3a8: athrow
+      // 3a9: pop
+      // 3aa: return
+
+=== private final void x(int param1, char param2, short param3) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: iload 1
+      // 001: i2l
+      // 002: bipush 32
+      // 004: lshl
+      // 005: iload 2
+      // 006: i2l
+      // 007: bipush 48
+      // 009: lshl
+      // 00a: bipush 32
+      // 00c: lushr
+      // 00d: lor
+      // 00e: iload 3
+      // 00f: i2l
+      // 010: bipush 48
+      // 012: lshl
+      // 013: bipush 48
+      // 015: lushr
+      // 016: lor
+      // 017: getstatic su/catlean/fz.a J
+      // 01a: lxor
+      // 01b: lstore 4
+      // 01d: lload 4
+      // 01f: dup2
+      // 020: ldc2_w 36459205146794
+      // 023: lxor
+      // 024: lstore 6
+      // 026: pop2
+      // 027: ldc2_w -5958296118622897571
+      // 02a: lload 4
+      // 02c: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 031: astore 8
+      // 033: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 036: aload 8
+      // 038: ifnull 08b
+      // 03b: ifnonnull 080
+      // 03e: goto 04c
+      // 041: ldc2_w -5951997415172108148
+      // 044: lload 4
+      // 046: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 04b: athrow
+      // 04c: new com/mojang/blaze3d/pipeline/MainTarget
+      // 04f: dup
+      // 050: lload 6
+      // 052: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 055: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 058: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 05b: getfield com/mojang/blaze3d/pipeline/RenderTarget.width I
+      // 05e: lload 6
+      // 060: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 063: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 066: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 069: getfield com/mojang/blaze3d/pipeline/RenderTarget.height I
+      // 06c: invokespecial com/mojang/blaze3d/pipeline/MainTarget.<init> (II)V
+      // 06f: putstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 072: goto 080
+      // 075: ldc2_w -5951997415172108148
+      // 078: lload 4
+      // 07a: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 07f: athrow
+      // 080: lload 6
+      // 082: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 085: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 088: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 08b: getfield com/mojang/blaze3d/pipeline/RenderTarget.width I
+      // 08e: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 091: dup
+      // 092: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 095: getfield com/mojang/blaze3d/pipeline/MainTarget.width I
+      // 098: iload 1
+      // 099: iflt 0d8
+      // 09c: aload 8
+      // 09e: ifnull 0d8
+      // 0a1: if_icmpne 0db
+      // 0a4: goto 0b2
+      // 0a7: ldc2_w -5951997415172108148
+      // 0aa: lload 4
+      // 0ac: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b1: athrow
+      // 0b2: lload 6
+      // 0b4: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0b7: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 0ba: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 0bd: getfield com/mojang/blaze3d/pipeline/RenderTarget.height I
+      // 0c0: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 0c3: dup
+      // 0c4: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0c7: getfield com/mojang/blaze3d/pipeline/MainTarget.height I
+      // 0ca: goto 0d8
+      // 0cd: ldc2_w -5951997415172108148
+      // 0d0: lload 4
+      // 0d2: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d7: athrow
+      // 0d8: if_icmpeq 10f
+      // 0db: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 0de: dup
+      // 0df: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0e2: lload 6
+      // 0e4: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0e7: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 0ea: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 0ed: getfield com/mojang/blaze3d/pipeline/RenderTarget.width I
+      // 0f0: lload 6
+      // 0f2: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0f5: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 0f8: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 0fb: getfield com/mojang/blaze3d/pipeline/RenderTarget.height I
+      // 0fe: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.resize (II)V
+      // 101: goto 10f
+      // 104: ldc2_w -5951997415172108148
+      // 107: lload 4
+      // 109: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 10e: athrow
+      // 10f: invokestatic com/mojang/blaze3d/systems/RenderSystem.getDevice ()Lcom/mojang/blaze3d/systems/GpuDevice;
+      // 112: invokevirtual com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder ()Lcom/mojang/blaze3d/systems/CommandEncoder;
+      // 115: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 118: dup
+      // 119: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 11c: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.getColorTexture ()Lcom/mojang/blaze3d/textures/GpuTexture;
+      // 11f: dup
+      // 120: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 123: new org/joml/Vector4f
+      // 126: dup
+      // 127: fconst_0
+      // 128: fconst_0
+      // 129: fconst_0
+      // 12a: fconst_0
+      // 12b: invokespecial org/joml/Vector4f.<init> (FFFF)V
+      // 12e: checkcast org/joml/Vector4fc
+      // 131: getstatic su/catlean/fz.T Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 134: dup
+      // 135: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 138: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.getDepthTexture ()Lcom/mojang/blaze3d/textures/GpuTexture;
+      // 13b: dup
+      // 13c: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 13f: dconst_1
+      // 140: invokevirtual com/mojang/blaze3d/systems/CommandEncoder.clearColorAndDepthTextures (Lcom/mojang/blaze3d/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/blaze3d/textures/GpuTexture;D)V
+      // 143: return
+
+=== private final void C(long param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/fz.a J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 17017504650197
+      // 00b: lxor
+      // 00c: lstore 3
+      // 00d: pop2
+      // 00e: ldc2_w -4165601586157072094
+      // 011: lload 1
+      // 012: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 017: astore 5
+      // 019: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 01c: aload 5
+      // 01e: ifnull 06c
+      // 021: ifnonnull 062
+      // 024: goto 031
+      // 027: ldc2_w -4172180777284994061
+      // 02a: lload 1
+      // 02b: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 030: athrow
+      // 031: new com/mojang/blaze3d/pipeline/MainTarget
+      // 034: dup
+      // 035: lload 3
+      // 036: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 039: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 03c: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 03f: getfield com/mojang/blaze3d/pipeline/RenderTarget.width I
+      // 042: lload 3
+      // 043: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 046: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 049: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 04c: getfield com/mojang/blaze3d/pipeline/RenderTarget.height I
+      // 04f: invokespecial com/mojang/blaze3d/pipeline/MainTarget.<init> (II)V
+      // 052: putstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 055: goto 062
+      // 058: ldc2_w -4172180777284994061
+      // 05b: lload 1
+      // 05c: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 061: athrow
+      // 062: lload 3
+      // 063: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 066: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 069: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 06c: getfield com/mojang/blaze3d/pipeline/RenderTarget.width I
+      // 06f: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 072: dup
+      // 073: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 076: getfield com/mojang/blaze3d/pipeline/MainTarget.width I
+      // 079: lload 1
+      // 07a: lconst_0
+      // 07b: lcmp
+      // 07c: iflt 0b8
+      // 07f: aload 5
+      // 081: ifnull 0b8
+      // 084: if_icmpne 0bb
+      // 087: goto 094
+      // 08a: ldc2_w -4172180777284994061
+      // 08d: lload 1
+      // 08e: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 093: athrow
+      // 094: lload 3
+      // 095: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 098: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 09b: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 09e: getfield com/mojang/blaze3d/pipeline/RenderTarget.height I
+      // 0a1: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 0a4: dup
+      // 0a5: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0a8: getfield com/mojang/blaze3d/pipeline/MainTarget.height I
+      // 0ab: goto 0b8
+      // 0ae: ldc2_w -4172180777284994061
+      // 0b1: lload 1
+      // 0b2: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b7: athrow
+      // 0b8: if_icmpeq 0ec
+      // 0bb: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 0be: dup
+      // 0bf: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0c2: lload 3
+      // 0c3: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0c6: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 0c9: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 0cc: getfield com/mojang/blaze3d/pipeline/RenderTarget.width I
+      // 0cf: lload 3
+      // 0d0: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0d3: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 0d6: invokevirtual net/minecraft/client/renderer/GameRenderer.mainRenderTarget ()Lcom/mojang/blaze3d/pipeline/RenderTarget;
+      // 0d9: getfield com/mojang/blaze3d/pipeline/RenderTarget.height I
+      // 0dc: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.resize (II)V
+      // 0df: goto 0ec
+      // 0e2: ldc2_w -4172180777284994061
+      // 0e5: lload 1
+      // 0e6: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0eb: athrow
+      // 0ec: invokestatic com/mojang/blaze3d/systems/RenderSystem.getDevice ()Lcom/mojang/blaze3d/systems/GpuDevice;
+      // 0ef: invokevirtual com/mojang/blaze3d/systems/GpuDevice.createCommandEncoder ()Lcom/mojang/blaze3d/systems/CommandEncoder;
+      // 0f2: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 0f5: dup
+      // 0f6: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0f9: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.getColorTexture ()Lcom/mojang/blaze3d/textures/GpuTexture;
+      // 0fc: dup
+      // 0fd: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 100: new org/joml/Vector4f
+      // 103: dup
+      // 104: fconst_0
+      // 105: fconst_0
+      // 106: fconst_0
+      // 107: fconst_0
+      // 108: invokespecial org/joml/Vector4f.<init> (FFFF)V
+      // 10b: checkcast org/joml/Vector4fc
+      // 10e: getstatic su/catlean/fz.k Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 111: dup
+      // 112: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 115: invokevirtual com/mojang/blaze3d/pipeline/MainTarget.getDepthTexture ()Lcom/mojang/blaze3d/textures/GpuTexture;
+      // 118: dup
+      // 119: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 11c: dconst_1
+      // 11d: invokevirtual com/mojang/blaze3d/systems/CommandEncoder.clearColorAndDepthTextures (Lcom/mojang/blaze3d/textures/GpuTexture;Lorg/joml/Vector4fc;Lcom/mojang/blaze3d/textures/GpuTexture;D)V
+      // 120: return
+

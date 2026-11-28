@@ -1,0 +1,256 @@
+=== private final void O(Render3DEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/w7.a J
+      // 003: ldc2_w 23780788889958
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 5877228321493
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 61916828515988
+      // 014: lxor
+      // 015: lstore 6
+      // 017: dup2
+      // 018: ldc2_w 44877057917020
+      // 01b: lxor
+      // 01c: lstore 8
+      // 01e: dup2
+      // 01f: ldc2_w 58790323459574
+      // 022: lxor
+      // 023: lstore 10
+      // 025: dup2
+      // 026: ldc2_w 80910365832925
+      // 029: lxor
+      // 02a: lstore 12
+      // 02c: pop2
+      // 02d: ldc2_w 3442832648904002159
+      // 030: lload 2
+      // 031: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 036: istore 14
+      // 038: iload 14
+      // 03a: ifne 0bd
+      // 03d: getstatic su/catlean/w7.t Ljava/util/ArrayList;
+      // 040: invokevirtual java/util/ArrayList.isEmpty ()Z
+      // 043: ifeq 05e
+      // 046: goto 053
+      // 049: ldc2_w 3320738011782346357
+      // 04c: lload 2
+      // 04d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 052: athrow
+      // 053: return
+      // 054: ldc2_w 3320738011782346357
+      // 057: lload 2
+      // 058: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 05d: athrow
+      // 05e: aload 1
+      // 05f: invokevirtual su/catlean/api/event/events/render/Render3DEvent.getStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 062: invokevirtual com/mojang/blaze3d/vertex/PoseStack.pushPose ()V
+      // 065: aload 1
+      // 066: invokevirtual su/catlean/api/event/events/render/Render3DEvent.getStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 069: getstatic com/mojang/math/Axis.YP Lcom/mojang/math/Axis;
+      // 06c: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 06f: invokevirtual su/catlean/h3.O ()F
+      // 072: fneg
+      // 073: invokeinterface com/mojang/math/Axis.rotation (F)Lorg/joml/Quaternionf; 2
+      // 078: dup
+      // 079: sipush 29716
+      // 07c: ldc2_w 6755140309700022709
+      // 07f: lload 2
+      // 080: lxor
+      // 081: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/w7.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 086: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 089: checkcast org/joml/Quaternionfc
+      // 08c: lload 12
+      // 08e: invokestatic su/catlean/yy.j (Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Quaternionfc;J)V
+      // 091: aload 1
+      // 092: invokevirtual su/catlean/api/event/events/render/Render3DEvent.getStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 095: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 098: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 09b: invokevirtual su/catlean/h3.u ()F
+      // 09e: fneg
+      // 09f: invokeinterface com/mojang/math/Axis.rotation (F)Lorg/joml/Quaternionf; 2
+      // 0a4: dup
+      // 0a5: sipush 18350
+      // 0a8: ldc2_w 3927715640518517259
+      // 0ab: lload 2
+      // 0ac: lxor
+      // 0ad: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/w7.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b2: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0b5: checkcast org/joml/Quaternionfc
+      // 0b8: lload 12
+      // 0ba: invokestatic su/catlean/yy.j (Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Quaternionfc;J)V
+      // 0bd: lload 4
+      // 0bf: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0c2: invokevirtual net/minecraft/client/Minecraft.getTextureManager ()Lnet/minecraft/client/renderer/texture/TextureManager;
+      // 0c5: invokestatic su/catlean/hh.S ()Lnet/minecraft/resources/Identifier;
+      // 0c8: invokevirtual net/minecraft/client/renderer/texture/TextureManager.getTexture (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/texture/AbstractTexture;
+      // 0cb: invokevirtual net/minecraft/client/renderer/texture/AbstractTexture.getTextureView ()Lcom/mojang/blaze3d/textures/GpuTextureView;
+      // 0ce: dup
+      // 0cf: sipush 20681
+      // 0d2: ldc2_w 2089220309973087593
+      // 0d5: lload 2
+      // 0d6: lxor
+      // 0d7: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/w7.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0dc: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0df: astore 15
+      // 0e1: new su/catlean/wg
+      // 0e4: dup
+      // 0e5: getstatic com/mojang/blaze3d/vertex/DefaultVertexFormat.POSITION_TEX_COLOR Lcom/mojang/blaze3d/vertex/VertexFormat;
+      // 0e8: dup
+      // 0e9: sipush 19516
+      // 0ec: ldc2_w 3701065227326433694
+      // 0ef: lload 2
+      // 0f0: lxor
+      // 0f1: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/w7.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f6: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0f9: getstatic su/catlean/w7.t Ljava/util/ArrayList;
+      // 0fc: invokevirtual java/util/ArrayList.size ()I
+      // 0ff: bipush 0
+      // 100: bipush 4
+      // 101: lload 8
+      // 103: aconst_null
+      // 104: invokespecial su/catlean/wg.<init> (Lcom/mojang/blaze3d/vertex/VertexFormat;IZIJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+      // 107: astore 16
+      // 109: new com/mojang/blaze3d/vertex/PoseStack
+      // 10c: dup
+      // 10d: invokespecial com/mojang/blaze3d/vertex/PoseStack.<init> ()V
+      // 110: astore 17
+      // 112: aload 17
+      // 114: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 117: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 11a: invokevirtual su/catlean/h3.u ()F
+      // 11d: invokeinterface com/mojang/math/Axis.rotation (F)Lorg/joml/Quaternionf; 2
+      // 122: dup
+      // 123: sipush 18350
+      // 126: ldc2_w 3927715640518517259
+      // 129: lload 2
+      // 12a: lxor
+      // 12b: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/w7.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 130: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 133: checkcast org/joml/Quaternionfc
+      // 136: lload 12
+      // 138: invokestatic su/catlean/yy.j (Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Quaternionfc;J)V
+      // 13b: aload 17
+      // 13d: getstatic com/mojang/math/Axis.YP Lcom/mojang/math/Axis;
+      // 140: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 143: invokevirtual su/catlean/h3.O ()F
+      // 146: invokeinterface com/mojang/math/Axis.rotation (F)Lorg/joml/Quaternionf; 2
+      // 14b: dup
+      // 14c: sipush 18350
+      // 14f: ldc2_w 3927715640518517259
+      // 152: lload 2
+      // 153: lxor
+      // 154: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/w7.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 159: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 15c: checkcast org/joml/Quaternionfc
+      // 15f: lload 12
+      // 161: invokestatic su/catlean/yy.j (Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Quaternionfc;J)V
+      // 164: new org/joml/Quaternionf
+      // 167: dup
+      // 168: invokespecial org/joml/Quaternionf.<init> ()V
+      // 16b: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 16e: invokevirtual su/catlean/h3.J ()F
+      // 171: fneg
+      // 172: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 175: invokevirtual su/catlean/h3.u ()F
+      // 178: fconst_0
+      // 179: invokevirtual org/joml/Quaternionf.rotateYXZ (FFF)Lorg/joml/Quaternionf;
+      // 17c: astore 18
+      // 17e: getstatic su/catlean/w7.t Ljava/util/ArrayList;
+      // 181: checkcast java/lang/Iterable
+      // 184: astore 19
+      // 186: bipush 0
+      // 187: istore 20
+      // 189: aload 19
+      // 18b: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 190: astore 21
+      // 192: aload 21
+      // 194: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 199: ifeq 220
+      // 19c: aload 21
+      // 19e: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 1a3: astore 22
+      // 1a5: aload 22
+      // 1a7: checkcast su/catlean/cx
+      // 1aa: astore 23
+      // 1ac: bipush 0
+      // 1ad: istore 24
+      // 1af: iload 14
+      // 1b1: ifne 25d
+      // 1b4: iload 14
+      // 1b6: ifne 21b
+      // 1b9: goto 1c6
+      // 1bc: ldc2_w 3320738011782346357
+      // 1bf: lload 2
+      // 1c0: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c5: athrow
+      // 1c6: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 1c9: invokevirtual su/catlean/h3.Z ()Lnet/minecraft/client/renderer/culling/Frustum;
+      // 1cc: aload 23
+      // 1ce: invokevirtual su/catlean/cx.v ()Lnet/minecraft/world/phys/Vec3;
+      // 1d1: getfield net/minecraft/world/phys/Vec3.x D
+      // 1d4: aload 23
+      // 1d6: invokevirtual su/catlean/cx.v ()Lnet/minecraft/world/phys/Vec3;
+      // 1d9: getfield net/minecraft/world/phys/Vec3.y D
+      // 1dc: aload 23
+      // 1de: invokevirtual su/catlean/cx.v ()Lnet/minecraft/world/phys/Vec3;
+      // 1e1: getfield net/minecraft/world/phys/Vec3.z D
+      // 1e4: invokevirtual net/minecraft/client/renderer/culling/Frustum.pointInFrustum (DDD)Z
+      // 1e7: ifeq 219
+      // 1ea: goto 1f7
+      // 1ed: ldc2_w 3320738011782346357
+      // 1f0: lload 2
+      // 1f1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1f6: athrow
+      // 1f7: aload 23
+      // 1f9: lload 6
+      // 1fb: aload 17
+      // 1fd: aload 18
+      // 1ff: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 202: aload 18
+      // 204: checkcast org/joml/Quaternionfc
+      // 207: aload 16
+      // 209: invokevirtual su/catlean/cx.w (JLcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Quaternionfc;Lsu/catlean/wg;)V
+      // 20c: goto 219
+      // 20f: ldc2_w 3320738011782346357
+      // 212: lload 2
+      // 213: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 218: athrow
+      // 219: nop
+      // 21a: nop
+      // 21b: iload 14
+      // 21d: ifeq 192
+      // 220: nop
+      // 221: aload 16
+      // 223: getstatic su/catlean/l0.f Lsu/catlean/l0;
+      // 226: invokevirtual su/catlean/l0.Y ()Lcom/mojang/blaze3d/pipeline/RenderPipeline;
+      // 229: aconst_null
+      // 22a: aconst_null
+      // 22b: aload 1
+      // 22c: invokevirtual su/catlean/api/event/events/render/Render3DEvent.getStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 22f: invokevirtual com/mojang/blaze3d/vertex/PoseStack.last ()Lcom/mojang/blaze3d/vertex/PoseStack$Pose;
+      // 232: invokevirtual com/mojang/blaze3d/vertex/PoseStack$Pose.pose ()Lorg/joml/Matrix4f;
+      // 235: aconst_null
+      // 236: sipush 6174
+      // 239: ldc2_w 7635725768050900413
+      // 23c: lload 2
+      // 23d: lxor
+      // 23e: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/w7.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 243: aload 15
+      // 245: invokestatic kotlin/TuplesKt.to (Ljava/lang/Object;Ljava/lang/Object;)Lkotlin/Pair;
+      // 248: invokestatic kotlin/collections/MapsKt.mapOf (Lkotlin/Pair;)Ljava/util/Map;
+      // 24b: aconst_null
+      // 24c: getstatic su/catlean/w7.e J
+      // 24f: l2i
+      // 250: aconst_null
+      // 251: lload 10
+      // 253: invokestatic su/catlean/wg.P (Lsu/catlean/wg;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lcom/mojang/blaze3d/pipeline/RenderTarget;Lcom/mojang/blaze3d/buffers/GpuBufferSlice;Lorg/joml/Matrix4f;Lorg/joml/Matrix3x2f;Ljava/util/Map;Lsu/catlean/v8;ILjava/lang/Object;J)V
+      // 256: aload 1
+      // 257: invokevirtual su/catlean/api/event/events/render/Render3DEvent.getStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 25a: invokevirtual com/mojang/blaze3d/vertex/PoseStack.popPose ()V
+      // 25d: return
+

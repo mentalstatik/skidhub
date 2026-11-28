@@ -1,0 +1,288 @@
+=== }
+   // $VF: Irreducible bytecode was duplicated to produce valid code
+
+=== public final List a(long param1) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/ux.a J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: aload 0
+      // 007: getfield su/catlean/ux.D Ljava/util/List;
+      // 00a: checkcast java/lang/Iterable
+      // 00d: astore 5
+      // 00f: bipush 0
+      // 010: istore 6
+      // 012: ldc2_w 8959189523138662181
+      // 015: lload 1
+      // 016: invokedynamic m (JJ)[Lsu/catlean/Module; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 01b: new su/catlean/o_
+      // 01e: dup
+      // 01f: aload 5
+      // 021: invokespecial su/catlean/o_.<init> (Ljava/lang/Iterable;)V
+      // 024: checkcast kotlin/collections/Grouping
+      // 027: astore 5
+      // 029: bipush 0
+      // 02a: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 02d: astore 6
+      // 02f: astore 3
+      // 030: bipush 0
+      // 031: istore 7
+      // 033: aload 5
+      // 035: astore 8
+      // 037: bipush 0
+      // 038: istore 9
+      // 03a: aload 8
+      // 03c: astore 10
+      // 03e: new java/util/LinkedHashMap
+      // 041: dup
+      // 042: invokespecial java/util/LinkedHashMap.<init> ()V
+      // 045: checkcast java/util/Map
+      // 048: astore 11
+      // 04a: nop
+      // 04b: bipush 0
+      // 04c: istore 12
+      // 04e: aload 10
+      // 050: invokeinterface kotlin/collections/Grouping.sourceIterator ()Ljava/util/Iterator; 1
+      // 055: astore 13
+      // 057: aload 13
+      // 059: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 05e: ifeq 147
+      // 061: aload 13
+      // 063: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 068: astore 14
+      // 06a: aload 10
+      // 06c: aload 14
+      // 06e: invokeinterface kotlin/collections/Grouping.keyOf (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 073: astore 15
+      // 075: aload 11
+      // 077: aload 15
+      // 079: invokeinterface java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 07e: astore 16
+      // 080: aload 11
+      // 082: aload 3
+      // 083: lload 1
+      // 084: lconst_0
+      // 085: lcmp
+      // 086: iflt 08e
+      // 089: ifnonnull 14b
+      // 08c: aload 15
+      // 08e: aload 16
+      // 090: aload 14
+      // 092: aload 16
+      // 094: ifnonnull 0d2
+      // 097: goto 0a4
+      // 09a: ldc2_w 8982347940497908824
+      // 09d: lload 1
+      // 09e: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0a3: athrow
+      // 0a4: aload 11
+      // 0a6: aload 15
+      // 0a8: invokeinterface java/util/Map.containsKey (Ljava/lang/Object;)Z 2
+      // 0ad: aload 3
+      // 0ae: ifnonnull 0cf
+      // 0b1: goto 0be
+      // 0b4: ldc2_w 8982347940497908824
+      // 0b7: lload 1
+      // 0b8: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0bd: athrow
+      // 0be: ifne 0d2
+      // 0c1: goto 0ce
+      // 0c4: ldc2_w 8982347940497908824
+      // 0c7: lload 1
+      // 0c8: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0cd: athrow
+      // 0ce: bipush 1
+      // 0cf: goto 0d3
+      // 0d2: bipush 0
+      // 0d3: istore 17
+      // 0d5: astore 18
+      // 0d7: astore 19
+      // 0d9: astore 20
+      // 0db: astore 21
+      // 0dd: bipush 0
+      // 0de: istore 22
+      // 0e0: iload 17
+      // 0e2: ifeq 0f4
+      // 0e5: aload 6
+      // 0e7: goto 0f6
+      // 0ea: ldc2_w 8982347940497908824
+      // 0ed: lload 1
+      // 0ee: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f3: athrow
+      // 0f4: aload 19
+      // 0f6: aload 18
+      // 0f8: checkcast net/minecraft/world/entity/item/ItemEntity
+      // 0fb: astore 23
+      // 0fd: checkcast java/lang/Number
+      // 100: invokevirtual java/lang/Number.intValue ()I
+      // 103: istore 24
+      // 105: bipush 0
+      // 106: istore 25
+      // 108: iload 24
+      // 10a: aload 23
+      // 10c: invokevirtual net/minecraft/world/entity/item/ItemEntity.getItem ()Lnet/minecraft/world/item/ItemStack;
+      // 10f: invokevirtual net/minecraft/world/item/ItemStack.getCount ()I
+      // 112: iadd
+      // 113: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 116: astore 24
+      // 118: aload 21
+      // 11a: aload 20
+      // 11c: aload 24
+      // 11e: invokeinterface java/util/Map.put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; 3
+      // 123: pop
+      // 124: aload 3
+      // 125: ifnull 057
+      // 128: ldc2_w 8951473770747316769
+      // 12b: lload 1
+      // 12c: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 131: istore 4
+      // 133: iinc 4 1
+      // 136: iload 4
+      // 138: lload 1
+      // 139: lconst_0
+      // 13a: lcmp
+      // 13b: ifle 0e2
+      // 13e: ldc2_w 8993217728144537050
+      // 141: lload 1
+      // 142: invokedynamic m (IJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 147: aload 11
+      // 149: nop
+      // 14a: nop
+      // 14b: astore 5
+      // 14d: nop
+      // 14e: bipush 0
+      // 14f: istore 6
+      // 151: aload 5
+      // 153: astore 7
+      // 155: new java/util/ArrayList
+      // 158: dup
+      // 159: aload 5
+      // 15b: invokeinterface java/util/Map.size ()I 1
+      // 160: invokespecial java/util/ArrayList.<init> (I)V
+      // 163: checkcast java/util/Collection
+      // 166: astore 8
+      // 168: bipush 0
+      // 169: istore 9
+      // 16b: aload 7
+      // 16d: invokeinterface java/util/Map.entrySet ()Ljava/util/Set; 1
+      // 172: invokeinterface java/util/Set.iterator ()Ljava/util/Iterator; 1
+      // 177: astore 10
+      // 179: aload 10
+      // 17b: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 180: ifeq 1dd
+      // 183: aload 10
+      // 185: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 18a: checkcast java/util/Map$Entry
+      // 18d: astore 11
+      // 18f: aload 8
+      // 191: aload 11
+      // 193: astore 12
+      // 195: aload 3
+      // 196: ifnonnull 1e5
+      // 199: astore 26
+      // 19b: bipush 0
+      // 19c: istore 13
+      // 19e: aload 12
+      // 1a0: invokeinterface java/util/Map$Entry.getKey ()Ljava/lang/Object; 1
+      // 1a5: checkcast java/lang/String
+      // 1a8: astore 14
+      // 1aa: aload 12
+      // 1ac: invokeinterface java/util/Map$Entry.getValue ()Ljava/lang/Object; 1
+      // 1b1: checkcast java/lang/Number
+      // 1b4: invokevirtual java/lang/Number.intValue ()I
+      // 1b7: istore 15
+      // 1b9: aload 14
+      // 1bb: iload 15
+      // 1bd: sipush 31743
+      // 1c0: ldc2_w 2630259434910925972
+      // 1c3: lload 1
+      // 1c4: lxor
+      // 1c5: invokedynamic w (IJ)Ljava/lang/String; bsm=su/catlean/ux.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1ca: swap
+      // 1cb: invokedynamic makeConcatWithConstants (Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String; bsm=java/lang/invoke/StringConcatFactory.makeConcatWithConstants (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite; args=[ "\u0001\u0001\u0001" ]
+      // 1d0: aload 26
+      // 1d2: swap
+      // 1d3: invokeinterface java/util/Collection.add (Ljava/lang/Object;)Z 2
+      // 1d8: pop
+      // 1d9: aload 3
+      // 1da: ifnull 179
+      // 1dd: aload 8
+      // 1df: lload 1
+      // 1e0: lconst_0
+      // 1e1: lcmp
+      // 1e2: ifle 18a
+      // 1e5: checkcast java/util/List
+      // 1e8: nop
+      // 1e9: areturn
+
+=== public boolean equals(@Nullable Object param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ux.a J
+      // 03: ldc2_w 131619769370507
+      // 06: lxor
+      // 07: lstore 2
+      // 08: ldc2_w 3440870343525440688
+      // 0b: lload 2
+      // 0c: invokedynamic m (JJ)[Lsu/catlean/Module; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 11: astore 4
+      // 13: aload 0
+      // 14: aload 4
+      // 16: ifnonnull 37
+      // 19: aload 1
+      // 1a: if_acmpne 36
+      // 1d: goto 2a
+      // 20: ldc2_w 3400982854610499533
+      // 23: lload 2
+      // 24: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 29: athrow
+      // 2a: bipush 1
+      // 2b: ireturn
+      // 2c: ldc2_w 3400982854610499533
+      // 2f: lload 2
+      // 30: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 35: athrow
+      // 36: aload 1
+      // 37: aload 4
+      // 39: ifnonnull 5c
+      // 3c: instanceof su/catlean/ux
+      // 3f: ifne 5b
+      // 42: goto 4f
+      // 45: ldc2_w 3400982854610499533
+      // 48: lload 2
+      // 49: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4e: athrow
+      // 4f: bipush 0
+      // 50: ireturn
+      // 51: ldc2_w 3400982854610499533
+      // 54: lload 2
+      // 55: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: athrow
+      // 5b: aload 1
+      // 5c: checkcast su/catlean/ux
+      // 5f: astore 5
+      // 61: aload 0
+      // 62: getfield su/catlean/ux.D Ljava/util/List;
+      // 65: aload 5
+      // 67: getfield su/catlean/ux.D Ljava/util/List;
+      // 6a: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 6d: aload 4
+      // 6f: ifnonnull 8f
+      // 72: ifne 8e
+      // 75: goto 82
+      // 78: ldc2_w 3400982854610499533
+      // 7b: lload 2
+      // 7c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 81: athrow
+      // 82: bipush 0
+      // 83: ireturn
+      // 84: ldc2_w 3400982854610499533
+      // 87: lload 2
+      // 88: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 8d: athrow
+      // 8e: bipush 1
+      // 8f: ireturn
+

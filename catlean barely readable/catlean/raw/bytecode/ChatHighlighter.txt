@@ -1,0 +1,434 @@
+=== private final void W(ReceivePacket param1) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/ChatHighlighter.a J
+      // 003: ldc2_w 30861069314686
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 52581878901776
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 110397080323
+      // 014: lxor
+      // 015: dup2
+      // 016: bipush 32
+      // 018: lushr
+      // 019: l2i
+      // 01a: istore 6
+      // 01c: dup2
+      // 01d: bipush 32
+      // 01f: lshl
+      // 020: bipush 40
+      // 022: lushr
+      // 023: l2i
+      // 024: istore 7
+      // 026: dup2
+      // 027: bipush 56
+      // 029: lshl
+      // 02a: bipush 56
+      // 02c: lushr
+      // 02d: l2i
+      // 02e: istore 8
+      // 030: pop2
+      // 031: dup2
+      // 032: ldc2_w 86202152870260
+      // 035: lxor
+      // 036: lstore 9
+      // 038: dup2
+      // 039: ldc2_w 41587439729405
+      // 03c: lxor
+      // 03d: lstore 11
+      // 03f: dup2
+      // 040: ldc2_w 12964517778382
+      // 043: lxor
+      // 044: lstore 13
+      // 046: pop2
+      // 047: ldc2_w 301691428848009252
+      // 04a: lload 2
+      // 04b: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 050: istore 15
+      // 052: aload 1
+      // 053: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 056: iload 15
+      // 058: ifne 090
+      // 05b: instanceof net/minecraft/network/protocol/game/ClientboundSystemChatPacket
+      // 05e: ifeq 3d2
+      // 061: goto 06e
+      // 064: ldc2_w 314609423281535241
+      // 067: lload 2
+      // 068: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 06d: athrow
+      // 06e: aload 1
+      // 06f: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 072: dup
+      // 073: sipush 12060
+      // 076: ldc2_w 1324095900732104466
+      // 079: lload 2
+      // 07a: lxor
+      // 07b: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 080: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;Ljava/lang/String;)V
+      // 083: goto 090
+      // 086: ldc2_w 314609423281535241
+      // 089: lload 2
+      // 08a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 08f: athrow
+      // 090: checkcast net/minecraft/network/protocol/game/ClientboundSystemChatPacket
+      // 093: astore 16
+      // 095: aload 16
+      // 097: invokevirtual net/minecraft/network/protocol/game/ClientboundSystemChatPacket.content ()Lnet/minecraft/network/chat/Component;
+      // 09a: invokeinterface net/minecraft/network/chat/Component.getString ()Ljava/lang/String; 1
+      // 09f: dup
+      // 0a0: sipush 15676
+      // 0a3: ldc2_w 1450084294959238453
+      // 0a6: lload 2
+      // 0a7: lxor
+      // 0a8: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ad: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0b0: getstatic java/util/Locale.ROOT Ljava/util/Locale;
+      // 0b3: invokevirtual java/lang/String.toLowerCase (Ljava/util/Locale;)Ljava/lang/String;
+      // 0b6: dup
+      // 0b7: sipush 3978
+      // 0ba: ldc2_w 4170395889256382337
+      // 0bd: lload 2
+      // 0be: lxor
+      // 0bf: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c4: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0c7: astore 17
+      // 0c9: aload 0
+      // 0ca: lload 13
+      // 0cc: invokespecial su/catlean/ChatHighlighter.a (J)Ljava/lang/String;
+      // 0cf: checkcast java/lang/CharSequence
+      // 0d2: invokeinterface java/lang/CharSequence.length ()I 1
+      // 0d7: iload 15
+      // 0d9: ifne 0ed
+      // 0dc: ifne 0f0
+      // 0df: goto 0ec
+      // 0e2: ldc2_w 314609423281535241
+      // 0e5: lload 2
+      // 0e6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0eb: athrow
+      // 0ec: bipush 1
+      // 0ed: goto 0f1
+      // 0f0: bipush 0
+      // 0f1: ifeq 178
+      // 0f4: aload 0
+      // 0f5: checkcast su/catlean/Module
+      // 0f8: getstatic net/minecraft/ChatFormatting.RED Lnet/minecraft/ChatFormatting;
+      // 0fb: invokevirtual net/minecraft/ChatFormatting.toString ()Ljava/lang/String;
+      // 0fe: aload 0
+      // 0ff: checkcast su/catlean/Module
+      // 102: lload 4
+      // 104: sipush 11987
+      // 107: ldc2_w 9191251634669592268
+      // 10a: lload 2
+      // 10b: lxor
+      // 10c: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 111: bipush 0
+      // 112: anewarray 374
+      // 115: bipush 0
+      // 116: bipush 4
+      // 117: aconst_null
+      // 118: invokestatic su/catlean/da.E (Lsu/catlean/Module;JLjava/lang/String;[Ljava/lang/Object;ZILjava/lang/Object;)Ljava/lang/String;
+      // 11b: invokedynamic makeConcatWithConstants (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; bsm=java/lang/invoke/StringConcatFactory.makeConcatWithConstants (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite; args=[ "\u0001\u0001" ]
+      // 120: bipush 0
+      // 121: lload 9
+      // 123: bipush 2
+      // 124: aconst_null
+      // 125: invokestatic su/catlean/da.T (Lsu/catlean/Module;Ljava/lang/String;ZJILjava/lang/Object;)V
+      // 128: lload 11
+      // 12a: getstatic su/catlean/vo.W Lsu/catlean/vo;
+      // 12d: sipush 30225
+      // 130: ldc2_w 8859359790458684958
+      // 133: lload 2
+      // 134: lxor
+      // 135: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13a: aload 0
+      // 13b: checkcast su/catlean/Module
+      // 13e: lload 4
+      // 140: sipush 23251
+      // 143: ldc2_w 8030444283164486367
+      // 146: lload 2
+      // 147: lxor
+      // 148: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 14d: bipush 0
+      // 14e: anewarray 374
+      // 151: bipush 0
+      // 152: bipush 4
+      // 153: aconst_null
+      // 154: invokestatic su/catlean/da.E (Lsu/catlean/Module;JLjava/lang/String;[Ljava/lang/Object;ZILjava/lang/Object;)Ljava/lang/String;
+      // 157: bipush 4
+      // 158: getstatic su/catlean/gi.ERROR Lsu/catlean/gi;
+      // 15b: aconst_null
+      // 15c: sipush 4762
+      // 15f: ldc2_w 5003999819803349679
+      // 162: lload 2
+      // 163: lxor
+      // 164: invokedynamic c (IJ)I bsm=su/catlean/ChatHighlighter.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 169: aconst_null
+      // 16a: invokestatic su/catlean/vo.E (JLsu/catlean/vo;Ljava/lang/String;Ljava/lang/String;ILsu/catlean/gi;Lnet/minecraft/world/item/ItemStack;ILjava/lang/Object;)V
+      // 16d: return
+      // 16e: ldc2_w 314609423281535241
+      // 171: lload 2
+      // 172: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 177: athrow
+      // 178: aload 17
+      // 17a: iload 15
+      // 17c: ifne 252
+      // 17f: checkcast java/lang/CharSequence
+      // 182: sipush 28460
+      // 185: ldc2_w 8536725983586213678
+      // 188: lload 2
+      // 189: lxor
+      // 18a: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 18f: checkcast java/lang/CharSequence
+      // 192: bipush 0
+      // 193: bipush 2
+      // 194: aconst_null
+      // 195: invokestatic kotlin/text/StringsKt.contains$default (Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+      // 198: ifne 222
+      // 19b: goto 1a8
+      // 19e: ldc2_w 314609423281535241
+      // 1a1: lload 2
+      // 1a2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a7: athrow
+      // 1a8: aload 17
+      // 1aa: iload 15
+      // 1ac: ifne 252
+      // 1af: goto 1bc
+      // 1b2: ldc2_w 314609423281535241
+      // 1b5: lload 2
+      // 1b6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1bb: athrow
+      // 1bc: checkcast java/lang/CharSequence
+      // 1bf: sipush 29394
+      // 1c2: ldc2_w 8969303565480673993
+      // 1c5: lload 2
+      // 1c6: lxor
+      // 1c7: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1cc: checkcast java/lang/CharSequence
+      // 1cf: bipush 0
+      // 1d0: bipush 2
+      // 1d1: aconst_null
+      // 1d2: invokestatic kotlin/text/StringsKt.contains$default (Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+      // 1d5: ifne 222
+      // 1d8: goto 1e5
+      // 1db: ldc2_w 314609423281535241
+      // 1de: lload 2
+      // 1df: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1e4: athrow
+      // 1e5: aload 17
+      // 1e7: checkcast java/lang/CharSequence
+      // 1ea: sipush 23601
+      // 1ed: ldc2_w 6063933649659456561
+      // 1f0: lload 2
+      // 1f1: lxor
+      // 1f2: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1f7: checkcast java/lang/CharSequence
+      // 1fa: bipush 0
+      // 1fb: bipush 2
+      // 1fc: aconst_null
+      // 1fd: invokestatic kotlin/text/StringsKt.contains$default (Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+      // 200: iload 15
+      // 202: ifne 2e0
+      // 205: goto 212
+      // 208: ldc2_w 314609423281535241
+      // 20b: lload 2
+      // 20c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 211: athrow
+      // 212: ifeq 2a6
+      // 215: goto 222
+      // 218: ldc2_w 314609423281535241
+      // 21b: lload 2
+      // 21c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 221: athrow
+      // 222: aload 0
+      // 223: lload 13
+      // 225: invokespecial su/catlean/ChatHighlighter.a (J)Ljava/lang/String;
+      // 228: aload 0
+      // 229: lload 13
+      // 22b: invokespecial su/catlean/ChatHighlighter.a (J)Ljava/lang/String;
+      // 22e: sipush 6688
+      // 231: ldc2_w 2046471708485134886
+      // 234: lload 2
+      // 235: lxor
+      // 236: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 23b: dup_x2
+      // 23c: pop
+      // 23d: ldc " "
+      // 23f: swap
+      // 240: invokedynamic makeConcatWithConstants (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; bsm=java/lang/invoke/StringConcatFactory.makeConcatWithConstants (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite; args=[ "\u0001\u0001\u0001\u0001" ]
+      // 245: goto 252
+      // 248: ldc2_w 314609423281535241
+      // 24b: lload 2
+      // 24c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 251: athrow
+      // 252: iload 6
+      // 254: iload 7
+      // 256: iload 8
+      // 258: i2b
+      // 259: invokestatic su/catlean/lh.h (Ljava/lang/String;IIB)V
+      // 25c: lload 11
+      // 25e: getstatic su/catlean/vo.W Lsu/catlean/vo;
+      // 261: sipush 29853
+      // 264: ldc2_w 4665479556586816668
+      // 267: lload 2
+      // 268: lxor
+      // 269: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 26e: aload 0
+      // 26f: checkcast su/catlean/Module
+      // 272: lload 4
+      // 274: sipush 11977
+      // 277: ldc2_w 1841795434769718992
+      // 27a: lload 2
+      // 27b: lxor
+      // 27c: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 281: bipush 0
+      // 282: anewarray 374
+      // 285: bipush 0
+      // 286: bipush 4
+      // 287: aconst_null
+      // 288: invokestatic su/catlean/da.E (Lsu/catlean/Module;JLjava/lang/String;[Ljava/lang/Object;ZILjava/lang/Object;)Ljava/lang/String;
+      // 28b: bipush 4
+      // 28c: getstatic su/catlean/gi.SUCCESS Lsu/catlean/gi;
+      // 28f: aconst_null
+      // 290: sipush 5879
+      // 293: ldc2_w 5257944330548827843
+      // 296: lload 2
+      // 297: lxor
+      // 298: invokedynamic c (IJ)I bsm=su/catlean/ChatHighlighter.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 29d: aconst_null
+      // 29e: invokestatic su/catlean/vo.E (JLsu/catlean/vo;Ljava/lang/String;Ljava/lang/String;ILsu/catlean/gi;Lnet/minecraft/world/item/ItemStack;ILjava/lang/Object;)V
+      // 2a1: iload 15
+      // 2a3: ifeq 3d2
+      // 2a6: aload 17
+      // 2a8: iload 15
+      // 2aa: ifne 383
+      // 2ad: goto 2ba
+      // 2b0: ldc2_w 314609423281535241
+      // 2b3: lload 2
+      // 2b4: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2b9: athrow
+      // 2ba: checkcast java/lang/CharSequence
+      // 2bd: sipush 30109
+      // 2c0: ldc2_w 340105650890294681
+      // 2c3: lload 2
+      // 2c4: lxor
+      // 2c5: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2ca: checkcast java/lang/CharSequence
+      // 2cd: bipush 0
+      // 2ce: bipush 2
+      // 2cf: aconst_null
+      // 2d0: invokestatic kotlin/text/StringsKt.contains$default (Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+      // 2d3: goto 2e0
+      // 2d6: ldc2_w 314609423281535241
+      // 2d9: lload 2
+      // 2da: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2df: athrow
+      // 2e0: ifne 35d
+      // 2e3: aload 17
+      // 2e5: iload 15
+      // 2e7: ifne 383
+      // 2ea: goto 2f7
+      // 2ed: ldc2_w 314609423281535241
+      // 2f0: lload 2
+      // 2f1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2f6: athrow
+      // 2f7: checkcast java/lang/CharSequence
+      // 2fa: sipush 29546
+      // 2fd: ldc2_w 3999336374394667874
+      // 300: lload 2
+      // 301: lxor
+      // 302: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 307: checkcast java/lang/CharSequence
+      // 30a: bipush 0
+      // 30b: bipush 2
+      // 30c: aconst_null
+      // 30d: invokestatic kotlin/text/StringsKt.contains$default (Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+      // 310: ifne 35d
+      // 313: goto 320
+      // 316: ldc2_w 314609423281535241
+      // 319: lload 2
+      // 31a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 31f: athrow
+      // 320: aload 17
+      // 322: iload 15
+      // 324: ifne 383
+      // 327: goto 334
+      // 32a: ldc2_w 314609423281535241
+      // 32d: lload 2
+      // 32e: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 333: athrow
+      // 334: checkcast java/lang/CharSequence
+      // 337: sipush 5834
+      // 33a: ldc2_w 6949332632415381197
+      // 33d: lload 2
+      // 33e: lxor
+      // 33f: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 344: checkcast java/lang/CharSequence
+      // 347: bipush 0
+      // 348: bipush 2
+      // 349: aconst_null
+      // 34a: invokestatic kotlin/text/StringsKt.contains$default (Ljava/lang/CharSequence;Ljava/lang/CharSequence;ZILjava/lang/Object;)Z
+      // 34d: ifeq 3d2
+      // 350: goto 35d
+      // 353: ldc2_w 314609423281535241
+      // 356: lload 2
+      // 357: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 35c: athrow
+      // 35d: aload 0
+      // 35e: lload 13
+      // 360: invokespecial su/catlean/ChatHighlighter.a (J)Ljava/lang/String;
+      // 363: sipush 7924
+      // 366: ldc2_w 92104579608063729
+      // 369: lload 2
+      // 36a: lxor
+      // 36b: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 370: swap
+      // 371: invokedynamic makeConcatWithConstants (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; bsm=java/lang/invoke/StringConcatFactory.makeConcatWithConstants (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite; args=[ "\u0001\u0001" ]
+      // 376: goto 383
+      // 379: ldc2_w 314609423281535241
+      // 37c: lload 2
+      // 37d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 382: athrow
+      // 383: iload 6
+      // 385: iload 7
+      // 387: iload 8
+      // 389: i2b
+      // 38a: invokestatic su/catlean/lh.h (Ljava/lang/String;IIB)V
+      // 38d: lload 11
+      // 38f: getstatic su/catlean/vo.W Lsu/catlean/vo;
+      // 392: sipush 29853
+      // 395: ldc2_w 4665479556586816668
+      // 398: lload 2
+      // 399: lxor
+      // 39a: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39f: aload 0
+      // 3a0: checkcast su/catlean/Module
+      // 3a3: lload 4
+      // 3a5: sipush 28824
+      // 3a8: ldc2_w 4918228797085859970
+      // 3ab: lload 2
+      // 3ac: lxor
+      // 3ad: invokedynamic z (IJ)Ljava/lang/String; bsm=su/catlean/ChatHighlighter.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3b2: bipush 0
+      // 3b3: anewarray 374
+      // 3b6: bipush 0
+      // 3b7: bipush 4
+      // 3b8: aconst_null
+      // 3b9: invokestatic su/catlean/da.E (Lsu/catlean/Module;JLjava/lang/String;[Ljava/lang/Object;ZILjava/lang/Object;)Ljava/lang/String;
+      // 3bc: bipush 4
+      // 3bd: getstatic su/catlean/gi.SUCCESS Lsu/catlean/gi;
+      // 3c0: aconst_null
+      // 3c1: sipush 5879
+      // 3c4: ldc2_w 5257944330548827843
+      // 3c7: lload 2
+      // 3c8: lxor
+      // 3c9: invokedynamic c (IJ)I bsm=su/catlean/ChatHighlighter.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3ce: aconst_null
+      // 3cf: invokestatic su/catlean/vo.E (JLsu/catlean/vo;Ljava/lang/String;Ljava/lang/String;ILsu/catlean/gi;Lnet/minecraft/world/item/ItemStack;ILjava/lang/Object;)V
+      // 3d2: return
+

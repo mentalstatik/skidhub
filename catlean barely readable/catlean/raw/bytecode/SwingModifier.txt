@@ -1,0 +1,922 @@
+=== private final void O(EquipArmEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/SwingModifier.a J
+      // 03: ldc2_w 65565201061734
+      // 06: lxor
+      // 07: lstore 2
+      // 08: ldc2_w -5255194555102289680
+      // 0b: lload 2
+      // 0c: invokedynamic m (JJ)[I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 11: astore 4
+      // 13: aload 1
+      // 14: aload 4
+      // 16: ifnull 3d
+      // 19: invokevirtual su/catlean/api/event/events/render/EquipArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 1c: getstatic net/minecraft/world/entity/HumanoidArm.RIGHT Lnet/minecraft/world/entity/HumanoidArm;
+      // 1f: if_acmpne 43
+      // 22: goto 2f
+      // 25: ldc2_w -5318451393499624077
+      // 28: lload 2
+      // 29: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2e: athrow
+      // 2f: aload 1
+      // 30: goto 3d
+      // 33: ldc2_w -5318451393499624077
+      // 36: lload 2
+      // 37: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3c: athrow
+      // 3d: invokevirtual su/catlean/api/event/events/render/EquipArmEvent.getProgress ()F
+      // 40: putstatic su/catlean/SwingModifier.p F
+      // 43: return
+
+=== private final void E(SwingArmEvent param1) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/SwingModifier.a J
+      // 003: ldc2_w 64391332465147
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 90677038551313
+      // 00d: lxor
+      // 00e: dup2
+      // 00f: bipush 32
+      // 011: lushr
+      // 012: l2i
+      // 013: istore 4
+      // 015: dup2
+      // 016: bipush 32
+      // 018: lshl
+      // 019: bipush 48
+      // 01b: lushr
+      // 01c: l2i
+      // 01d: istore 5
+      // 01f: dup2
+      // 020: bipush 48
+      // 022: lshl
+      // 023: bipush 48
+      // 025: lushr
+      // 026: l2i
+      // 027: istore 6
+      // 029: pop2
+      // 02a: dup2
+      // 02b: ldc2_w 128992850158702
+      // 02e: lxor
+      // 02f: lstore 7
+      // 031: dup2
+      // 032: ldc2_w 34656686634667
+      // 035: lxor
+      // 036: dup2
+      // 037: bipush 48
+      // 039: lushr
+      // 03a: l2i
+      // 03b: istore 9
+      // 03d: dup2
+      // 03e: bipush 16
+      // 040: lshl
+      // 041: bipush 48
+      // 043: lushr
+      // 044: l2i
+      // 045: istore 10
+      // 047: dup2
+      // 048: bipush 32
+      // 04a: lshl
+      // 04b: bipush 32
+      // 04d: lushr
+      // 04e: l2i
+      // 04f: istore 11
+      // 051: pop2
+      // 052: dup2
+      // 053: ldc2_w 46469970161664
+      // 056: lxor
+      // 057: dup2
+      // 058: bipush 32
+      // 05a: lushr
+      // 05b: l2i
+      // 05c: istore 12
+      // 05e: dup2
+      // 05f: bipush 32
+      // 061: lshl
+      // 062: bipush 32
+      // 064: lushr
+      // 065: l2i
+      // 066: istore 13
+      // 068: pop2
+      // 069: dup2
+      // 06a: ldc2_w 55322796848825
+      // 06d: lxor
+      // 06e: lstore 14
+      // 070: dup2
+      // 071: ldc2_w 45369027953388
+      // 074: lxor
+      // 075: lstore 16
+      // 077: dup2
+      // 078: ldc2_w 46008648498855
+      // 07b: lxor
+      // 07c: lstore 18
+      // 07e: pop2
+      // 07f: ldc2_w -1617692401622253971
+      // 082: lload 2
+      // 083: invokedynamic m (JJ)[I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 088: astore 20
+      // 08a: aload 1
+      // 08b: aload 20
+      // 08d: ifnull 0c6
+      // 090: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 093: getstatic net/minecraft/world/entity/HumanoidArm.RIGHT Lnet/minecraft/world/entity/HumanoidArm;
+      // 096: if_acmpeq 0b1
+      // 099: goto 0a6
+      // 09c: ldc2_w -1680949237325671442
+      // 09f: lload 2
+      // 0a0: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0a5: athrow
+      // 0a6: return
+      // 0a7: ldc2_w -1680949237325671442
+      // 0aa: lload 2
+      // 0ab: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b0: athrow
+      // 0b1: aload 1
+      // 0b2: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 0b5: ldc -0.56
+      // 0b7: ldc 0.52
+      // 0b9: getstatic su/catlean/SwingModifier.p F
+      // 0bc: ldc -0.6
+      // 0be: fmul
+      // 0bf: fsub
+      // 0c0: ldc 0.72
+      // 0c2: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (FFF)V
+      // 0c5: aload 1
+      // 0c6: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.cancel ()V
+      // 0c9: aload 0
+      // 0ca: aload 20
+      // 0cc: ifnull 157
+      // 0cf: iload 4
+      // 0d1: iload 5
+      // 0d3: i2s
+      // 0d4: iload 6
+      // 0d6: i2s
+      // 0d7: invokespecial su/catlean/SwingModifier.f (ISS)Lsu/catlean/fi;
+      // 0da: getstatic su/catlean/vz.a [I
+      // 0dd: swap
+      // 0de: invokevirtual su/catlean/fi.ordinal ()I
+      // 0e1: iaload
+      // 0e2: tableswitch 1680 1 11 68 157 264 371 478 585 726 887 1026 1136 1266
+      // 11c: ldc2_w -1680949237325671442
+      // 11f: lload 2
+      // 120: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 125: athrow
+      // 126: aload 0
+      // 127: aload 1
+      // 128: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 12b: iload 9
+      // 12d: i2c
+      // 12e: swap
+      // 12f: iload 10
+      // 131: i2c
+      // 132: swap
+      // 133: aload 1
+      // 134: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 137: fconst_0
+      // 138: iload 11
+      // 13a: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 13d: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 140: aload 1
+      // 141: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 144: lload 14
+      // 146: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 149: aload 0
+      // 14a: goto 157
+      // 14d: ldc2_w -1680949237325671442
+      // 150: lload 2
+      // 151: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 156: athrow
+      // 157: aload 1
+      // 158: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 15b: aload 1
+      // 15c: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 15f: lload 7
+      // 161: dup2_x1
+      // 162: pop2
+      // 163: aload 1
+      // 164: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 167: invokespecial su/catlean/SwingModifier.A (Lcom/mojang/blaze3d/vertex/PoseStack;JLnet/minecraft/world/entity/HumanoidArm;F)V
+      // 16a: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 16d: aload 1
+      // 16e: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 171: iload 12
+      // 173: swap
+      // 174: iload 13
+      // 176: swap
+      // 177: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 17a: aload 20
+      // 17c: ifnonnull 772
+      // 17f: aload 0
+      // 180: aload 1
+      // 181: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 184: iload 9
+      // 186: i2c
+      // 187: swap
+      // 188: iload 10
+      // 18a: i2c
+      // 18b: swap
+      // 18c: aload 1
+      // 18d: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 190: fconst_0
+      // 191: iload 11
+      // 193: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 196: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 199: aload 1
+      // 19a: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 19d: lload 14
+      // 19f: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 1a2: getstatic su/catlean/yr.OUT_ELASTIC Lsu/catlean/yr;
+      // 1a5: invokevirtual su/catlean/yr.Q ()Lkotlin/jvm/functions/Function1;
+      // 1a8: aload 1
+      // 1a9: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 1ac: f2d
+      // 1ad: invokestatic java/lang/Double.valueOf (D)Ljava/lang/Double;
+      // 1b0: invokeinterface kotlin/jvm/functions/Function1.invoke (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 1b5: checkcast java/lang/Number
+      // 1b8: invokevirtual java/lang/Number.doubleValue ()D
+      // 1bb: dstore 21
+      // 1bd: aload 1
+      // 1be: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 1c1: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 1c4: dload 21
+      // 1c6: d2f
+      // 1c7: ldc -90.0
+      // 1c9: fmul
+      // 1ca: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 1cf: checkcast org/joml/Quaternionfc
+      // 1d2: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 1d5: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 1d8: aload 1
+      // 1d9: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 1dc: iload 12
+      // 1de: swap
+      // 1df: iload 13
+      // 1e1: swap
+      // 1e2: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 1e5: aload 20
+      // 1e7: ifnonnull 772
+      // 1ea: aload 0
+      // 1eb: aload 1
+      // 1ec: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 1ef: iload 9
+      // 1f1: i2c
+      // 1f2: swap
+      // 1f3: iload 10
+      // 1f5: i2c
+      // 1f6: swap
+      // 1f7: aload 1
+      // 1f8: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 1fb: fconst_0
+      // 1fc: iload 11
+      // 1fe: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 201: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 204: aload 1
+      // 205: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 208: lload 14
+      // 20a: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 20d: getstatic su/catlean/yr.OUT_ELASTIC Lsu/catlean/yr;
+      // 210: invokevirtual su/catlean/yr.Q ()Lkotlin/jvm/functions/Function1;
+      // 213: aload 1
+      // 214: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 217: f2d
+      // 218: invokestatic java/lang/Double.valueOf (D)Ljava/lang/Double;
+      // 21b: invokeinterface kotlin/jvm/functions/Function1.invoke (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 220: checkcast java/lang/Number
+      // 223: invokevirtual java/lang/Number.doubleValue ()D
+      // 226: dstore 21
+      // 228: aload 1
+      // 229: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 22c: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 22f: dload 21
+      // 231: d2f
+      // 232: ldc -360.0
+      // 234: fmul
+      // 235: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 23a: checkcast org/joml/Quaternionfc
+      // 23d: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 240: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 243: aload 1
+      // 244: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 247: iload 12
+      // 249: swap
+      // 24a: iload 13
+      // 24c: swap
+      // 24d: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 250: aload 20
+      // 252: ifnonnull 772
+      // 255: aload 0
+      // 256: aload 1
+      // 257: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 25a: iload 9
+      // 25c: i2c
+      // 25d: swap
+      // 25e: iload 10
+      // 260: i2c
+      // 261: swap
+      // 262: aload 1
+      // 263: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 266: fconst_0
+      // 267: iload 11
+      // 269: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 26c: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 26f: aload 1
+      // 270: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 273: lload 14
+      // 275: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 278: getstatic su/catlean/yr.OUT_SINE Lsu/catlean/yr;
+      // 27b: invokevirtual su/catlean/yr.Q ()Lkotlin/jvm/functions/Function1;
+      // 27e: aload 1
+      // 27f: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 282: f2d
+      // 283: invokestatic java/lang/Double.valueOf (D)Ljava/lang/Double;
+      // 286: invokeinterface kotlin/jvm/functions/Function1.invoke (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 28b: checkcast java/lang/Number
+      // 28e: invokevirtual java/lang/Number.doubleValue ()D
+      // 291: dstore 21
+      // 293: aload 1
+      // 294: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 297: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 29a: dload 21
+      // 29c: d2f
+      // 29d: ldc -360.0
+      // 29f: fmul
+      // 2a0: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 2a5: checkcast org/joml/Quaternionfc
+      // 2a8: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 2ab: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 2ae: aload 1
+      // 2af: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 2b2: iload 12
+      // 2b4: swap
+      // 2b5: iload 13
+      // 2b7: swap
+      // 2b8: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 2bb: aload 20
+      // 2bd: ifnonnull 772
+      // 2c0: aload 0
+      // 2c1: aload 1
+      // 2c2: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 2c5: iload 9
+      // 2c7: i2c
+      // 2c8: swap
+      // 2c9: iload 10
+      // 2cb: i2c
+      // 2cc: swap
+      // 2cd: aload 1
+      // 2ce: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 2d1: fconst_0
+      // 2d2: iload 11
+      // 2d4: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 2d7: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 2da: aload 1
+      // 2db: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 2de: lload 14
+      // 2e0: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 2e3: getstatic su/catlean/yr.OUT_BACK Lsu/catlean/yr;
+      // 2e6: invokevirtual su/catlean/yr.Q ()Lkotlin/jvm/functions/Function1;
+      // 2e9: aload 1
+      // 2ea: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 2ed: f2d
+      // 2ee: invokestatic java/lang/Double.valueOf (D)Ljava/lang/Double;
+      // 2f1: invokeinterface kotlin/jvm/functions/Function1.invoke (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 2f6: checkcast java/lang/Number
+      // 2f9: invokevirtual java/lang/Number.doubleValue ()D
+      // 2fc: dstore 21
+      // 2fe: aload 1
+      // 2ff: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 302: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 305: dload 21
+      // 307: d2f
+      // 308: ldc -360.0
+      // 30a: fmul
+      // 30b: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 310: checkcast org/joml/Quaternionfc
+      // 313: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 316: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 319: aload 1
+      // 31a: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 31d: iload 12
+      // 31f: swap
+      // 320: iload 13
+      // 322: swap
+      // 323: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 326: aload 20
+      // 328: ifnonnull 772
+      // 32b: aload 1
+      // 32c: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 32f: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 332: ldc 3.1415927
+      // 334: fmul
+      // 335: f2d
+      // 336: invokestatic java/lang/Math.sin (D)D
+      // 339: d2f
+      // 33a: fstore 21
+      // 33c: aload 0
+      // 33d: aload 1
+      // 33e: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 341: iload 9
+      // 343: i2c
+      // 344: swap
+      // 345: iload 10
+      // 347: i2c
+      // 348: swap
+      // 349: aload 1
+      // 34a: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 34d: fconst_0
+      // 34e: iload 11
+      // 350: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 353: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 356: aload 1
+      // 357: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 35a: lload 14
+      // 35c: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 35f: aload 1
+      // 360: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 363: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 366: ldc 50.0
+      // 368: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 36d: checkcast org/joml/Quaternionfc
+      // 370: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 373: aload 1
+      // 374: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 377: getstatic com/mojang/math/Axis.YP Lcom/mojang/math/Axis;
+      // 37a: ldc -30.0
+      // 37c: fconst_1
+      // 37d: fload 21
+      // 37f: fsub
+      // 380: fmul
+      // 381: ldc 30.0
+      // 383: fsub
+      // 384: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 389: checkcast org/joml/Quaternionfc
+      // 38c: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 38f: aload 1
+      // 390: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 393: getstatic com/mojang/math/Axis.ZP Lcom/mojang/math/Axis;
+      // 396: ldc 110.0
+      // 398: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 39d: checkcast org/joml/Quaternionfc
+      // 3a0: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 3a3: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 3a6: aload 1
+      // 3a7: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 3aa: iload 12
+      // 3ac: swap
+      // 3ad: iload 13
+      // 3af: swap
+      // 3b0: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 3b3: aload 20
+      // 3b5: ifnonnull 772
+      // 3b8: aload 1
+      // 3b9: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 3bc: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 3bf: ldc 3.1415927
+      // 3c1: fmul
+      // 3c2: f2d
+      // 3c3: invokestatic java/lang/Math.sin (D)D
+      // 3c6: d2f
+      // 3c7: fstore 21
+      // 3c9: aload 1
+      // 3ca: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 3cd: dconst_0
+      // 3ce: dconst_0
+      // 3cf: dconst_0
+      // 3d0: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (DDD)V
+      // 3d3: aload 0
+      // 3d4: aload 1
+      // 3d5: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 3d8: iload 9
+      // 3da: i2c
+      // 3db: swap
+      // 3dc: iload 10
+      // 3de: i2c
+      // 3df: swap
+      // 3e0: aload 1
+      // 3e1: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 3e4: fconst_0
+      // 3e5: iload 11
+      // 3e7: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 3ea: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 3ed: aload 1
+      // 3ee: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 3f1: lload 14
+      // 3f3: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 3f6: aload 1
+      // 3f7: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 3fa: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 3fd: ldc 50.0
+      // 3ff: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 404: checkcast org/joml/Quaternionfc
+      // 407: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 40a: aload 1
+      // 40b: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 40e: getstatic com/mojang/math/Axis.YP Lcom/mojang/math/Axis;
+      // 411: ldc -60.0
+      // 413: fload 21
+      // 415: fmul
+      // 416: sipush 21375
+      // 419: ldc2_w 5941302066456974005
+      // 41c: lload 2
+      // 41d: lxor
+      // 41e: invokedynamic j (IJ)I bsm=su/catlean/SwingModifier.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 423: i2f
+      // 424: fsub
+      // 425: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 42a: checkcast org/joml/Quaternionfc
+      // 42d: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 430: aload 1
+      // 431: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 434: getstatic com/mojang/math/Axis.ZP Lcom/mojang/math/Axis;
+      // 437: ldc 110.0
+      // 439: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 43e: checkcast org/joml/Quaternionfc
+      // 441: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 444: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 447: aload 1
+      // 448: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 44b: iload 12
+      // 44d: swap
+      // 44e: iload 13
+      // 450: swap
+      // 451: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 454: aload 20
+      // 456: ifnonnull 772
+      // 459: aload 1
+      // 45a: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 45d: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 460: ldc 3.1415927
+      // 462: fmul
+      // 463: f2d
+      // 464: invokestatic java/lang/Math.sin (D)D
+      // 467: d2f
+      // 468: fstore 21
+      // 46a: aload 0
+      // 46b: aload 1
+      // 46c: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 46f: iload 9
+      // 471: i2c
+      // 472: swap
+      // 473: iload 10
+      // 475: i2c
+      // 476: swap
+      // 477: aload 1
+      // 478: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 47b: fconst_0
+      // 47c: iload 11
+      // 47e: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 481: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 484: aload 1
+      // 485: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 488: lload 14
+      // 48a: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 48d: aload 1
+      // 48e: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 491: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 494: ldc 50.0
+      // 496: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 49b: checkcast org/joml/Quaternionfc
+      // 49e: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 4a1: aload 1
+      // 4a2: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 4a5: getstatic com/mojang/math/Axis.YP Lcom/mojang/math/Axis;
+      // 4a8: ldc -60.0
+      // 4aa: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 4af: checkcast org/joml/Quaternionfc
+      // 4b2: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 4b5: aload 1
+      // 4b6: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 4b9: getstatic com/mojang/math/Axis.ZP Lcom/mojang/math/Axis;
+      // 4bc: ldc 110.0
+      // 4be: ldc 20.0
+      // 4c0: fload 21
+      // 4c2: fmul
+      // 4c3: fadd
+      // 4c4: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 4c9: checkcast org/joml/Quaternionfc
+      // 4cc: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 4cf: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 4d2: aload 1
+      // 4d3: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 4d6: iload 12
+      // 4d8: swap
+      // 4d9: iload 13
+      // 4db: swap
+      // 4dc: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 4df: aload 20
+      // 4e1: ifnonnull 772
+      // 4e4: aload 1
+      // 4e5: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 4e8: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 4eb: ldc 3.1415927
+      // 4ed: fmul
+      // 4ee: f2d
+      // 4ef: invokestatic java/lang/Math.sin (D)D
+      // 4f2: d2f
+      // 4f3: fstore 21
+      // 4f5: aload 0
+      // 4f6: aload 1
+      // 4f7: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 4fa: iload 9
+      // 4fc: i2c
+      // 4fd: swap
+      // 4fe: iload 10
+      // 500: i2c
+      // 501: swap
+      // 502: aload 1
+      // 503: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 506: fconst_0
+      // 507: iload 11
+      // 509: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 50c: aload 1
+      // 50d: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 510: dconst_0
+      // 511: dconst_0
+      // 512: fload 21
+      // 514: fneg
+      // 515: f2d
+      // 516: ldc2_w 4.0
+      // 519: ddiv
+      // 51a: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (DDD)V
+      // 51d: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 520: aload 1
+      // 521: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 524: lload 14
+      // 526: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 529: aload 1
+      // 52a: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 52d: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 530: ldc -120.0
+      // 532: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 537: checkcast org/joml/Quaternionfc
+      // 53a: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 53d: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 540: aload 1
+      // 541: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 544: iload 12
+      // 546: swap
+      // 547: iload 13
+      // 549: swap
+      // 54a: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 54d: aload 20
+      // 54f: ifnonnull 772
+      // 552: aload 1
+      // 553: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 556: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 559: ldc 3.1415927
+      // 55b: fmul
+      // 55c: f2d
+      // 55d: invokestatic java/lang/Math.sin (D)D
+      // 560: d2f
+      // 561: fstore 21
+      // 563: aload 0
+      // 564: aload 1
+      // 565: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 568: iload 9
+      // 56a: i2c
+      // 56b: swap
+      // 56c: iload 10
+      // 56e: i2c
+      // 56f: swap
+      // 570: aload 1
+      // 571: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 574: fconst_0
+      // 575: iload 11
+      // 577: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 57a: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 57d: aload 1
+      // 57e: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 581: lload 14
+      // 583: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 586: aload 1
+      // 587: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 58a: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 58d: aload 1
+      // 58e: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 591: ldc 3.0
+      // 593: fmul
+      // 594: f2d
+      // 595: invokestatic java/lang/Math.sin (D)D
+      // 598: d2f
+      // 599: fneg
+      // 59a: ldc 60.0
+      // 59c: fmul
+      // 59d: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 5a2: checkcast org/joml/Quaternionfc
+      // 5a5: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 5a8: aload 1
+      // 5a9: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 5ac: getstatic com/mojang/math/Axis.ZP Lcom/mojang/math/Axis;
+      // 5af: ldc -60.0
+      // 5b1: fload 21
+      // 5b3: fmul
+      // 5b4: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 5b9: checkcast org/joml/Quaternionfc
+      // 5bc: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 5bf: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 5c2: aload 1
+      // 5c3: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 5c6: iload 12
+      // 5c8: swap
+      // 5c9: iload 13
+      // 5cb: swap
+      // 5cc: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 5cf: aload 20
+      // 5d1: ifnonnull 772
+      // 5d4: aload 1
+      // 5d5: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 5d8: fconst_0
+      // 5d9: aload 20
+      // 5db: ifnull 710
+      // 5de: goto 5eb
+      // 5e1: ldc2_w -1680949237325671442
+      // 5e4: lload 2
+      // 5e5: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5ea: athrow
+      // 5eb: fcmpl
+      // 5ec: ifle 6f2
+      // 5ef: goto 5fc
+      // 5f2: ldc2_w -1680949237325671442
+      // 5f5: lload 2
+      // 5f6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5fb: athrow
+      // 5fc: aload 1
+      // 5fd: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 600: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 603: ldc 3.1415927
+      // 605: fmul
+      // 606: f2d
+      // 607: invokestatic java/lang/Math.sin (D)D
+      // 60a: d2f
+      // 60b: fstore 21
+      // 60d: aload 1
+      // 60e: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 611: ldc 0.56
+      // 613: getstatic su/catlean/SwingModifier.p F
+      // 616: ldc -0.2
+      // 618: fmul
+      // 619: ldc 0.5
+      // 61b: fsub
+      // 61c: ldc -0.7
+      // 61e: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (FFF)V
+      // 621: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 624: aload 1
+      // 625: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 628: lload 14
+      // 62a: invokevirtual su/catlean/ViewModel.j (Lcom/mojang/blaze3d/vertex/PoseStack;J)V
+      // 62d: aload 1
+      // 62e: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 631: getstatic com/mojang/math/Axis.YP Lcom/mojang/math/Axis;
+      // 634: ldc 45.0
+      // 636: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 63b: checkcast org/joml/Quaternionfc
+      // 63e: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 641: aload 1
+      // 642: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 645: aload 20
+      // 647: ifnull 6c0
+      // 64a: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 64d: fload 21
+      // 64f: ldc -85.0
+      // 651: fmul
+      // 652: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 657: checkcast org/joml/Quaternionfc
+      // 65a: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 65d: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 660: lload 18
+      // 662: invokevirtual su/catlean/ViewModel.l (J)Z
+      // 665: ifeq 6af
+      // 668: goto 675
+      // 66b: ldc2_w -1680949237325671442
+      // 66e: lload 2
+      // 66f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 674: athrow
+      // 675: aload 1
+      // 676: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 679: ldc -0.1
+      // 67b: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 67e: lload 16
+      // 680: invokevirtual su/catlean/ViewModel.v (J)F
+      // 683: fmul
+      // 684: ldc 0.28
+      // 686: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 689: lload 16
+      // 68b: invokevirtual su/catlean/ViewModel.v (J)F
+      // 68e: fmul
+      // 68f: ldc 0.2
+      // 691: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 694: lload 16
+      // 696: invokevirtual su/catlean/ViewModel.v (J)F
+      // 699: fmul
+      // 69a: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (FFF)V
+      // 69d: aload 20
+      // 69f: ifnonnull 6c9
+      // 6a2: goto 6af
+      // 6a5: ldc2_w -1680949237325671442
+      // 6a8: lload 2
+      // 6a9: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6ae: athrow
+      // 6af: aload 1
+      // 6b0: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 6b3: goto 6c0
+      // 6b6: ldc2_w -1680949237325671442
+      // 6b9: lload 2
+      // 6ba: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6bf: athrow
+      // 6c0: ldc -0.1
+      // 6c2: ldc 0.28
+      // 6c4: ldc 0.2
+      // 6c6: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (FFF)V
+      // 6c9: aload 1
+      // 6ca: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 6cd: getstatic com/mojang/math/Axis.XP Lcom/mojang/math/Axis;
+      // 6d0: ldc -85.0
+      // 6d2: invokeinterface com/mojang/math/Axis.rotationDegrees (F)Lorg/joml/Quaternionf; 2
+      // 6d7: checkcast org/joml/Quaternionfc
+      // 6da: invokevirtual com/mojang/blaze3d/vertex/PoseStack.mulPose (Lorg/joml/Quaternionfc;)V
+      // 6dd: getstatic su/catlean/ViewModel.O Lsu/catlean/ViewModel;
+      // 6e0: aload 1
+      // 6e1: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 6e4: iload 12
+      // 6e6: swap
+      // 6e7: iload 13
+      // 6e9: swap
+      // 6ea: invokevirtual su/catlean/ViewModel.e (IILcom/mojang/blaze3d/vertex/PoseStack;)V
+      // 6ed: aload 20
+      // 6ef: ifnonnull 772
+      // 6f2: ldc -0.4
+      // 6f4: aload 1
+      // 6f5: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 6f8: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 6fb: ldc 3.1415927
+      // 6fd: fmul
+      // 6fe: f2d
+      // 6ff: invokestatic java/lang/Math.sin (D)D
+      // 702: d2f
+      // 703: goto 710
+      // 706: ldc2_w -1680949237325671442
+      // 709: lload 2
+      // 70a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 70f: athrow
+      // 710: fmul
+      // 711: fstore 21
+      // 713: ldc 0.2
+      // 715: aload 1
+      // 716: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 719: invokestatic net/minecraft/util/Mth.sqrt (F)F
+      // 71c: ldc 6.2831855
+      // 71e: fmul
+      // 71f: f2d
+      // 720: invokestatic java/lang/Math.sin (D)D
+      // 723: d2f
+      // 724: fmul
+      // 725: fstore 22
+      // 727: ldc -0.2
+      // 729: aload 1
+      // 72a: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 72d: ldc 3.1415927
+      // 72f: fmul
+      // 730: f2d
+      // 731: invokestatic java/lang/Math.sin (D)D
+      // 734: d2f
+      // 735: fmul
+      // 736: fstore 23
+      // 738: aload 1
+      // 739: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 73c: fload 21
+      // 73e: fload 22
+      // 740: fload 23
+      // 742: invokevirtual com/mojang/blaze3d/vertex/PoseStack.translate (FFF)V
+      // 745: aload 0
+      // 746: aload 1
+      // 747: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 74a: iload 9
+      // 74c: i2c
+      // 74d: swap
+      // 74e: iload 10
+      // 750: i2c
+      // 751: swap
+      // 752: aload 1
+      // 753: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 756: getstatic su/catlean/SwingModifier.p F
+      // 759: iload 11
+      // 75b: invokespecial su/catlean/SwingModifier.R (CCLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/entity/HumanoidArm;FI)V
+      // 75e: aload 0
+      // 75f: aload 1
+      // 760: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getMatrices ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 763: aload 1
+      // 764: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getArm ()Lnet/minecraft/world/entity/HumanoidArm;
+      // 767: lload 7
+      // 769: dup2_x1
+      // 76a: pop2
+      // 76b: aload 1
+      // 76c: invokevirtual su/catlean/api/event/events/render/SwingArmEvent.getSwingProgress ()F
+      // 76f: invokespecial su/catlean/SwingModifier.A (Lcom/mojang/blaze3d/vertex/PoseStack;JLnet/minecraft/world/entity/HumanoidArm;F)V
+      // 772: return
+

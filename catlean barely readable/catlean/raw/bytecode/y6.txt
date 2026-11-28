@@ -1,0 +1,99 @@
+=== public static final void Q(long param0, int param2, int param3, @NotNull ContainerInput param4, boolean param5) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/y6.a J
+      // 03: lload 0
+      // 04: lxor
+      // 05: lstore 0
+      // 06: lload 0
+      // 07: dup2
+      // 08: ldc2_w 56361563773651
+      // 0b: lxor
+      // 0c: lstore 6
+      // 0e: dup2
+      // 0f: ldc2_w 20121084999899
+      // 12: lxor
+      // 13: lstore 8
+      // 15: dup2
+      // 16: ldc2_w 25755358447439
+      // 19: lxor
+      // 1a: dup2
+      // 1b: bipush 32
+      // 1d: lushr
+      // 1e: l2i
+      // 1f: istore 10
+      // 21: dup2
+      // 22: bipush 32
+      // 24: lshl
+      // 25: bipush 48
+      // 27: lushr
+      // 28: l2i
+      // 29: istore 11
+      // 2b: dup2
+      // 2c: bipush 48
+      // 2e: lshl
+      // 2f: bipush 48
+      // 31: lushr
+      // 32: l2i
+      // 33: istore 12
+      // 35: pop2
+      // 36: pop2
+      // 37: ldc2_w -3481107678027913264
+      // 3a: lload 0
+      // 3b: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: aload 4
+      // 42: sipush 11668
+      // 45: ldc2_w 8710823980176564675
+      // 48: lload 0
+      // 49: lxor
+      // 4a: invokedynamic n (IJ)Ljava/lang/String; bsm=su/catlean/y6.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4f: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 52: istore 14
+      // 54: iload 14
+      // 56: ifne 99
+      // 59: lload 6
+      // 5b: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 5e: getfield net/minecraft/client/Minecraft.gameMode Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+      // 61: dup
+      // 62: ifnull 9c
+      // 65: goto 72
+      // 68: ldc2_w -3506278863395027869
+      // 6b: lload 0
+      // 6c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 71: athrow
+      // 72: lload 8
+      // 74: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 77: getfield net/minecraft/client/player/LocalPlayer.containerMenu Lnet/minecraft/world/inventory/AbstractContainerMenu;
+      // 7a: getfield net/minecraft/world/inventory/AbstractContainerMenu.containerId I
+      // 7d: iload 2
+      // 7e: iload 3
+      // 7f: aload 4
+      // 81: lload 8
+      // 83: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 86: checkcast net/minecraft/world/entity/player/Player
+      // 89: invokevirtual net/minecraft/client/multiplayer/MultiPlayerGameMode.handleContainerInput (IIILnet/minecraft/world/inventory/ContainerInput;Lnet/minecraft/world/entity/player/Player;)V
+      // 8c: goto 99
+      // 8f: ldc2_w -3506278863395027869
+      // 92: lload 0
+      // 93: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 98: athrow
+      // 99: goto 9d
+      // 9c: pop
+      // 9d: iload 5
+      // 9f: ifeq c4
+      // a2: new net/minecraft/network/protocol/game/ServerboundContainerClosePacket
+      // a5: dup
+      // a6: lload 8
+      // a8: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // ab: getfield net/minecraft/client/player/LocalPlayer.containerMenu Lnet/minecraft/world/inventory/AbstractContainerMenu;
+      // ae: getfield net/minecraft/world/inventory/AbstractContainerMenu.containerId I
+      // b1: invokespecial net/minecraft/network/protocol/game/ServerboundContainerClosePacket.<init> (I)V
+      // b4: checkcast net/minecraft/network/protocol/Packet
+      // b7: astore 13
+      // b9: iload 10
+      // bb: aload 13
+      // bd: iload 11
+      // bf: iload 12
+      // c1: invokestatic su/catlean/lh.r (ILnet/minecraft/network/protocol/Packet;II)V
+      // c4: return
+

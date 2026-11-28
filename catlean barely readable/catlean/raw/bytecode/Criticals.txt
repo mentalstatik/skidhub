@@ -1,0 +1,835 @@
+=== }
+   // $VF: Handled exception range with multiple entry points by splitting it
+   // $VF: Duplicated exception handlers to handle obfuscated exceptions
+
+=== private final void vB(long param1) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/Criticals.a J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 58184777608979
+      // 00b: lxor
+      // 00c: lstore 3
+      // 00d: dup2
+      // 00e: ldc2_w 56642874350219
+      // 011: lxor
+      // 012: lstore 5
+      // 014: dup2
+      // 015: ldc2_w 50799934802208
+      // 018: lxor
+      // 019: lstore 7
+      // 01b: dup2
+      // 01c: ldc2_w 33653463317330
+      // 01f: lxor
+      // 020: lstore 9
+      // 022: pop2
+      // 023: ldc2_w -1362491084222002853
+      // 026: lload 1
+      // 027: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 02c: istore 11
+      // 02e: lload 5
+      // 030: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 033: invokevirtual net/minecraft/client/player/LocalPlayer.onGround ()Z
+      // 036: iload 11
+      // 038: ifne 093
+      // 03b: ifne 07e
+      // 03e: goto 04b
+      // 041: ldc2_w -1415259151546974259
+      // 044: lload 1
+      // 045: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 04a: athrow
+      // 04b: lload 5
+      // 04d: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 050: invokevirtual net/minecraft/client/player/LocalPlayer.getAbilities ()Lnet/minecraft/world/entity/player/Abilities;
+      // 053: getfield net/minecraft/world/entity/player/Abilities.flying Z
+      // 056: iload 11
+      // 058: lload 1
+      // 059: lconst_0
+      // 05a: lcmp
+      // 05b: ifle 095
+      // 05e: ifne 093
+      // 061: goto 06e
+      // 064: ldc2_w -1415259151546974259
+      // 067: lload 1
+      // 068: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 06d: athrow
+      // 06e: ifeq 15a
+      // 071: goto 07e
+      // 074: ldc2_w -1415259151546974259
+      // 077: lload 1
+      // 078: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 07d: athrow
+      // 07e: lload 5
+      // 080: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 083: invokevirtual net/minecraft/client/player/LocalPlayer.isInLava ()Z
+      // 086: goto 093
+      // 089: ldc2_w -1415259151546974259
+      // 08c: lload 1
+      // 08d: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 092: athrow
+      // 093: iload 11
+      // 095: lload 1
+      // 096: lconst_0
+      // 097: lcmp
+      // 098: ifle 0c5
+      // 09b: ifne 0c3
+      // 09e: ifne 15a
+      // 0a1: goto 0ae
+      // 0a4: ldc2_w -1415259151546974259
+      // 0a7: lload 1
+      // 0a8: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ad: athrow
+      // 0ae: lload 5
+      // 0b0: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 0b3: invokevirtual net/minecraft/client/player/LocalPlayer.isUnderWater ()Z
+      // 0b6: goto 0c3
+      // 0b9: ldc2_w -1415259151546974259
+      // 0bc: lload 1
+      // 0bd: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c2: athrow
+      // 0c3: iload 11
+      // 0c5: ifne 10b
+      // 0c8: ifne 15a
+      // 0cb: goto 0d8
+      // 0ce: ldc2_w -1415259151546974259
+      // 0d1: lload 1
+      // 0d2: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d7: athrow
+      // 0d8: aload 0
+      // 0d9: lload 1
+      // 0da: lconst_0
+      // 0db: lcmp
+      // 0dc: ifle 121
+      // 0df: iload 11
+      // 0e1: ifne 121
+      // 0e4: goto 0f1
+      // 0e7: ldc2_w -1415259151546974259
+      // 0ea: lload 1
+      // 0eb: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f0: athrow
+      // 0f1: lload 7
+      // 0f3: invokevirtual su/catlean/Criticals.O (J)Lsu/catlean/c5;
+      // 0f6: getstatic su/catlean/k3.Y [I
+      // 0f9: swap
+      // 0fa: invokevirtual su/catlean/c5.ordinal ()I
+      // 0fd: iaload
+      // 0fe: goto 10b
+      // 101: ldc2_w -1415259151546974259
+      // 104: lload 1
+      // 105: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 10a: athrow
+      // 10b: tableswitch 61 1 2 21 37
+      // 120: aload 0
+      // 121: lload 3
+      // 122: invokespecial su/catlean/Criticals.vs (J)V
+      // 125: iload 11
+      // 127: lload 1
+      // 128: lconst_0
+      // 129: lcmp
+      // 12a: ifle 138
+      // 12d: ifeq 15a
+      // 130: aload 0
+      // 131: lload 9
+      // 133: invokespecial su/catlean/Criticals.vp (J)V
+      // 136: iload 11
+      // 138: ifeq 15a
+      // 13b: goto 148
+      // 13e: ldc2_w -1415259151546974259
+      // 141: lload 1
+      // 142: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 147: athrow
+      // 148: new kotlin/NoWhenBranchMatchedException
+      // 14b: dup
+      // 14c: invokespecial kotlin/NoWhenBranchMatchedException.<init> ()V
+      // 14f: athrow
+      // 150: ldc2_w -1415259151546974259
+      // 153: lload 1
+      // 154: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 159: athrow
+      // 15a: return
+
+=== private final void vp(long param1) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/Criticals.a J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 102398946256365
+      // 00b: lxor
+      // 00c: lstore 3
+      // 00d: dup2
+      // 00e: ldc2_w 39009797987002
+      // 011: lxor
+      // 012: lstore 5
+      // 014: dup2
+      // 015: ldc2_w 43593967734416
+      // 018: lxor
+      // 019: lstore 7
+      // 01b: dup2
+      // 01c: ldc2_w 39780239253938
+      // 01f: lxor
+      // 020: lstore 9
+      // 022: dup2
+      // 023: ldc2_w 127619192581105
+      // 026: lxor
+      // 027: lstore 11
+      // 029: dup2
+      // 02a: ldc2_w 119647637965599
+      // 02d: lxor
+      // 02e: dup2
+      // 02f: bipush 32
+      // 031: lushr
+      // 032: l2i
+      // 033: istore 13
+      // 035: dup2
+      // 036: bipush 32
+      // 038: lshl
+      // 039: bipush 56
+      // 03b: lushr
+      // 03c: l2i
+      // 03d: istore 14
+      // 03f: dup2
+      // 040: bipush 40
+      // 042: lshl
+      // 043: bipush 40
+      // 045: lushr
+      // 046: l2i
+      // 047: istore 15
+      // 049: pop2
+      // 04a: dup2
+      // 04b: ldc2_w 7369793796987
+      // 04e: lxor
+      // 04f: lstore 16
+      // 051: dup2
+      // 052: ldc2_w 21660492027120
+      // 055: lxor
+      // 056: dup2
+      // 057: bipush 32
+      // 059: lushr
+      // 05a: l2i
+      // 05b: istore 18
+      // 05d: dup2
+      // 05e: bipush 32
+      // 060: lshl
+      // 061: bipush 48
+      // 063: lushr
+      // 064: l2i
+      // 065: istore 19
+      // 067: dup2
+      // 068: bipush 48
+      // 06a: lshl
+      // 06b: bipush 48
+      // 06d: lushr
+      // 06e: l2i
+      // 06f: istore 20
+      // 071: pop2
+      // 072: dup2
+      // 073: ldc2_w 7224067528105
+      // 076: lxor
+      // 077: dup2
+      // 078: bipush 48
+      // 07a: lushr
+      // 07b: l2i
+      // 07c: istore 21
+      // 07e: dup2
+      // 07f: bipush 16
+      // 081: lshl
+      // 082: bipush 32
+      // 084: lushr
+      // 085: l2i
+      // 086: istore 22
+      // 088: dup2
+      // 089: bipush 48
+      // 08b: lshl
+      // 08c: bipush 48
+      // 08e: lushr
+      // 08f: l2i
+      // 090: istore 23
+      // 092: pop2
+      // 093: dup2
+      // 094: ldc2_w 86893852834032
+      // 097: lxor
+      // 098: dup2
+      // 099: bipush 32
+      // 09b: lushr
+      // 09c: lstore 24
+      // 09e: dup2
+      // 09f: bipush 32
+      // 0a1: lshl
+      // 0a2: bipush 32
+      // 0a4: lushr
+      // 0a5: l2i
+      // 0a6: istore 26
+      // 0a8: pop2
+      // 0a9: dup2
+      // 0aa: ldc2_w 134539223847067
+      // 0ad: lxor
+      // 0ae: dup2
+      // 0af: bipush 32
+      // 0b1: lushr
+      // 0b2: l2i
+      // 0b3: istore 27
+      // 0b5: dup2
+      // 0b6: bipush 32
+      // 0b8: lshl
+      // 0b9: bipush 48
+      // 0bb: lushr
+      // 0bc: l2i
+      // 0bd: istore 28
+      // 0bf: dup2
+      // 0c0: bipush 48
+      // 0c2: lshl
+      // 0c3: bipush 48
+      // 0c5: lushr
+      // 0c6: l2i
+      // 0c7: istore 29
+      // 0c9: pop2
+      // 0ca: dup2
+      // 0cb: ldc2_w 87452094203432
+      // 0ce: lxor
+      // 0cf: dup2
+      // 0d0: bipush 32
+      // 0d2: lushr
+      // 0d3: l2i
+      // 0d4: istore 30
+      // 0d6: dup2
+      // 0d7: bipush 32
+      // 0d9: lshl
+      // 0da: bipush 56
+      // 0dc: lushr
+      // 0dd: l2i
+      // 0de: istore 31
+      // 0e0: dup2
+      // 0e1: bipush 40
+      // 0e3: lshl
+      // 0e4: bipush 40
+      // 0e6: lushr
+      // 0e7: l2i
+      // 0e8: istore 32
+      // 0ea: pop2
+      // 0eb: dup2
+      // 0ec: ldc2_w 123516771453002
+      // 0ef: lxor
+      // 0f0: dup2
+      // 0f1: bipush 16
+      // 0f3: lushr
+      // 0f4: lstore 33
+      // 0f6: dup2
+      // 0f7: bipush 48
+      // 0f9: lshl
+      // 0fa: bipush 48
+      // 0fc: lushr
+      // 0fd: l2i
+      // 0fe: istore 35
+      // 100: pop2
+      // 101: dup2
+      // 102: ldc2_w 86906462175897
+      // 105: lxor
+      // 106: lstore 36
+      // 108: dup2
+      // 109: ldc2_w 45752795602184
+      // 10c: lxor
+      // 10d: dup2
+      // 10e: bipush 48
+      // 110: lushr
+      // 111: l2i
+      // 112: istore 38
+      // 114: dup2
+      // 115: bipush 16
+      // 117: lshl
+      // 118: bipush 48
+      // 11a: lushr
+      // 11b: l2i
+      // 11c: istore 39
+      // 11e: dup2
+      // 11f: bipush 32
+      // 121: lshl
+      // 122: bipush 32
+      // 124: lushr
+      // 125: l2i
+      // 126: istore 40
+      // 128: pop2
+      // 129: dup2
+      // 12a: ldc2_w 120080514723781
+      // 12d: lxor
+      // 12e: lstore 41
+      // 130: dup2
+      // 131: ldc2_w 136772140084178
+      // 134: lxor
+      // 135: lstore 43
+      // 137: dup2
+      // 138: ldc2_w 51938165085541
+      // 13b: lxor
+      // 13c: lstore 45
+      // 13e: dup2
+      // 13f: ldc2_w 102820048176063
+      // 142: lxor
+      // 143: lstore 47
+      // 145: dup2
+      // 146: ldc2_w 1886530494747
+      // 149: lxor
+      // 14a: lstore 49
+      // 14c: dup2
+      // 14d: ldc2_w 92119670317041
+      // 150: lxor
+      // 151: lstore 51
+      // 153: pop2
+      // 154: ldc2_w 2034159836729696602
+      // 157: lload 1
+      // 158: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 15d: istore 53
+      // 15f: aload 0
+      // 160: lload 49
+      // 162: invokespecial su/catlean/Criticals.vX (J)Z
+      // 165: iload 53
+      // 167: ifeq 1b0
+      // 16a: ifeq 1aa
+      // 16d: goto 17a
+      // 170: ldc2_w 2113472836385967810
+      // 173: lload 1
+      // 174: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 179: athrow
+      // 17a: aload 0
+      // 17b: aload 0
+      // 17c: iload 21
+      // 17e: i2s
+      // 17f: iload 22
+      // 181: iload 23
+      // 183: i2s
+      // 184: invokespecial su/catlean/Criticals.J (SIS)F
+      // 187: f2d
+      // 188: aload 0
+      // 189: iload 30
+      // 18b: iload 31
+      // 18d: i2b
+      // 18e: iload 32
+      // 190: invokespecial su/catlean/Criticals.vd (IBI)Z
+      // 193: aload 0
+      // 194: lload 3
+      // 195: invokespecial su/catlean/Criticals.vN (J)Z
+      // 198: lload 5
+      // 19a: invokespecial su/catlean/Criticals.h (DZZJ)V
+      // 19d: goto 1aa
+      // 1a0: ldc2_w 2113472836385967810
+      // 1a3: lload 1
+      // 1a4: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a9: athrow
+      // 1aa: aload 0
+      // 1ab: lload 11
+      // 1ad: invokespecial su/catlean/Criticals.v (J)Z
+      // 1b0: iload 53
+      // 1b2: lload 1
+      // 1b3: lconst_0
+      // 1b4: lcmp
+      // 1b5: iflt 1f9
+      // 1b8: ifeq 1f7
+      // 1bb: ifeq 1f1
+      // 1be: goto 1cb
+      // 1c1: ldc2_w 2113472836385967810
+      // 1c4: lload 1
+      // 1c5: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1ca: athrow
+      // 1cb: aload 0
+      // 1cc: aload 0
+      // 1cd: lload 7
+      // 1cf: invokespecial su/catlean/Criticals.a (J)F
+      // 1d2: f2d
+      // 1d3: aload 0
+      // 1d4: lload 41
+      // 1d6: invokespecial su/catlean/Criticals.d (J)Z
+      // 1d9: aload 0
+      // 1da: lload 16
+      // 1dc: invokespecial su/catlean/Criticals.v6 (J)Z
+      // 1df: lload 5
+      // 1e1: invokespecial su/catlean/Criticals.h (DZZJ)V
+      // 1e4: goto 1f1
+      // 1e7: ldc2_w 2113472836385967810
+      // 1ea: lload 1
+      // 1eb: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1f0: athrow
+      // 1f1: aload 0
+      // 1f2: lload 43
+      // 1f4: invokespecial su/catlean/Criticals.T (J)Z
+      // 1f7: iload 53
+      // 1f9: lload 1
+      // 1fa: lconst_0
+      // 1fb: lcmp
+      // 1fc: ifle 250
+      // 1ff: ifeq 24e
+      // 202: ifeq 242
+      // 205: goto 212
+      // 208: ldc2_w 2113472836385967810
+      // 20b: lload 1
+      // 20c: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 211: athrow
+      // 212: aload 0
+      // 213: aload 0
+      // 214: lload 24
+      // 216: iload 26
+      // 218: invokespecial su/catlean/Criticals.c (JI)F
+      // 21b: f2d
+      // 21c: aload 0
+      // 21d: iload 13
+      // 21f: iload 14
+      // 221: i2b
+      // 222: iload 15
+      // 224: invokespecial su/catlean/Criticals.vD (IBI)Z
+      // 227: aload 0
+      // 228: lload 33
+      // 22a: iload 35
+      // 22c: i2c
+      // 22d: invokespecial su/catlean/Criticals.I (JC)Z
+      // 230: lload 5
+      // 232: invokespecial su/catlean/Criticals.h (DZZJ)V
+      // 235: goto 242
+      // 238: ldc2_w 2113472836385967810
+      // 23b: lload 1
+      // 23c: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 241: athrow
+      // 242: aload 0
+      // 243: iload 18
+      // 245: iload 19
+      // 247: i2s
+      // 248: iload 20
+      // 24a: i2c
+      // 24b: invokespecial su/catlean/Criticals.s (ISC)Z
+      // 24e: iload 53
+      // 250: ifeq 2a7
+      // 253: ifeq 28f
+      // 256: goto 263
+      // 259: ldc2_w 2113472836385967810
+      // 25c: lload 1
+      // 25d: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 262: athrow
+      // 263: aload 0
+      // 264: aload 0
+      // 265: lload 47
+      // 267: invokespecial su/catlean/Criticals.m (J)F
+      // 26a: f2d
+      // 26b: aload 0
+      // 26c: lload 51
+      // 26e: invokespecial su/catlean/Criticals.L (J)Z
+      // 271: aload 0
+      // 272: iload 27
+      // 274: iload 28
+      // 276: i2s
+      // 277: iload 29
+      // 279: i2s
+      // 27a: invokespecial su/catlean/Criticals.y (ISS)Z
+      // 27d: lload 5
+      // 27f: invokespecial su/catlean/Criticals.h (DZZJ)V
+      // 282: goto 28f
+      // 285: ldc2_w 2113472836385967810
+      // 288: lload 1
+      // 289: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 28e: athrow
+      // 28f: aload 0
+      // 290: iload 53
+      // 292: ifeq 2ab
+      // 295: lload 36
+      // 297: invokespecial su/catlean/Criticals.R (J)Z
+      // 29a: goto 2a7
+      // 29d: ldc2_w 2113472836385967810
+      // 2a0: lload 1
+      // 2a1: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2a6: athrow
+      // 2a7: ifeq 2c9
+      // 2aa: aload 0
+      // 2ab: aload 0
+      // 2ac: lload 45
+      // 2ae: invokespecial su/catlean/Criticals.vW (J)F
+      // 2b1: f2d
+      // 2b2: aload 0
+      // 2b3: iload 38
+      // 2b5: i2s
+      // 2b6: iload 39
+      // 2b8: i2c
+      // 2b9: iload 40
+      // 2bb: invokespecial su/catlean/Criticals.vv (SCI)Z
+      // 2be: aload 0
+      // 2bf: lload 9
+      // 2c1: invokespecial su/catlean/Criticals.r (J)Z
+      // 2c4: lload 5
+      // 2c6: invokespecial su/catlean/Criticals.h (DZZJ)V
+      // 2c9: return
+
+=== private final void vs(long param1) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/Criticals.a J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 97975598810648
+      // 00b: lxor
+      // 00c: lstore 3
+      // 00d: dup2
+      // 00e: ldc2_w 91752253247804
+      // 011: lxor
+      // 012: lstore 5
+      // 014: pop2
+      // 015: ldc2_w -4010117955564819435
+      // 018: lload 1
+      // 019: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 01e: istore 7
+      // 020: aload 0
+      // 021: iload 7
+      // 023: ifne 09a
+      // 026: lload 3
+      // 027: invokespecial su/catlean/Criticals.i (J)Lsu/catlean/h8;
+      // 02a: getstatic su/catlean/k3.C [I
+      // 02d: swap
+      // 02e: invokevirtual su/catlean/h8.ordinal ()I
+      // 031: iaload
+      // 032: tableswitch 361 1 4 40 139 181 247
+      // 050: ldc2_w -3957052014826825085
+      // 053: lload 1
+      // 054: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 059: athrow
+      // 05a: aload 0
+      // 05b: ldc2_w 1.058293536E-5
+      // 05e: bipush 0
+      // 05f: bipush 0
+      // 060: lload 5
+      // 062: sipush 28943
+      // 065: ldc2_w 2615235469786910243
+      // 068: lload 1
+      // 069: lxor
+      // 06a: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 06f: aconst_null
+      // 070: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 073: aload 0
+      // 074: ldc2_w 9.16580235E-6
+      // 077: bipush 0
+      // 078: bipush 0
+      // 079: lload 5
+      // 07b: sipush 28943
+      // 07e: ldc2_w 2615235469786910243
+      // 081: lload 1
+      // 082: lxor
+      // 083: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 088: aconst_null
+      // 089: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 08c: aload 0
+      // 08d: goto 09a
+      // 090: ldc2_w -3957052014826825085
+      // 093: lload 1
+      // 094: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 099: athrow
+      // 09a: ldc2_w 1.0371854E-7
+      // 09d: bipush 0
+      // 09e: bipush 0
+      // 09f: lload 5
+      // 0a1: sipush 28943
+      // 0a4: ldc2_w 2615235469786910243
+      // 0a7: lload 1
+      // 0a8: lxor
+      // 0a9: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ae: aconst_null
+      // 0af: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 0b2: iload 7
+      // 0b4: lload 1
+      // 0b5: lconst_0
+      // 0b6: lcmp
+      // 0b7: iflt 0d7
+      // 0ba: ifeq 1ad
+      // 0bd: aload 0
+      // 0be: ldc2_w 0.0625
+      // 0c1: bipush 0
+      // 0c2: bipush 0
+      // 0c3: lload 5
+      // 0c5: bipush 4
+      // 0c6: aconst_null
+      // 0c7: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 0ca: aload 0
+      // 0cb: dconst_0
+      // 0cc: bipush 0
+      // 0cd: bipush 0
+      // 0ce: lload 5
+      // 0d0: bipush 4
+      // 0d1: aconst_null
+      // 0d2: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 0d5: iload 7
+      // 0d7: ifeq 1ad
+      // 0da: goto 0e7
+      // 0dd: ldc2_w -3957052014826825085
+      // 0e0: lload 1
+      // 0e1: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0e6: athrow
+      // 0e7: aload 0
+      // 0e8: ldc2_w 2.71875E-7
+      // 0eb: bipush 0
+      // 0ec: bipush 0
+      // 0ed: lload 5
+      // 0ef: sipush 28943
+      // 0f2: ldc2_w 2615235469786910243
+      // 0f5: lload 1
+      // 0f6: lxor
+      // 0f7: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0fc: aconst_null
+      // 0fd: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 100: aload 0
+      // 101: dconst_0
+      // 102: bipush 0
+      // 103: bipush 0
+      // 104: lload 5
+      // 106: sipush 28943
+      // 109: ldc2_w 2615235469786910243
+      // 10c: lload 1
+      // 10d: lxor
+      // 10e: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 113: aconst_null
+      // 114: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 117: iload 7
+      // 119: ifeq 1ad
+      // 11c: goto 129
+      // 11f: ldc2_w -3957052014826825085
+      // 122: lload 1
+      // 123: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 128: athrow
+      // 129: aload 0
+      // 12a: ldc2_w 0.062600301692775
+      // 12d: bipush 0
+      // 12e: bipush 0
+      // 12f: lload 5
+      // 131: sipush 28943
+      // 134: ldc2_w 2615235469786910243
+      // 137: lload 1
+      // 138: lxor
+      // 139: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13e: aconst_null
+      // 13f: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 142: aload 0
+      // 143: ldc2_w 0.07260029960661
+      // 146: bipush 0
+      // 147: bipush 0
+      // 148: lload 5
+      // 14a: sipush 28943
+      // 14d: ldc2_w 2615235469786910243
+      // 150: lload 1
+      // 151: lxor
+      // 152: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 157: aconst_null
+      // 158: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 15b: aload 0
+      // 15c: dconst_0
+      // 15d: bipush 0
+      // 15e: bipush 0
+      // 15f: lload 5
+      // 161: sipush 28943
+      // 164: ldc2_w 2615235469786910243
+      // 167: lload 1
+      // 168: lxor
+      // 169: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 16e: aconst_null
+      // 16f: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 172: aload 0
+      // 173: dconst_0
+      // 174: bipush 0
+      // 175: bipush 0
+      // 176: lload 5
+      // 178: sipush 28943
+      // 17b: ldc2_w 2615235469786910243
+      // 17e: lload 1
+      // 17f: lxor
+      // 180: invokedynamic z (IJ)I bsm=su/catlean/Criticals.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 185: aconst_null
+      // 186: invokestatic su/catlean/Criticals.M (Lsu/catlean/Criticals;DZZJILjava/lang/Object;)V
+      // 189: iload 7
+      // 18b: ifeq 1ad
+      // 18e: goto 19b
+      // 191: ldc2_w -3957052014826825085
+      // 194: lload 1
+      // 195: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 19a: athrow
+      // 19b: new kotlin/NoWhenBranchMatchedException
+      // 19e: dup
+      // 19f: invokespecial kotlin/NoWhenBranchMatchedException.<init> ()V
+      // 1a2: athrow
+      // 1a3: ldc2_w -3957052014826825085
+      // 1a6: lload 1
+      // 1a7: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1ac: athrow
+      // 1ad: return
+
+=== public final Entity g(short param1, int param2, @NotNull ServerboundAttackPacket param3, short param4) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: iload 1
+      // 01: i2l
+      // 02: bipush 48
+      // 04: lshl
+      // 05: iload 2
+      // 06: i2l
+      // 07: bipush 32
+      // 09: lshl
+      // 0a: bipush 16
+      // 0c: lushr
+      // 0d: lor
+      // 0e: iload 4
+      // 10: i2l
+      // 11: bipush 48
+      // 13: lshl
+      // 14: bipush 48
+      // 16: lushr
+      // 17: lor
+      // 18: getstatic su/catlean/Criticals.a J
+      // 1b: lxor
+      // 1c: lstore 5
+      // 1e: lload 5
+      // 20: dup2
+      // 21: ldc2_w 10030020317774
+      // 24: lxor
+      // 25: lstore 7
+      // 27: pop2
+      // 28: ldc2_w -4564223240125465144
+      // 2b: lload 5
+      // 2d: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 32: aload 3
+      // 33: sipush 4087
+      // 36: ldc2_w 5601855222656587672
+      // 39: lload 5
+      // 3b: lxor
+      // 3c: invokedynamic d (IJ)Ljava/lang/String; bsm=su/catlean/Criticals.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 41: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 44: istore 9
+      // 46: lload 7
+      // 48: invokestatic su/catlean/lz.M (J)Lnet/minecraft/client/multiplayer/ClientLevel;
+      // 4b: aload 3
+      // 4c: getfield net/minecraft/network/protocol/game/ServerboundAttackPacket.entityId I
+      // 4f: invokevirtual net/minecraft/client/multiplayer/ClientLevel.getEntity (I)Lnet/minecraft/world/entity/Entity;
+      // 52: ldc2_w -4610942848195641528
+      // 55: lload 5
+      // 57: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5c: ifeq 8c
+      // 5f: iload 9
+      // 61: ifeq 81
+      // 64: goto 72
+      // 67: ldc2_w -4483677687937248688
+      // 6a: lload 5
+      // 6c: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 71: athrow
+      // 72: bipush 0
+      // 73: goto 82
+      // 76: ldc2_w -4483677687937248688
+      // 79: lload 5
+      // 7b: invokedynamic m (Ljava/lang/Object;JJ)Lkotlin/NoWhenBranchMatchedException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 80: athrow
+      // 81: bipush 1
+      // 82: ldc2_w -4607790121003132760
+      // 85: lload 5
+      // 87: invokedynamic m (ZJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 8c: areturn
+

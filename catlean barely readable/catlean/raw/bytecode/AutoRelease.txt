@@ -1,0 +1,149 @@
+=== private final void V(PlayerUpdateEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/AutoRelease.a J
+      // 003: ldc2_w 20162848246383
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 52657720497616
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 138629820663279
+      // 014: lxor
+      // 015: dup2
+      // 016: bipush 48
+      // 018: lushr
+      // 019: l2i
+      // 01a: istore 6
+      // 01c: dup2
+      // 01d: bipush 16
+      // 01f: lshl
+      // 020: bipush 32
+      // 022: lushr
+      // 023: l2i
+      // 024: istore 7
+      // 026: dup2
+      // 027: bipush 48
+      // 029: lshl
+      // 02a: bipush 48
+      // 02c: lushr
+      // 02d: l2i
+      // 02e: istore 8
+      // 030: pop2
+      // 031: dup2
+      // 032: ldc2_w 98579085882900
+      // 035: lxor
+      // 036: lstore 9
+      // 038: dup2
+      // 039: ldc2_w 74799479205997
+      // 03c: lxor
+      // 03d: lstore 11
+      // 03f: pop2
+      // 040: ldc2_w -2119443145150538750
+      // 043: lload 2
+      // 044: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 049: lload 4
+      // 04b: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 04e: astore 14
+      // 050: astore 13
+      // 052: bipush 0
+      // 053: istore 15
+      // 055: aload 14
+      // 057: invokevirtual net/minecraft/client/player/LocalPlayer.getOffhandItem ()Lnet/minecraft/world/item/ItemStack;
+      // 05a: invokevirtual net/minecraft/world/item/ItemStack.getItem ()Lnet/minecraft/world/item/Item;
+      // 05d: getstatic net/minecraft/world/item/Items.BOW Lnet/minecraft/world/item/Item;
+      // 060: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 063: aload 13
+      // 065: ifnull 0ba
+      // 068: ifne 0a8
+      // 06b: goto 078
+      // 06e: ldc2_w -2107671778725006601
+      // 071: lload 2
+      // 072: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 077: athrow
+      // 078: aload 14
+      // 07a: invokevirtual net/minecraft/client/player/LocalPlayer.getMainHandItem ()Lnet/minecraft/world/item/ItemStack;
+      // 07d: invokevirtual net/minecraft/world/item/ItemStack.getItem ()Lnet/minecraft/world/item/Item;
+      // 080: getstatic net/minecraft/world/item/Items.BOW Lnet/minecraft/world/item/Item;
+      // 083: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 086: aload 13
+      // 088: ifnull 0ba
+      // 08b: goto 098
+      // 08e: ldc2_w -2107671778725006601
+      // 091: lload 2
+      // 092: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 097: athrow
+      // 098: ifeq 13e
+      // 09b: goto 0a8
+      // 09e: ldc2_w -2107671778725006601
+      // 0a1: lload 2
+      // 0a2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0a7: athrow
+      // 0a8: aload 14
+      // 0aa: invokevirtual net/minecraft/client/player/LocalPlayer.isUsingItem ()Z
+      // 0ad: goto 0ba
+      // 0b0: ldc2_w -2107671778725006601
+      // 0b3: lload 2
+      // 0b4: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b9: athrow
+      // 0ba: aload 13
+      // 0bc: ifnull 0f3
+      // 0bf: ifeq 13e
+      // 0c2: goto 0cf
+      // 0c5: ldc2_w -2107671778725006601
+      // 0c8: lload 2
+      // 0c9: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ce: athrow
+      // 0cf: aload 14
+      // 0d1: aload 13
+      // 0d3: ifnull 13b
+      // 0d6: goto 0e3
+      // 0d9: ldc2_w -2107671778725006601
+      // 0dc: lload 2
+      // 0dd: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0e2: athrow
+      // 0e3: invokevirtual net/minecraft/client/player/LocalPlayer.getTicksUsingItem ()I
+      // 0e6: goto 0f3
+      // 0e9: ldc2_w -2107671778725006601
+      // 0ec: lload 2
+      // 0ed: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f2: athrow
+      // 0f3: getstatic su/catlean/AutoRelease.C Lsu/catlean/AutoRelease;
+      // 0f6: iload 6
+      // 0f8: i2s
+      // 0f9: iload 7
+      // 0fb: iload 8
+      // 0fd: invokespecial su/catlean/AutoRelease.N (SII)I
+      // 100: if_icmplt 13e
+      // 103: lload 11
+      // 105: invokestatic su/catlean/lz.j (J)Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+      // 108: lload 4
+      // 10a: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 10d: checkcast net/minecraft/world/entity/player/Player
+      // 110: invokevirtual net/minecraft/client/multiplayer/MultiPlayerGameMode.releaseUsingItem (Lnet/minecraft/world/entity/player/Player;)V
+      // 113: getstatic net/minecraft/world/InteractionHand.MAIN_HAND Lnet/minecraft/world/InteractionHand;
+      // 116: fconst_0
+      // 117: fconst_0
+      // 118: sipush 18980
+      // 11b: ldc2_w 7583465337974436304
+      // 11e: lload 2
+      // 11f: lxor
+      // 120: invokedynamic v (IJ)I bsm=su/catlean/AutoRelease.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 125: aconst_null
+      // 126: lload 9
+      // 128: invokestatic su/catlean/y6.I (Lnet/minecraft/world/InteractionHand;FFILjava/lang/Object;J)Lnet/minecraft/world/InteractionResult;
+      // 12b: pop
+      // 12c: aload 14
+      // 12e: goto 13b
+      // 131: ldc2_w -2107671778725006601
+      // 134: lload 2
+      // 135: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13a: athrow
+      // 13b: invokevirtual net/minecraft/client/player/LocalPlayer.releaseUsingItem ()V
+      // 13e: nop
+      // 13f: nop
+      // 140: return
+

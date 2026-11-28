@@ -1,0 +1,1563 @@
+=== public final void L(@NotNull Render3DEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/CrystalRender.i J
+      // 003: ldc2_w 123097939916943
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 113870464918146
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 65463995914500
+      // 014: lxor
+      // 015: lstore 6
+      // 017: dup2
+      // 018: ldc2_w 136547823116231
+      // 01b: lxor
+      // 01c: lstore 8
+      // 01e: dup2
+      // 01f: ldc2_w 47523945157793
+      // 022: lxor
+      // 023: dup2
+      // 024: bipush 48
+      // 026: lushr
+      // 027: l2i
+      // 028: istore 10
+      // 02a: dup2
+      // 02b: bipush 16
+      // 02d: lshl
+      // 02e: bipush 32
+      // 030: lushr
+      // 031: l2i
+      // 032: istore 11
+      // 034: dup2
+      // 035: bipush 48
+      // 037: lshl
+      // 038: bipush 48
+      // 03a: lushr
+      // 03b: l2i
+      // 03c: istore 12
+      // 03e: pop2
+      // 03f: dup2
+      // 040: ldc2_w 60645205123148
+      // 043: lxor
+      // 044: dup2
+      // 045: bipush 32
+      // 047: lushr
+      // 048: l2i
+      // 049: istore 13
+      // 04b: dup2
+      // 04c: bipush 32
+      // 04e: lshl
+      // 04f: bipush 48
+      // 051: lushr
+      // 052: l2i
+      // 053: istore 14
+      // 055: dup2
+      // 056: bipush 48
+      // 058: lshl
+      // 059: bipush 48
+      // 05b: lushr
+      // 05c: l2i
+      // 05d: istore 15
+      // 05f: pop2
+      // 060: dup2
+      // 061: ldc2_w 39489089383241
+      // 064: lxor
+      // 065: lstore 16
+      // 067: dup2
+      // 068: ldc2_w 42930744634085
+      // 06b: lxor
+      // 06c: lstore 18
+      // 06e: dup2
+      // 06f: ldc2_w 43366729939765
+      // 072: lxor
+      // 073: lstore 20
+      // 075: dup2
+      // 076: ldc2_w 125391022832329
+      // 079: lxor
+      // 07a: lstore 22
+      // 07c: dup2
+      // 07d: ldc2_w 58870792062808
+      // 080: lxor
+      // 081: lstore 24
+      // 083: dup2
+      // 084: ldc2_w 37533079328737
+      // 087: lxor
+      // 088: lstore 26
+      // 08a: pop2
+      // 08b: ldc2_w 6972896542620675315
+      // 08e: lload 2
+      // 08f: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 094: aload 1
+      // 095: ldc "e"
+      // 097: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 09a: astore 28
+      // 09c: aload 0
+      // 09d: lload 18
+      // 09f: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 0a2: aload 28
+      // 0a4: ifnonnull 0eb
+      // 0a7: ifeq 0e5
+      // 0aa: goto 0b7
+      // 0ad: ldc2_w 6937539491254012371
+      // 0b0: lload 2
+      // 0b1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b6: athrow
+      // 0b7: getstatic su/catlean/CrystalRender.C Lsu/catlean/fn;
+      // 0ba: aload 1
+      // 0bb: invokevirtual su/catlean/api/event/events/render/Render3DEvent.getStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 0be: bipush 1
+      // 0bf: aload 0
+      // 0c0: iload 10
+      // 0c2: i2c
+      // 0c3: iload 11
+      // 0c5: iload 12
+      // 0c7: i2s
+      // 0c8: invokespecial su/catlean/CrystalRender.oH (CIS)I
+      // 0cb: aload 0
+      // 0cc: lload 24
+      // 0ce: invokespecial su/catlean/CrystalRender.w (J)I
+      // 0d1: lload 26
+      // 0d3: dup2_x1
+      // 0d4: pop2
+      // 0d5: invokevirtual su/catlean/fn.X (Lcom/mojang/blaze3d/vertex/PoseStack;ZIJI)V
+      // 0d8: goto 0e5
+      // 0db: ldc2_w 6937539491254012371
+      // 0de: lload 2
+      // 0df: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0e4: athrow
+      // 0e5: aload 0
+      // 0e6: lload 4
+      // 0e8: invokespecial su/catlean/CrystalRender.M (J)Z
+      // 0eb: aload 28
+      // 0ed: ifnonnull 145
+      // 0f0: ifeq 13f
+      // 0f3: goto 100
+      // 0f6: ldc2_w 6937539491254012371
+      // 0f9: lload 2
+      // 0fa: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ff: athrow
+      // 100: getstatic su/catlean/oj.N Lsu/catlean/oj;
+      // 103: aload 0
+      // 104: lload 6
+      // 106: invokespecial su/catlean/CrystalRender.k (J)Lsu/catlean/c2;
+      // 109: aload 0
+      // 10a: iload 13
+      // 10c: iload 14
+      // 10e: iload 15
+      // 110: invokespecial su/catlean/CrystalRender.b (III)Ljava/awt/Color;
+      // 113: aload 0
+      // 114: lload 8
+      // 116: invokespecial su/catlean/CrystalRender.oZ (J)Ljava/awt/Color;
+      // 119: aload 0
+      // 11a: iload 10
+      // 11c: i2c
+      // 11d: iload 11
+      // 11f: iload 12
+      // 121: i2s
+      // 122: invokespecial su/catlean/CrystalRender.oH (CIS)I
+      // 125: aload 0
+      // 126: lload 24
+      // 128: invokespecial su/catlean/CrystalRender.w (J)I
+      // 12b: lload 16
+      // 12d: dup2_x1
+      // 12e: pop2
+      // 12f: invokevirtual su/catlean/oj.m (Lsu/catlean/c2;Ljava/awt/Color;Ljava/awt/Color;IJI)V
+      // 132: goto 13f
+      // 135: ldc2_w 6937539491254012371
+      // 138: lload 2
+      // 139: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13e: athrow
+      // 13f: aload 0
+      // 140: lload 20
+      // 142: invokespecial su/catlean/CrystalRender.o0 (J)Z
+      // 145: ifeq 18b
+      // 148: getstatic su/catlean/k7.j Lsu/catlean/k7;
+      // 14b: aload 1
+      // 14c: invokevirtual su/catlean/api/event/events/render/Render3DEvent.getStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
+      // 14f: aload 0
+      // 150: lload 6
+      // 152: invokespecial su/catlean/CrystalRender.k (J)Lsu/catlean/c2;
+      // 155: lload 22
+      // 157: dup2_x1
+      // 158: pop2
+      // 159: aload 0
+      // 15a: iload 13
+      // 15c: iload 14
+      // 15e: iload 15
+      // 160: invokespecial su/catlean/CrystalRender.b (III)Ljava/awt/Color;
+      // 163: aload 0
+      // 164: lload 8
+      // 166: invokespecial su/catlean/CrystalRender.oZ (J)Ljava/awt/Color;
+      // 169: aload 0
+      // 16a: iload 10
+      // 16c: i2c
+      // 16d: iload 11
+      // 16f: iload 12
+      // 171: i2s
+      // 172: invokespecial su/catlean/CrystalRender.oH (CIS)I
+      // 175: aload 0
+      // 176: lload 24
+      // 178: invokespecial su/catlean/CrystalRender.w (J)I
+      // 17b: invokevirtual su/catlean/k7.E (Lcom/mojang/blaze3d/vertex/PoseStack;JLsu/catlean/c2;Ljava/awt/Color;Ljava/awt/Color;II)V
+      // 17e: goto 18b
+      // 181: ldc2_w 6937539491254012371
+      // 184: lload 2
+      // 185: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 18a: athrow
+      // 18b: aload 28
+      // 18d: ifnull 1a9
+      // 190: ldc2_w 6938560998654811904
+      // 193: lload 2
+      // 194: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 199: istore 29
+      // 19b: iinc 29 1
+      // 19e: iload 29
+      // 1a0: ldc2_w 6937017521179519313
+      // 1a3: lload 2
+      // 1a4: invokedynamic m (IJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a9: return
+
+=== public final void a(@NotNull Render2DEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/CrystalRender.i J
+      // 003: ldc2_w 137824579348484
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 119284543755812
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 106301834124953
+      // 014: lxor
+      // 015: dup2
+      // 016: bipush 48
+      // 018: lushr
+      // 019: l2i
+      // 01a: istore 6
+      // 01c: dup2
+      // 01d: bipush 16
+      // 01f: lshl
+      // 020: bipush 48
+      // 022: lushr
+      // 023: l2i
+      // 024: istore 7
+      // 026: dup2
+      // 027: bipush 32
+      // 029: lshl
+      // 02a: bipush 32
+      // 02c: lushr
+      // 02d: l2i
+      // 02e: istore 8
+      // 030: pop2
+      // 031: dup2
+      // 032: ldc2_w 76413504349275
+      // 035: lxor
+      // 036: lstore 9
+      // 038: dup2
+      // 039: ldc2_w 101545375579632
+      // 03c: lxor
+      // 03d: lstore 11
+      // 03f: dup2
+      // 040: ldc2_w 29225606264154
+      // 043: lxor
+      // 044: lstore 13
+      // 046: dup2
+      // 047: ldc2_w 55436072238339
+      // 04a: lxor
+      // 04b: lstore 15
+      // 04d: dup2
+      // 04e: ldc2_w 25673254250459
+      // 051: lxor
+      // 052: lstore 17
+      // 054: dup2
+      // 055: ldc2_w 102148878200040
+      // 058: lxor
+      // 059: lstore 19
+      // 05b: dup2
+      // 05c: ldc2_w 104791624439138
+      // 05f: lxor
+      // 060: dup2
+      // 061: bipush 48
+      // 063: lushr
+      // 064: l2i
+      // 065: istore 21
+      // 067: dup2
+      // 068: bipush 16
+      // 06a: lshl
+      // 06b: bipush 48
+      // 06d: lushr
+      // 06e: l2i
+      // 06f: istore 22
+      // 071: dup2
+      // 072: bipush 32
+      // 074: lshl
+      // 075: bipush 32
+      // 077: lushr
+      // 078: l2i
+      // 079: istore 23
+      // 07b: pop2
+      // 07c: dup2
+      // 07d: ldc2_w 77231051919600
+      // 080: lxor
+      // 081: lstore 24
+      // 083: dup2
+      // 084: ldc2_w 130569878696805
+      // 087: lxor
+      // 088: lstore 26
+      // 08a: dup2
+      // 08b: ldc2_w 36140557000689
+      // 08e: lxor
+      // 08f: lstore 28
+      // 091: dup2
+      // 092: ldc2_w 121623635103564
+      // 095: lxor
+      // 096: lstore 30
+      // 098: dup2
+      // 099: ldc2_w 47794851530702
+      // 09c: lxor
+      // 09d: lstore 32
+      // 09f: dup2
+      // 0a0: ldc2_w 36974716982369
+      // 0a3: lxor
+      // 0a4: lstore 34
+      // 0a6: dup2
+      // 0a7: ldc2_w 109106420356934
+      // 0aa: lxor
+      // 0ab: lstore 36
+      // 0ad: dup2
+      // 0ae: ldc2_w 58989868251758
+      // 0b1: lxor
+      // 0b2: lstore 38
+      // 0b4: dup2
+      // 0b5: ldc2_w 14274055278232
+      // 0b8: lxor
+      // 0b9: lstore 40
+      // 0bb: dup2
+      // 0bc: ldc2_w 131128797977676
+      // 0bf: lxor
+      // 0c0: dup2
+      // 0c1: bipush 32
+      // 0c3: lushr
+      // 0c4: l2i
+      // 0c5: istore 42
+      // 0c7: dup2
+      // 0c8: bipush 32
+      // 0ca: lshl
+      // 0cb: bipush 48
+      // 0cd: lushr
+      // 0ce: l2i
+      // 0cf: istore 43
+      // 0d1: dup2
+      // 0d2: bipush 48
+      // 0d4: lshl
+      // 0d5: bipush 48
+      // 0d7: lushr
+      // 0d8: l2i
+      // 0d9: istore 44
+      // 0db: pop2
+      // 0dc: dup2
+      // 0dd: ldc2_w 55479966084341
+      // 0e0: lxor
+      // 0e1: lstore 45
+      // 0e3: dup2
+      // 0e4: ldc2_w 18537316549070
+      // 0e7: lxor
+      // 0e8: lstore 47
+      // 0ea: dup2
+      // 0eb: ldc2_w 134566440441010
+      // 0ee: lxor
+      // 0ef: lstore 49
+      // 0f1: pop2
+      // 0f2: ldc2_w -5742187539950158728
+      // 0f5: lload 2
+      // 0f6: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0fb: aload 1
+      // 0fc: ldc "e"
+      // 0fe: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 101: astore 51
+      // 103: aload 0
+      // 104: lload 9
+      // 106: invokespecial su/catlean/CrystalRender.h (J)Z
+      // 109: aload 51
+      // 10b: ifnonnull 143
+      // 10e: ifeq 13d
+      // 111: goto 11e
+      // 114: ldc2_w -5707180287631533736
+      // 117: lload 2
+      // 118: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 11d: athrow
+      // 11e: getstatic su/catlean/ek.V Lsu/catlean/ek;
+      // 121: aload 1
+      // 122: invokevirtual su/catlean/api/event/events/render/Render2DEvent.getContext ()Lnet/minecraft/client/gui/GuiGraphicsExtractor;
+      // 125: aload 0
+      // 126: lload 30
+      // 128: invokespecial su/catlean/CrystalRender.oZ (J)Ljava/awt/Color;
+      // 12b: lload 13
+      // 12d: invokevirtual su/catlean/ek.Z (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/awt/Color;J)V
+      // 130: goto 13d
+      // 133: ldc2_w -5707180287631533736
+      // 136: lload 2
+      // 137: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13c: athrow
+      // 13d: aload 0
+      // 13e: lload 38
+      // 140: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 143: ifeq 1dd
+      // 146: getstatic su/catlean/CrystalRender.C Lsu/catlean/fn;
+      // 149: aload 0
+      // 14a: lload 4
+      // 14c: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 14f: aload 0
+      // 150: lload 45
+      // 152: invokespecial su/catlean/CrystalRender.o2 (J)Ljava/awt/Color;
+      // 155: aload 0
+      // 156: lload 47
+      // 158: invokespecial su/catlean/CrystalRender.O (J)Z
+      // 15b: aload 0
+      // 15c: lload 34
+      // 15e: invokespecial su/catlean/CrystalRender.T (J)Z
+      // 161: aload 0
+      // 162: lload 26
+      // 164: invokespecial su/catlean/CrystalRender.oR (J)F
+      // 167: aload 0
+      // 168: lload 11
+      // 16a: invokespecial su/catlean/CrystalRender.x (J)F
+      // 16d: lload 24
+      // 16f: dup2_x1
+      // 170: pop2
+      // 171: aload 0
+      // 172: lload 36
+      // 174: invokespecial su/catlean/CrystalRender.R (J)F
+      // 177: aload 0
+      // 178: iload 21
+      // 17a: i2s
+      // 17b: iload 22
+      // 17d: i2s
+      // 17e: iload 23
+      // 180: invokespecial su/catlean/CrystalRender.oz (SSI)F
+      // 183: aload 0
+      // 184: iload 6
+      // 186: i2c
+      // 187: iload 7
+      // 189: i2c
+      // 18a: iload 8
+      // 18c: invokespecial su/catlean/CrystalRender.o1 (CCI)Lsu/catlean/d5;
+      // 18f: invokevirtual su/catlean/d5.ordinal ()I
+      // 192: aload 0
+      // 193: lload 45
+      // 195: invokespecial su/catlean/CrystalRender.o2 (J)Ljava/awt/Color;
+      // 198: aload 0
+      // 199: lload 28
+      // 19b: invokespecial su/catlean/CrystalRender.q (J)Ljava/awt/Color;
+      // 19e: aload 0
+      // 19f: lload 15
+      // 1a1: invokespecial su/catlean/CrystalRender.r (J)I
+      // 1a4: aload 0
+      // 1a5: lload 17
+      // 1a7: invokespecial su/catlean/CrystalRender.U (J)F
+      // 1aa: aload 0
+      // 1ab: iload 42
+      // 1ad: iload 43
+      // 1af: iload 44
+      // 1b1: i2s
+      // 1b2: invokespecial su/catlean/CrystalRender.S (IIS)F
+      // 1b5: aload 0
+      // 1b6: lload 32
+      // 1b8: invokespecial su/catlean/CrystalRender.os (J)F
+      // 1bb: aload 0
+      // 1bc: lload 19
+      // 1be: invokespecial su/catlean/CrystalRender.H (J)F
+      // 1c1: aload 0
+      // 1c2: lload 40
+      // 1c4: invokespecial su/catlean/CrystalRender.Q (J)F
+      // 1c7: aload 0
+      // 1c8: lload 49
+      // 1ca: invokespecial su/catlean/CrystalRender.A (J)F
+      // 1cd: invokevirtual su/catlean/fn.w (Lsu/catlean/kl;Ljava/awt/Color;ZZFJFFFILjava/awt/Color;Ljava/awt/Color;IFFFFFF)V
+      // 1d0: goto 1dd
+      // 1d3: ldc2_w -5707180287631533736
+      // 1d6: lload 2
+      // 1d7: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1dc: athrow
+      // 1dd: ldc2_w -5710094997489987701
+      // 1e0: lload 2
+      // 1e1: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1e6: ifeq 201
+      // 1e9: ldc "Oa2LGb"
+      // 1eb: ldc2_w -5721522702995097918
+      // 1ee: lload 2
+      // 1ef: invokedynamic m (Ljava/lang/Object;JJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1f4: goto 201
+      // 1f7: ldc2_w -5707180287631533736
+      // 1fa: lload 2
+      // 1fb: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 200: athrow
+      // 201: return
+
+=== public final void T(@NotNull CrystalCreateEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 24409485027268
+      // 06: lxor
+      // 07: lstore 2
+      // 08: lload 2
+      // 09: dup2
+      // 0a: ldc2_w 71764290068585
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 4
+      // 15: dup2
+      // 16: bipush 32
+      // 18: lshl
+      // 19: bipush 48
+      // 1b: lushr
+      // 1c: l2i
+      // 1d: istore 5
+      // 1f: dup2
+      // 20: bipush 48
+      // 22: lshl
+      // 23: bipush 48
+      // 25: lushr
+      // 26: l2i
+      // 27: istore 6
+      // 29: pop2
+      // 2a: pop2
+      // 2b: ldc2_w 9191791527131640760
+      // 2e: lload 2
+      // 2f: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 34: astore 7
+      // 36: aload 1
+      // 37: aload 7
+      // 39: ifnonnull 6a
+      // 3c: ldc "e"
+      // 3e: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 41: aload 0
+      // 42: iload 4
+      // 44: iload 5
+      // 46: i2c
+      // 47: iload 6
+      // 49: invokespecial su/catlean/CrystalRender.N (ICI)Z
+      // 4c: ifeq 6d
+      // 4f: goto 5c
+      // 52: ldc2_w 9154813838844270232
+      // 55: lload 2
+      // 56: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5b: athrow
+      // 5c: aload 1
+      // 5d: goto 6a
+      // 60: ldc2_w 9154813838844270232
+      // 63: lload 2
+      // 64: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 69: athrow
+      // 6a: invokevirtual su/catlean/api/event/events/world/CrystalCreateEvent.cancel ()V
+      // 6d: return
+
+=== public final void z(@NotNull FrameBufferEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 124121445959669
+      // 06: lxor
+      // 07: lstore 2
+      // 08: lload 2
+      // 09: dup2
+      // 0a: ldc2_w 61693606598047
+      // 0d: lxor
+      // 0e: lstore 4
+      // 10: pop2
+      // 11: ldc2_w 6899140114832511881
+      // 14: lload 2
+      // 15: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a: aload 1
+      // 1b: sipush 12993
+      // 1e: ldc2_w 7445842057528932783
+      // 21: lload 2
+      // 22: lxor
+      // 23: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/CrystalRender.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 28: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 2b: astore 6
+      // 2d: aload 0
+      // 2e: lload 4
+      // 30: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 33: ifeq 96
+      // 36: getstatic su/catlean/CrystalRender.C Lsu/catlean/fn;
+      // 39: aload 6
+      // 3b: ifnonnull 6e
+      // 3e: goto 4b
+      // 41: ldc2_w 6862650747146319529
+      // 44: lload 2
+      // 45: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4a: athrow
+      // 4b: invokevirtual su/catlean/fn.R ()Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 4e: ifnull 96
+      // 51: goto 5e
+      // 54: ldc2_w 6862650747146319529
+      // 57: lload 2
+      // 58: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5d: athrow
+      // 5e: getstatic su/catlean/CrystalRender.C Lsu/catlean/fn;
+      // 61: goto 6e
+      // 64: ldc2_w 6862650747146319529
+      // 67: lload 2
+      // 68: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6d: athrow
+      // 6e: invokevirtual su/catlean/fn.Q ()Z
+      // 71: ifeq 96
+      // 74: aload 1
+      // 75: getstatic su/catlean/CrystalRender.C Lsu/catlean/fn;
+      // 78: invokevirtual su/catlean/fn.R ()Lcom/mojang/blaze3d/pipeline/MainTarget;
+      // 7b: dup
+      // 7c: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 7f: checkcast com/mojang/blaze3d/pipeline/RenderTarget
+      // 82: invokevirtual su/catlean/api/event/events/render/FrameBufferEvent.setFrameBuffer (Lcom/mojang/blaze3d/pipeline/RenderTarget;)V
+      // 85: aload 1
+      // 86: invokevirtual su/catlean/api/event/events/render/FrameBufferEvent.cancel ()V
+      // 89: goto 96
+      // 8c: ldc2_w 6862650747146319529
+      // 8f: lload 2
+      // 90: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 95: athrow
+      // 96: return
+
+=== private final void u(CrystalRenderEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 17954751820060
+      // 06: lxor
+      // 07: lstore 2
+      // 08: lload 2
+      // 09: dup2
+      // 0a: ldc2_w 88750520654598
+      // 0d: lxor
+      // 0e: lstore 4
+      // 10: pop2
+      // 11: ldc2_w -1632612216893741728
+      // 14: lload 2
+      // 15: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a: astore 6
+      // 1c: aload 0
+      // 1d: lload 4
+      // 1f: invokevirtual su/catlean/CrystalRender.d (J)Z
+      // 22: aload 6
+      // 24: ifnonnull 4a
+      // 27: ifne 5e
+      // 2a: goto 37
+      // 2d: ldc2_w -1597536752945266624
+      // 30: lload 2
+      // 31: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 36: athrow
+      // 37: getstatic su/catlean/CrystalRender.C Lsu/catlean/fn;
+      // 3a: invokevirtual su/catlean/fn.Q ()Z
+      // 3d: goto 4a
+      // 40: ldc2_w -1597536752945266624
+      // 43: lload 2
+      // 44: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 49: athrow
+      // 4a: ifne 5e
+      // 4d: aload 1
+      // 4e: invokevirtual su/catlean/api/event/events/render/CrystalRenderEvent.cancel ()V
+      // 51: goto 5e
+      // 54: ldc2_w -1597536752945266624
+      // 57: lload 2
+      // 58: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5d: athrow
+      // 5e: return
+
+=== public final float Y(long param1, float param3) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: lload 1
+      // 04: lxor
+      // 05: lstore 1
+      // 06: lload 1
+      // 07: dup2
+      // 08: ldc2_w 46360013730025
+      // 0b: lxor
+      // 0c: dup2
+      // 0d: bipush 32
+      // 0f: lushr
+      // 10: l2i
+      // 11: istore 4
+      // 13: dup2
+      // 14: bipush 32
+      // 16: lshl
+      // 17: bipush 48
+      // 19: lushr
+      // 1a: l2i
+      // 1b: istore 5
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 6
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 109538916061081
+      // 2c: lxor
+      // 2d: lstore 7
+      // 2f: pop2
+      // 30: ldc2_w 8002798541665887032
+      // 33: lload 1
+      // 34: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39: astore 9
+      // 3b: aload 0
+      // 3c: aload 9
+      // 3e: ifnonnull 6f
+      // 41: iload 4
+      // 43: iload 5
+      // 45: i2c
+      // 46: iload 6
+      // 48: invokespecial su/catlean/CrystalRender.N (ICI)Z
+      // 4b: ifne 6e
+      // 4e: goto 5b
+      // 51: ldc2_w 8037805758282630680
+      // 54: lload 1
+      // 55: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: athrow
+      // 5b: aload 0
+      // 5c: lload 7
+      // 5e: invokespecial su/catlean/CrystalRender.n (J)F
+      // 61: goto 95
+      // 64: ldc2_w 8037805758282630680
+      // 67: lload 1
+      // 68: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6d: athrow
+      // 6e: aload 0
+      // 6f: lload 7
+      // 71: invokespecial su/catlean/CrystalRender.n (J)F
+      // 74: getstatic su/catlean/yr.OUT_EXPO Lsu/catlean/yr;
+      // 77: invokevirtual su/catlean/yr.Q ()Lkotlin/jvm/functions/Function1;
+      // 7a: fload 3
+      // 7b: f2d
+      // 7c: ldc2_w 10.0
+      // 7f: ddiv
+      // 80: dconst_0
+      // 81: dconst_1
+      // 82: invokestatic kotlin/ranges/RangesKt.coerceIn (DDD)D
+      // 85: invokestatic java/lang/Double.valueOf (D)Ljava/lang/Double;
+      // 88: invokeinterface kotlin/jvm/functions/Function1.invoke (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 8d: checkcast java/lang/Number
+      // 90: invokevirtual java/lang/Number.doubleValue ()D
+      // 93: d2f
+      // 94: fmul
+      // 95: freturn
+
+=== private static final boolean oS() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 79681616160719
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 70489574391234
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 1089581507701
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 9188631844057412531
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: lload 2
+      // 26: invokespecial su/catlean/CrystalRender.M (J)Z
+      // 29: aload 6
+      // 2b: ifnonnull 69
+      // 2e: ifne 68
+      // 31: goto 3e
+      // 34: ldc2_w 9153338530811254419
+      // 37: lload 0
+      // 38: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3d: athrow
+      // 3e: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 41: lload 4
+      // 43: invokespecial su/catlean/CrystalRender.o0 (J)Z
+      // 46: aload 6
+      // 48: ifnonnull 69
+      // 4b: goto 58
+      // 4e: ldc2_w 9153338530811254419
+      // 51: lload 0
+      // 52: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 57: athrow
+      // 58: ifeq 6c
+      // 5b: goto 68
+      // 5e: ldc2_w 9153338530811254419
+      // 61: lload 0
+      // 62: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 67: athrow
+      // 68: bipush 1
+      // 69: goto 6d
+      // 6c: bipush 0
+      // 6d: ireturn
+
+=== private static final boolean m() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 102072872844408
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 85699103539800
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 22174352027154
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -2003108599641085948
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.MIRROR Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -1968033144047661788
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w -1968033144047661788
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -1968033144047661788
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean C() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 2085598769510
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 18422298824518
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 80380185813772
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -1644418151765449446
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.MIRROR Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -1608214458728710086
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w -1608214458728710086
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -1608214458728710086
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean oJ() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 66845371157076
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 50506522571892
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 127770070472766
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 1306016719694011944
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.BLOOM Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 1341021926299138824
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w 1341021926299138824
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 1341021926299138824
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean i() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 136119520155938
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 117545108055810
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 56296897694536
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 101788723815517534
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.BLOOM Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 137926385756727422
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w 137926385756727422
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 137926385756727422
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean I() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 29751677193858
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 11183221043362
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 92292221574376
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -2969630764151743746
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.BLOOM Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -3005480318344020002
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w -3005480318344020002
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -3005480318344020002
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean J() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 14047965083349
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 32856939923701
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: pop2
+      // 10: ldc2_w -5864012977371831639
+      // 13: lload 0
+      // 14: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 19: astore 4
+      // 1b: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 1e: lload 2
+      // 1f: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 22: getstatic su/catlean/kl.DEFAULT Lsu/catlean/kl;
+      // 25: aload 4
+      // 27: ifnonnull 51
+      // 2a: if_acmpeq 54
+      // 2d: goto 3a
+      // 30: ldc2_w -5900432001848293495
+      // 33: lload 0
+      // 34: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39: athrow
+      // 3a: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 3d: lload 2
+      // 3e: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 41: getstatic su/catlean/kl.BLOOM Lsu/catlean/kl;
+      // 44: goto 51
+      // 47: ldc2_w -5900432001848293495
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: if_acmpne 62
+      // 54: bipush 1
+      // 55: goto 63
+      // 58: ldc2_w -5900432001848293495
+      // 5b: lload 0
+      // 5c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 61: athrow
+      // 62: bipush 0
+      // 63: ireturn
+
+=== private static final boolean f() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 112071677512755
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 128408403800595
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 49558951599705
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 6086824282053695567
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 6123520486808534383
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w 6123520486808534383
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 6123520486808534383
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean oT() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 86643365838006
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 105458270896790
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 6813231181532
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -6557921311995877174
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -6593773083499082262
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w -6593773083499082262
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -6593773083499082262
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean y() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 16841315924713
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 33492111672521
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 78813783697539
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 7107477168709987989
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 7071064611414117301
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w 7071064611414117301
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 7071064611414117301
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean Y() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 29583109737787
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 12932338627355
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 90266078601041
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 1544947311794198855
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 1581716171289590887
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w 1581716171289590887
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 1581716171289590887
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean L() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 112582615735882
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 131118894276714
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 51246507625504
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -4178850181797721546
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -4142714651201097962
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w -4142714651201097962
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -4142714651201097962
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean V() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 87700525342071
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 104348636193623
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 7955111694109
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -8846032559018637045
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -8809261466140840917
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w -8809261466140840917
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -8809261466140840917
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean t() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 120567830364760
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 136902946536568
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 41062261379122
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 1879045740584244772
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 1914053180572365572
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w 1914053180572365572
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 1914053180572365572
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean om() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/CrystalRender.i J
+      // 03: ldc2_w 76932953469613
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 93306160712845
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 14324629201095
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -6132039593516357935
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 25: aload 6
+      // 27: ifnonnull 51
+      // 2a: lload 2
+      // 2b: invokespecial su/catlean/CrystalRender.oV (J)Lsu/catlean/kl;
+      // 2e: getstatic su/catlean/kl.DOUBLE Lsu/catlean/kl;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -6168456607411256335
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/CrystalRender.H Lsu/catlean/CrystalRender;
+      // 44: goto 51
+      // 47: ldc2_w -6168456607411256335
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokespecial su/catlean/CrystalRender.s (J)Z
+      // 56: aload 6
+      // 58: ifnonnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -6168456607411256335
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+

@@ -1,0 +1,90 @@
+class,readable_name,category,evidence,confidence
+_0,AbstractBlockAuraBase,combat,"abstract extends _7; EndCrystal/Blocks/LivingEntity + getEntitiesOfClass + BlockPos/AABB + ReceivePacket; subclassed by b8,bv,_c,_e,_h,_i,_q,_w,_y (all place blocks around nearby players)",0.55
+a_,ChatSpammer,misc,"PlayerUpdateEvent; ClientPacketListener.sendChat/sendCommand; picks a random name from getOnlinePlayers and builds a random [Tag] string; Util.getPlatform().openFile on a File; Random + Pattern",0.45
+a0,AutoRespawn,player,"PlayerUpdateEvent: Gui.screen() instanceof DeathScreen -> LocalPlayer.respawn() + Gui.setScreen(null); delayed by packet id 1 (ClientboundEntityEventPacket)",0.85
+a1,ChatItemShare,misc,"ServerboundChatPacket.message built from getMainHandItem/getOffhandItem + Items.FILLED_MAP; sends through ClientPacketListener.sendChat",0.4
+a2,NoPlayerList,misc,"only handler is PlayerListSizeEvent -> cancel(); no settings",0.6
+a3,MovePacketBlocker,player,"SendPacket handler rewrites/drops ServerboundMovePlayerPacket instances; two boolean toggles, no world access",0.4
+a4,AutoLog,combat,"LocalPlayer.getHealth + Items.TOTEM_OF_UNDYING + Connection.disconnect + sendCommand + ClientLevel.players (logs out / reports when low on totems)",0.55
+a5,AutoEat,player,"UsingItemEvent/StopUsingItemEvent + FoodData.getFoodLevel + DataComponents.FOOD; items list GOLDEN_APPLE, CHORUS_FRUIT, PUFFERFISH, ROTTEN_FLESH, SPIDER_EYE",0.9
+a6,TabComplete,misc,"PostTasksProcessEvent + ClientboundCommandSuggestionsPacket.id + sends ServerboundCommandSuggestionPacket",0.55
+a7,AutoFish,player,"PlayerUpdateEvent; LocalPlayer.fishing (FishingHook) + SoundEvents.FISHING_BOBBER_SPLASH + ClientboundSoundPacket position match + swing()",0.9
+a8,ResourcePackBypass,misc,"PlayerUpdateEvent + ClientboundResourcePackPushPacket / ServerboundResourcePackPacket + ClientPacketListener.getServerData().ip + getUUID",0.5
+a9,Unknown1,misc,"completely empty module: constructor only, no settings, no @Flow handlers",0.85
+aa,AutoPlace,player,"PlayerUpdateEvent; Options.keyUse isDown + getMainHandItem/getOffhandItem + MultiPlayerGameMode.useItemOn + Entity.pick + swing; places into Blocks.AIR target",0.6
+ab,ChatRelay,misc,"ClientboundSystemChatPacket.content -> Component.getString -> ServerboundChatPacket.message (re-emits received chat); Items.FILLED_MAP reference",0.4
+ac,AutoClicker,combat,"PlayerUpdateEvent; Options.keyAttack isDown + getAttackStrengthScale + gameMode.attack/continueDestroyBlock/startDestroyBlock + BlockHitResult/EntityHitResult",0.8
+ad,RotationAim,combat,"PlayerUpdateEvent priority=10; reads getXRot/getYRot/onGround, Options.keyAttack+keyUse isDown; 3 float sliders + 2 enum pickers + 2 int sliders",0.35
+ae,NoRotate,player,"PlayerUpdateEvent + FlagEvent; ClientboundPlayerPositionPacket.change -> PositionMoveRotation, reads packet yRot/xRot and compares with LocalPlayer.getXRot/getYRot",0.55
+af,PingSpoof,misc,"intercepts and answers ClientboundKeepAlivePacket.handle + ClientboundPingPacket.handle itself (ClientCommonPacketListener)",0.5
+ag,NameProtect,misc,"StringDecomposerEvent; ClientPacketListener.getOnlinePlayers + PlayerInfo.getProfile vs LocalPlayer.getGameProfile (swaps own name in text)",0.7
+ah,Reach,combat,"InputEvent + AttackEvent; calls LocalPlayer.blockInteractionRange/entityInteractionRange + hitResult + gameMode.attack/useItemOn + crosshairPickEntity; Profiler timing",0.65
+ai,ItemUseTweaks,combat,"PlayerUpdateEvent only; checks getMainHandItem against Items.END_CRYSTAL and Items.EXPERIENCE_BOTTLE and BlockItem; 5 booleans + 1 int slider",0.35
+aj,AutoBrew,player,"BrewingStandBlockEntity/BrewingStandMenu.getBrewingTicks + Potions (AWKWARD, STRENGTH, SWIFTNESS, INVISIBILITY...) + BLAZE_POWDER/GUNPOWDER/NETHER_WART + useItemOn",0.9
+ak,MovementKeys,player,"TickEvent; reads all Options KeyMapping.isDown then forceSetRotation + KeyMapping.setDown on every movement key; 3 enum+int pickers (h4) + boolean",0.4
+al,Phase,player,"BoxContractEvent: setValue(getBoundingBox().inflate(-1e-12,0,-1e-12)) — shrinks the player collision box",0.6
+am,PigmanAttack,combat,"ServerboundAttackPacket sent at LivingEntity targets; ZombifiedPiglin.getTarget + Villager; 3 booleans",0.4
+an,AutoTrade,player,"MerchantScreen/MerchantMenu.getOffers + MerchantOffer.getCostA/getResult/isOutOfStock + ServerboundSelectTradePacket + interact on Villager",0.85
+ao,ChatObfuscator,misc,"InputEvent; Base64 getEncoder/getDecoder encodeToString/decode + ClientboundSystemChatPacket + ServerboundChatPacket + getListedOnlinePlayers",0.6
+ap,AutoMend,misc,"PlayerUpdateEvent priority=-10; Items.EXPERIENCE_BOTTLE + Enchantments.MENDING + ItemEntity.getItem + ItemStack.getDamageValue/getMaxDamage + isUsingItem/isFallFlying gates",0.8
+aq,ChorusControl,player,"InputEvent + FinishUsingItemEvent; Items.CHORUS_FRUIT + ClientboundPlayerPositionPacket.handle (suppresses the teleport)",0.7
+ar,ChatFilter,misc,"ClientboundSystemChatPacket.content -> Component.getString with two boolean toggles, no packet is sent",0.45
+as,DeathMessage,misc,"PlayerEntityDeathEvent/ClientboundEntityEventPacket(eventId) + AbstractClientPlayer.getHealth/isDeadOrDying + sendChat/sendCommand + Util.openFile (dumps coords/log on death)",0.6
+at,ChatHighlighter,misc,"ClientboundSystemChatPacket.content + ChatFormatting.RED; single string setting",0.35
+au,Notifications,misc,"huge module: ClientboundTakeItemEntityPacket, ClientboundSetEntityDataPacket, ClientboundLevelEventPacket, ThrownSplashPotion effects, ItemStack hover names, sendSystemMessage + GuiGraphicsExtractor.pose (on-screen event feed)",0.6
+av,Unknown2,misc,"completely empty module: constructor only, no settings, no handlers",0.85
+aw,AutoSoup,player,"PlayerUpdateEvent priority=-10; LocalPlayer.getHealth threshold (float slider) + Items.MUSHROOM_STEW in hand + InteractionHand",0.75
+ax,PacketInteract,combat,"uses Minecraft.hitResult then MultiPlayerGameMode.attack/interact/startDestroyBlock/useItemOn + ClientLevel.isEmptyBlock; no key mapping read",0.4
+ay,NoInteract,player,"InteractBlockEvent; block whitelist DoorBlock/FenceGateBlock/TrapDoorBlock/TargetBlock/RedStoneOreBlock + Items.PLAYER_HEAD; single boolean",0.55
+az,GlobalSettings,misc,"settings-only module: 3 enum pickers (j/ub/io) + 1 boolean, plus a static _7[] module array reference",0.3
+b_,AutoJump,movement,"MoveEvent; ClientLevel.isEmptyBlock at BlockPos.containing + LocalPlayer.horizontalCollision/isFallFlying/getX/getY/getZ",0.5
+b0,Scaffold,movement,"places Blocks.OBSIDIAN/AIR/Items.ENDER_PEARL; BlockState.getCollisionShape + canBeReplaced + Shapes.empty, jumpFromGround, Pose.SWIMMING, ServerboundPlayerCommandPacket",0.85
+b1,MoveFix,movement,"KeyboardInputEvent; Options.keyDown/keyUp KeyMapping.isDown + LocalPlayer.getXRot (rebinds movement keys to view rotation)",0.6
+b2,SafeWalk,movement,"MoveEvent + PlayerUpdateEvent; LocalPlayer.getXRot + BlockPos.below/containing/getX/getY/getZ edge check",0.45
+b3,NoLevitation,movement,"MoveEvent; MobEffects.LEVITATION + hasEffect/removeEffect + Options.keyJump/keyShift gating",0.5
+b4,BlockCollision,movement,"CollisionEvent.getState() -> per-block collision override for CACTUS/FIRE/SOUL_FIRE/LAVA/POWDER_SNOW/SWEET_BERRY_BUSH/pressure plates; 6 booleans",0.6
+b5,ElytraBoost,movement,"firework + Enchantments.WIND_BURST + startFallFlying/isFallFlying + getLookAngle + SetPoseEvent + ARMOR_EQUIP_* sounds; DataComponents.FOOD/POTION",0.6
+b6,AutoElytra,movement,"chestplate item list (ELYTRA, NETHERITE/DIAMOND/IRON/GOLD/CHAIN/LEATHER) + SoundEvents.ARMOR_EQUIP_ELYTRA + isFallFlying + ClientboundSoundPacket",0.8
+b7,AntiVoid,movement,"PlayerUpdateEvent; Items.WATER_BUCKET/BUCKET/COBWEB/ENDER_PEARL/TWISTING_VINES + Abilities.flying + jumpFromGround + resetFallDistance + horizontalCollision",0.75
+b9,WindChargeJump,movement,"MoveEvent priority=-10; Items.WIND_CHARGE + ItemCooldowns.isOnCooldown + KeyMapping.setDown(keyJump) + BlockState.canBeReplaced placement check",0.6
+ba,VehicleBoost,movement,"MoveEvent; LocalPlayer.getControlledVehicle + Entity.setDeltaMovement/getDeltaMovement + horizontalCollision",0.45
+bb,VehicleFly,movement,"ShouldDismountEvent; ServerboundMoveVehiclePacket.fromEntity + Entity.setPos/setNoGravity/noPhysics + containerMenu + MoverType.SELF + Blocks.WATER",0.6
+bc,Step,movement,"MoveEvent + PreSyncEvent; Attributes.STEP_HEIGHT + Abilities.flying + horizontalCollision + isInWater/onGround",0.7
+bd,Flight,movement,"MoveEvent + PlayerUpdateEvent + PreSyncEvent; Abilities.setFlyingSpeed + setDeltaMovement + setSprinting + Options.keyJump/keyShift",0.45
+be,DolphinGrace,movement,"MoveEvent + SprintEvent; MobEffects.DOLPHINS_GRACE addEffect/removeEffect gated on isInWater/isSwimming",0.7
+bf,AutoSprint,movement,"TickEvent priority=10; LocalPlayer.setSprinting gated on isFallFlying/isUnderWater; one boolean",0.6
+bg,ClientSettings,movement,"settings-only module: single enum picker (yz) exposed via public getter y(); no handlers, no world access",0.3
+bh,Timer,movement,"PlayerUpdateEvent; float slider exposed via H() + int slider via X() + boolean; drives a shared ii timer object (l())",0.65
+bi,ElytraFirework,movement,"PlayerUpdateEvent + PostSyncEvent; Items.ELYTRA + FIREWORK_ROCKET + tryToStartFallFlying + isUsingItem + ClientboundAnimatePacket action",0.6
+bj,ElytraFly,movement,"PlayerUpdateEvent; Abilities.flying, startFallFlying/stopFallFlying, setXRot/setYRot, ServerboundMovePlayerPacket.getY, ClientboundPingPacket.handle, noCollision + AABB.move",0.5
+bk,ElytraAutoSwap,movement,"PlayerUpdateEvent + PreSyncEvent/MoveEvent; Items.ELYTRA + DataComponents.GLIDER + ItemStack.getDamageValue/getMaxDamage + LocalPlayer.getY",0.5
+bl,Speed,movement,"PlayerUpdateEvent priority=-10; ClientInput.getMoveVector + setDeltaMovement + jumpFromGround + MobEffects.SPEED/SLOWNESS + entity AABB intersection/push",0.55
+bm,ElytraBypass,movement,"PlayerUpdateEvent priority=-10 + ScreenEvent/PreElytraEvent; ShulkerBoxBlockEntity.getAnimationStatus + containerMenu + firework + setXRot/setYRot + startFallFlying",0.45
+bn,InvMove,movement,"ClickSlotEvent + PlayerUpdateEvent; Gui.screen + AbstractContainerMenu.handleContainerInput + ClientInput.getMoveVector + keyLeft/Right/Up/Down forced",0.85
+bo,Velocity,movement,"PlayerUpdateEvent/TickEvent; ClientboundExplodePacket.playerKnockback + ClientboundSetEntityMotionPacket + setPosRaw + Options.keyShift + hasSingleplayerServer",0.75
+bp,NoSlow,movement,"ClearClickMapEvent/KeyboardInputEvent + SlipperinessEvent/StepOnSlimeEvent/SweetBerryBushCollisionEvent/VelocityMultiplierEvent; BLUE_ICE/ICE/SLIME_BLOCK/HONEY_BLOCK/SOUL_SAND; bow/shield/trident use gating",0.8
+bq,WaterClutch,movement,"PlayerUpdateEvent priority=-10; Items.WATER_BUCKET + jumpFromGround + swing + setDeltaMovement + horizontalCollision",0.5
+br,Tower,movement,"PlayerUpdateEvent priority=-10; places blocks (BlockItem.getBlock, useItemOn, Direction.step, BlockPos.offset) + ServerboundChatCommandPacket + ServerboundPlayerActionPacket + many booleans",0.5
+bs,VelocityBase,movement,"PlayerUpdateEvent priority=-10; ClientboundSetEntityMotionPacket.movement + ClientboundExplodePacket + blockPosition/getY + isInLava/isUnderWater/isVisuallyCrawling",0.5
+bt,LongJump,movement,"MoveEvent; MobEffects.JUMP_BOOST + verticalCollision + setDeltaMovement + xo/zo",0.5
+bu,FluidWalker,movement,"EntityPushEvent/PushOutOfBlocksEvent/WaterPushEvent; ClientLevel.getFluidState + FluidState.getValue + isFaceSturdy + FishingHook.getHookedIn + Direction.Plane iteration",0.35
+bw,LiquidJump,movement,"PreSyncEvent; Abilities.flying + isInLava/isInWater/isUnderWater + setDeltaMovement; one enum picker + 2 float sliders",0.4
+bx,NoWeb,movement,"CobWebEvent + CollisionEvent; Blocks.WebBlock + Blocks.DIRT + PredictiveAction; jump gating",0.75
+by,Trident,movement,"TridentUseEvent/TridentWeatherEvent; startAutoSpinAttack + EnchantmentHelper.getTridentSpinAttackStrength + SoundEvents.TRIDENT_THROW + playSound",0.7
+bz,ElytraControl,movement,"MoveEvent + SendPacket; isFallFlying + Entity.distanceTo + ServerboundPlayerInputPacket; one boolean",0.5
+e_,HoleESP,render,"AABB built from player pos down to getMinY, Blocks.BEDROCK check; enum picker + color + int slider",0.6
+e1,VoidESP,render,"ClientLevel.getBlockCollisions + VoxelShape.bounds + AABB.minY/setMaxY + BlockPos.below + canBeReplaced; float slider + 2 colors",0.4
+e2,TabList,render,"ClientboundPlayerInfoUpdatePacket/RemovePacket + ClientLevel.players + getHealth/getPing/getGameProfile + AvatarRenderState + Mth.lerp + GuiGraphicsExtractor",0.85
+e4,MiningESP,render,"PlayerUpdateEvent; Minecraft.hitResult + ClientboundBlockDestructionPacket.getPos + gameMode.isDestroying + isEmptyBlock; boolean + enum + 3 colors",0.55
+e6,HUD,render,"InputEvent + RenderNameTagEvent; scoreboard objectives, BaseSpawner display entity, ShulkerBox item contents, ItemEnchantments, MobEffectInstance, GameType, GuiGraphicsExtractor.blitSprite/item",0.6
+e8,ViewModel,render,"HandModifyEvent + PlayerUpdateEvent; PoseStack + Axis rotations + Mth lerp on 6 static floats + InteractionHand + ItemStack",0.7
+e9,ESP,render,"PlayerUpdateEvent; Frustum.isVisible + AABB.getCenter + AbstractClientPlayer.getTeamColor + Camera pos/rot + xo/zo interpolation + Mth.wrapDegrees",0.75
+ef,StorageESP,render,"~15 color settings; BlockEntity scan for ChestBarrel/Furnace/BrewingStand/Hopper/Dispenser/Shulker/EnderChest/Minecart + BlockState.getShape/AABB.contract + ItemFrame",0.85
+eg,ProjectileESP,render,"AbstractArrow/ThrownTrident/ThrownEnderpearl/ThrownPotion/Snowball/WindCharge + ClientLevel.clip trajectory trace + Entity.getDeltaMovement/getGravity + texture",0.8
+ej,BlockESP,render,"Camera + Frustum.isVisible + AABB.getXsize/getZsize/minY + Direction.DOWN + TextureManager/Identifier (outlined boxes)",0.55
+en,ItemESP,render,"PlayerUpdateEvent + FrameBufferEvent; ItemEntity.getItem/distanceToSqr + BlockItem.getBlock + ItemContainerContents.allItemsCopyStream (shulker contents) + GuiGraphicsExtractor.item",0.7
+eo,LinkOpener,misc,"Util.getPlatform().openUri(URI.create(...)); module constructed with an injected name/SubCategory (menu entry that opens a URL)",0.7
+es,NewChunks,render,"ClientboundLevelChunkWithLightPacket + ChunkPos.x/z + Block.defaultMapColor/MapColor.col + Options.renderDistance + ChunkPos.getMiddleBlockX/Z",0.6
+eu,EntityRender,render,"~40 settings incl. 12 color pickers; EntityAlphaEvent + RenderArmorEvent + RenderNameTagEvent + Render2D/Render3D + FrameBufferEvent + AvatarRenderState/EntityRenderState",0.5
+ev,Ambience,render,"ClientboundSetTimePacket.gameTime + ClientLevel.setTimeFromServer + ApplyFogEvent + ClearColorEvent; one boolean",0.5
+ex,XRay,render,"XRayBlockEvent + LightMapUpdateEvent; Blocks.DIAMOND_ORE/DEEPSLATE_DIAMOND_ORE/ANCIENT_DEBRIS whitelist + LevelExtractor.allChanged + isEmptyBlock",0.9

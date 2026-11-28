@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "goobaa",
+  "version": "1.0",
+  "name": "goobaa client sourced",
+  "icon": "assets/client/textures/gooba.png",
+  "description": "goobaa client sourced by sub5larp, cracked by raiin",
+  "authors": [
+    "sub5larp"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.gooba.client.Gooba"
+    ]
+  },
+  "mixins": [
+    "mixin.json"
+  ],
+  "accessWidener": "client.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/kotlin-stdlib-1.9.20.jar"
+    },
+    {
+      "file": "META-INF/jars/kotlinx-serialization-core-jvm-1.6.3.jar"
+    },
+    {
+      "file": "META-INF/jars/media-player-info-0.1.0.jar"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+=== }
+   // $VF: Handled exception range with multiple entry points by splitting it
+   // $VF: Duplicated exception handlers to handle obfuscated exceptions
+   // $VF: Irreducible bytecode was duplicated to produce valid code
+
+=== private final void i(Player param1, int param2, long param3) {
+      // $VF: Couldn't be decompiled
+      // java.lang.IllegalStateException: Could not find destination nodes for stat id {Do}:16 from source 13_tail
+      // Bytecode:
+      // 00: getstatic su/catlean/hi.a J
+      // 03: lload 3
+      // 04: lxor
+      // 05: lstore 3
+      // 06: ldc2_w 6167461731691760371
+      // 09: lload 3
+      // 0a: invokedynamic m (JJ)Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f: getstatic su/catlean/hi.u Ljava/util/Map;
+      // 12: aload 1
+      // 13: invokevirtual net/minecraft/world/entity/player/Player.getId ()I
+      // 16: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 19: invokedynamic invoke ()Lkotlin/jvm/functions/Function1; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ (Ljava/lang/Object;)Ljava/lang/Object;, su/catlean/hi.g (Ljava/lang/Integer;)Ljava/util/ArrayDeque;, (Ljava/lang/Integer;)Ljava/util/ArrayDeque; ]
+      // 1e: invokedynamic apply (Lkotlin/jvm/functions/Function1;)Ljava/util/function/Function; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ (Ljava/lang/Object;)Ljava/lang/Object;, su/catlean/hi.M (Lkotlin/jvm/functions/Function1;Ljava/lang/Object;)Ljava/util/ArrayDeque;, (Ljava/lang/Object;)Ljava/util/ArrayDeque; ]
+      // 23: invokeinterface java/util/Map.computeIfAbsent (Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object; 3
+      // 28: dup
+      // 29: sipush 22620
+      // 2c: ldc2_w 5597594243855621169
+      // 2f: lload 3
+      // 30: lxor
+      // 31: invokedynamic j (IJ)Ljava/lang/String; bsm=su/catlean/hi.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 36: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 39: checkcast java/util/ArrayDeque
+      // 3c: astore 6
+      // 3e: astore 5
+      // 40: aload 6
+      // 42: aload 1
+      // 43: invokevirtual net/minecraft/world/entity/player/Player.getBoundingBox ()Lnet/minecraft/world/phys/AABB;
+      // 46: dconst_0
+      // 47: invokevirtual net/minecraft/world/phys/AABB.inflate (D)Lnet/minecraft/world/phys/AABB;
+      // 4a: invokevirtual java/util/ArrayDeque.addLast (Ljava/lang/Object;)V
+      // 4d: aload 6
+      // 4f: invokevirtual java/util/ArrayDeque.size ()I
+      // 52: iload 2
+      // 53: if_icmple 61
+      // 56: aload 6
+      // 58: invokevirtual java/util/ArrayDeque.removeFirst ()Ljava/lang/Object;
+      // 5b: pop
+      // 5c: aload 5
+      // 5e: ifnonnull 4d
+      // 61: lload 3
+      // 62: lconst_0
+      // 63: lcmp
+      // 64: ifle 5c
+      // 67: return
+

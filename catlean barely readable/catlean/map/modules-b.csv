@@ -1,0 +1,83 @@
+class,readable_name,category,evidence,confidence
+ej,BlockESP,render,"Render3DEvent handler iterates vg.m() result list, builds AABB via vl.r(float), draws with h3.f, uses Frustum.isVisible + Camera pos/rot + Direction.DOWN",0.5
+en,ItemESP,render,"Cancels FrameBufferEvent and renders ItemEntity contents (ItemEntity.getItem, DataComponents.CONTAINER, ItemContainerContents.allItemsCopyStream) through GuiGraphicsExtractor.item into a Render2DEvent",0.6
+eo,UrlModuleBase,helper,"Not a feature: constructor takes (name, SubCategory) and the only method calls Util.getPlatform().openUri(URI.create(...)); used as a link/button module base",0.7
+es,NewChunks,world,"Subscribes AfterReceivePacket, reads ClientboundLevelChunkWithLightPacket.getZ/ChunkPos, builds BlockPos.MutableBlockPos over render distance and paints Block.defaultMapColor via Render3DEvent",0.65
+eu,EntityRenderTweaks,render,"Cancels RenderArmorEvent and RenderNameTagEvent, sets EntityAlphaEvent alpha, and swaps FrameBufferEvent frame buffer",0.5
+ev,Ambience,render,"Cancels ClearColorEvent and ApplyFogEvent (setColorVec/setRStart/setREnd), and computes world time from ZonedDateTime.now() while swallowing ClientboundSetTimePacket",0.6
+ex,XRay,render,"Sets GofraState.setXray, scans blocks around the player and cancels XRayBlockEvent for a whitelist of Blocks; also cancels LightMapUpdateEvent",0.95
+j_,Unknown1,combat,"Only an AfterSendPacket flow; reads LocalPlayer.getTicksUsingItem + ServerboundPlayerActionPacket.RELEASE_USE_ITEM and checks Items.BOW/RAIL/TNT_MINECART plus nearby entity AABBs - purpose not determinable",0.15
+j0,NoContainerClose,player,"Cancels SendPacket when the outgoing packet is ServerboundContainerClosePacket and re-opens the ChestMenu screen via Gui.setScreen",0.55
+j1,Criticals,combat,"Builds ServerboundAttackPacket for ClientLevel.getEntity(id) and gates it on onGround / isInLava / isUnderWater / Abilities.flying state",0.45
+j2,ProjectilePredict,combat,"Clips an AABB along the eye trajectory with ClientLevel.clip / AABB.clip and iterates ClientLevel.entitiesForRendering by distanceToSqr to test projectile collisions",0.35
+j3,InventoryHUD,player,"Eight flows around inventory: cancels ClickSlotEvent and UpdateSelectedSlotEvent, swaps via ServerboundPlayerActionPacket, renders items with GuiGraphicsExtractor.item/blitSprite in Render2DEvent, tracks totem/gapple/EndCrystal/obsidian",0.5
+j4,DripstoneTrap,combat,"Finds Blocks.POINTED_DRIPSTONE and TrapDoorBlock.HALF state around LivingEntity targets and swings InteractionHand.MAIN_HAND to place traps",0.6
+j5,AutoArmor,player,"Reads ItemAttributeModifiers/Attributes.ARMOR and ARMOR_TOUGHNESS, Equippable.slot + EquipmentSlot indices, enchantments (PROTECTION, BLAST_PROTECTION, BINDING_CURSE) and moves items with ContainerInput.QUICK_MOVE",0.85
+j6,MaceSwap,combat,"Checks Items.MACE with Enchantments.DENSITY/BREACH/KNOCKBACK, Items.SHIELD and EndCrystal, then sends ServerboundAttackPacket",0.45
+j7,SpeedMine,player,"Cancels CalcBlockBreakingDeltaEvent and rewrites the delta from ItemStack.getDestroySpeed / isCorrectToolForDrops plus Enchantments.EFFICIENCY and SILK_TOUCH",0.8
+j8,AttackQueue,combat,"Holds a ConcurrentLinkedQueue of pending hits, polls with LocalPlayer.getAttackStrengthScale and EntityHitResult.getEntity distance checks",0.45
+j9,AutoPot,combat,"Reads PotionContents.getAllEffects from the held SplashPotionItem and throws when health/absorption/effects need it (MobEffects.SPEED/STRENGTH/REGENERATION/FIRE_RESISTANCE)",0.85
+ja,AutoGapple,player,"Calls InteractionHand use on Items.GOLDEN_APPLE / ENCHANTED_GOLDEN_APPLE based on getHealth and getAbsorptionAmount while isUsingItem",0.85
+jb,AutoTotem,player,"Opens InventoryScreen and swaps Items.TOTEM_OF_UNDYING into the offhand via ContainerInput.SWAP",0.8
+jc,MiddleClickPearl,player,"Hooks Options.keyPickItem (middle click) and uses Items.ENDER_PEARL / EXPERIENCE_BOTTLE / FIREWORK_ROCKET, printing the target name with ChatFormatting",0.8
+jd,AutoEnderChest,world,"Places Blocks.OBSIDIAN / Blocks.ENDER_CHEST and sends ServerboundMovePlayerPacket.PosRot + ServerboundSwingPacket, guarded by Minecraft.isLocalServer",0.55
+je,Unknown3,misc,"Single SendPacket flow referencing helper classes bn and q2; no Minecraft API usage - purpose not determinable",0.15
+jf,AnchorAura,combat,"Finds Blocks.RESPAWN_ANCHOR in the world and uses Items.GLOWSTONE from the hotbar against it",0.7
+jg,CrystalAura,combat,"Attacks EndCrystal entities via ServerboundAttackPacket while emitting ServerboundMovePlayerPacket.Pos/StatusOnly and reading horizontalCollision",0.5
+jh,AutoTotemStack,player,"Scans Inventory for Items.TOTEM_OF_UNDYING stacks by count/maxStackSize and moves them to the main hand",0.7
+ji,HeldSlotSync,player,"On ReceivePacket of ClientboundSetHeldSlotPacket it force-sends ServerboundSetCarriedItemPacket for the server slot",0.7
+jj,Nuker,world,"Scans a radius of blocks, ranks by BlockState.getDestroySpeed, targets EnderChestBlockEntity / ShulkerBoxBlockEntity positions and drives MultiPlayerGameMode.continueDestroyBlock",0.6
+jk,CritJump,combat,"Calls LocalPlayer.jumpFromGround and MultiPlayerGameMode.attack while Options.keyAttack is held and the player is not using an item",0.6
+jl,ChestStealer,player,"Walks ChestMenu slots, throws wanted items with ContainerInput.THROW and closes the screen with ServerboundContainerClosePacket",0.85
+jm,PopCounter,combat,"Tracks ClientboundAddEntityPacket (EntityTypes.END_CRYSTAL), ClientboundEntityEventPacket ids and ClientboundSetHealthPacket to count totem pops",0.5
+jn,Surround,world,"Places Blocks.OBSIDIAN around the player's feet (BlockPos.above/containing) and swaps to it with ContainerInput.SWAP on InputEvent",0.7
+jo,AutoCrystal,combat,"Finds EndCrystal entities, checks Blocks.OBSIDIAN/BEDROCK support, calls MultiPlayerGameMode.attack and removeEntity after detonation",0.85
+jp,EnderChestStealer,player,"Right-clicks EnderChestBlockEntity with MultiPlayerGameMode.useItemOn, then quick-moves from the ChestMenu and closes it",0.65
+jq,InventoryThrow,player,"Mouse InputEvent + ClickSlotEvent handler that throws slots with ContainerInput.THROW and synthesises MouseButtonInfo",0.5
+jr,AutoFirework,movement,"Uses Items.FIREWORK_ROCKET while isFallFlying and sends ServerboundPlayerCommandPacket START_FALL_FLYING; reads elytra enchantments",0.85
+js,Blink,combat,"Very large module handling ClientboundAddEntityPacket / ServerboundSetCarriedItemPacket / ServerboundUseItemOnPacket, RenderEntityEvent and AfterEntitySpawn with entity buffering",0.25
+jt,AutoTippedArrow,combat,"Reads PotionContents effects of the held Item and LocalPlayer.getTicksUsingItem to time a bow/arrow shot",0.45
+ju,Sprint,movement,"Forces setSprinting and emits ServerboundPlayerCommandPacket START_SPRINTING/STOP_SPRINTING, gated on onGround/isInLava/isUnderWater/Blindness/Cobweb",0.8
+jv,KillAura,combat,"MultiPlayerGameMode.attack + piercingAttack with LocalPlayer.forceSetRotation, blockInteractionRange, hasLineOfSight, shield checks and SprintEvent handling",0.9
+jw,ElytraDurability,player,"Checks EquipmentSlot.CHEST Items.ELYTRA durability via getDamageValue/getMaxDamage and DataComponents.GLIDER",0.5
+jx,AutoRelease,combat,"Calls MultiPlayerGameMode.releaseUsingItem / LocalPlayer.releaseUsingItem when a bow has been drawn past a threshold",0.7
+jy,AutoTool,player,"Picks the best AxeItem/HoeItem/ShovelItem by getDestroySpeed and switches with Inventory.setSelectedSlot",0.8
+jz,Reach,combat,"Cancels ReachStateEvent and sets blockRange / entityRange from two float settings",0.95
+_p,AddonModuleBridge,helper,"Not a feature: wraps an su.catlean.api.addon.feature.AddonModule, forwards getId/getAliases/getSettings and calls onEnable in D()",0.8
+r_,PearlLanding,world,"Tracks ThrownEnderpearl entities with AABB.clip against ClientLevel and reports the landing spot relative to LocalPlayer.getKnownMovement",0.5
+r0,HitBoxes,combat,"Intercepts SendPacket for ServerboundAttackPacket and uses Entity.getBoundingBox / AABB.getCenter to retarget the hit position",0.4
+r1,FakePlayer,misc,"Constructs a client-side RemotePlayer from LocalPlayer state, copies inventory/attributes and injects it with ClientLevel.addEntity",0.7
+r2,SignGlow,world,"Uses Items.GLOW_INK_SAC on SignBlockEntity and rewrites SignText / ServerboundSignUpdatePacket with hasGlowingText",0.65
+r3,Velocity,movement,"Handles ClientboundExplodePacket and ClientboundSetEntityMotionPacket, comparing motion against LocalPlayer.hurtTime",0.5
+r4,AutoHarvest,world,"Scans Blocks.WHEAT/CARROTS/POTATOES/BEETROOTS/MELON_STEM/PUMPKIN_STEM with CropBlock.getAge vs getMaxAge and breaks them",0.85
+r5,AimRotation,movement,"Cancels UpdateCrosshairTarget, rewrites LocalPlayer xRot/yRot and toggles Options.setCameraType between FIRST_PERSON and THIRD_PERSON_BACK",0.4
+r6,AutoWither,world,"Places Items.WITHER_SKELETON_SKULL and Items.SOUL_SAND in the four T-shape BlockPos offsets with Options.keyUse",0.85
+r7,FullBright,render,"Cancels LightMapUpdateEvent",0.95
+r8,AutoHorseJump,movement,"Holds Options.keyJump via KeyMapping.setDown while riding a controlled vehicle, reads getJumpRidingScale, and releases bows/tridents",0.45
+r9,Nuker,world,"Radius block scan with ClientLevel.clip / isEmptyBlock, then MultiPlayerGameMode.startDestroyBlock + continueDestroyBlock and ServerboundPlayerActionPacket; checks GameType.CREATIVE",0.85
+ra,PotionESP,render,"Watches ClientboundLevelEventPacket and ThrownSplashPotion entities and draws a textured marker from Camera position/rotation in Render3DEvent",0.5
+rb,Zoom,render,"Cancels BasicProjectionMatrixEvent and rewrites getFov/setFov plus setRatio using Minecraft.getWindow dimensions",0.5
+rc,SwingModifier,render,"Cancels SwingArmEvent and reads EquipArmEvent/SwingDurationEvent arm, progress and matrices to alter the hand swing",0.7
+rd,CrystalRender,render,"Cancels CrystalRenderEvent and CrystalCreateEvent, adjusts CrystalYOffsetEvent / SetCrystalScaleEvent and redirects FrameBufferEvent",0.85
+re,Trajectories,render,"Predicts projectile flight with AABB.clip/ClientLevel.clip for BowItem, CrossbowItem, TridentItem, Enderpearl, SplashPotion, Egg, Snowball and draws it in Render3DEvent",0.9
+rf,NoRender,render,"Cancels 27 render events (BossBar, Darkness, Nausea, Vignette, Weather, ScoreBoard, SignText, Map, Particles, FireOverlay, Armor, NameTag, ...)",0.9
+rg,Freecam,player,"Cancels InputEvent/MoveEvent/SendPacket and drives FreecamStateEvent setX/setY/setZ/setYaw/setPitch with WASD key mappings",0.9
+rh,BlockSoundFix,misc,"Replays ClientLevel.playLocalSound (SoundEvents.GENERIC_EXPLODE) at the hit BlockPos when HitResult type is MISS",0.35
+ri,Unknown4,misc,"Only PlayerUpdateEvent + Render3DEvent handlers, all logic routed through su.catlean helper classes with no readable Minecraft API calls",0.1
+rj,AutoPlant,world,"Right-clicks Blocks.FARMLAND / SOUL_SAND with wheat, carrot, potato, beetroot, melon and pumpkin seeds from the hotbar",0.85
+rk,AspectRatio,render,"Cancels BasicProjectionMatrixEvent and sets only setRatio from a float slider",0.8
+rl,PlayerRender,render,"Builds AvatarRenderState from AvatarRenderer.getModel/PlayerModel.setupAnim and overrides PlayerSkin.body texture; also handles ClientboundEntityEventPacket",0.45
+rm,HealthTags,render,"Iterates ClientLevel.entitiesForRendering for LivingEntity and reads getHealth/getMaxHealth/getAbsorptionAmount plus AABB.getYsize to draw health bars",0.8
+rn,AutoShear,world,"Finds Sheep within entityInteractionRange, checks isSheared/isBaby and uses Items.SHEARS via EntityHitResult",0.85
+ro,ElytraFly,movement,"PlayerUpdateEvent handler reading isFallFlying, onGround and Minecraft.isLocalServer with a single boolean setting",0.55
+rp,ViewModel,render,"Rewrites the hand render path: ItemInHandRenderer.submitHandsWithItems, Projection.setupPerspective, SubmitNodeStorage and FrameBufferEvent, plus Options.bobView",0.7
+rq,FrustumCulling,render,"Uses GameRenderer.mainCamera + Frustum.pointInFrustum on the camera position inside Render3DEvent while Minecraft.isPaused",0.5
+rr,ImageESP,render,"Draws a texture (TextureManager.getTexture) at entity positions filtered by Frustum.pointInFrustum and LocalPlayer.distanceToSqr",0.4
+rs,SpeedMine,world,"Rewrites block breaking with BlockState.getDestroySpeed, Attributes.SUBMERGED_MINING_SPEED, HASTE/MINING_FATIGUE effects, Enchantments.EFFICIENCY and ClientboundBlockUpdatePacket",0.6
+rt,ModelTweaks,render,"Walks PlayerModel geometry (ModelPart, ModelPart.Cube, Polygon, Vertex) and ClientAsset.Texture skin paths in Render3DEvent",0.45
+ru,ChestSearch,player,"Scans ChestMenu items for lore/keywords, renders a HUD with GuiGraphicsExtractor.item/fill and pings with SoundEvents.ANVIL_PLACE / PISTON_EXTEND on ClientboundSoundPacket",0.7
+rv,PortalFinder,world,"Scans a 5x5x5 cube around the player for Blocks.NETHER_PORTAL and cancels SendPacket",0.7
+rw,CameraTweaks,render,"Cancels CameraOffsetEvent and sets offset from 1.0F + (value - 1.0F) * partialTicks; also reads Options.getCameraType",0.5
+rx,AutoTill,world,"Right-clicks Blocks.GRASS_BLOCK/DIRT/DIRT_PATH with a HoeItem to create farmland",0.8
+ry,ItemRender,render,"Cancels ItemCommandEvent and supplies ItemStackRenderState via ItemModelResolver.updateForTopItem with ItemDisplayContext.FIXED in the feature render dispatcher",0.45
+rz,NameTags,render,"Iterates ClientLevel.players, projects with Camera pos/rot, and renders a texture + absorption value above each AbstractClientPlayer",0.85

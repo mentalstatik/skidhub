@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "larp_addon",
+  "version": "9.0.0",
+  "name": "larp sourced",
+  "description": "simple utility mod for mainly donut. basically glazed if it was good.",
+  "authors": [
+    "Larp Sourced By Bytefuscator and qprotect | ilysm qprotect"
+  ],
+  "contact": {},
+  "icon": "assets/template/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "dev.larp.addon.LarpAddon"
+    ]
+  },
+  "mixins": [
+    "larp-addon.mixins.json"
+  ],
+  "custom": {
+    "meteor-client:color": "100,150,255"
+  },
+  "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.11",
+    "fabricloader": ">=0.18.2",
+    "meteor-client": "*",
+    "fabric-api": ">=0.139.4+1.21.11",
+    "exploitpreventer": ">=1.2.0"
+  }
+}

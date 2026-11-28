@@ -1,0 +1,1458 @@
+=== protected final void F(@NotNull ReceivePacket param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/AbstractBlockAuraBase.ab J
+      // 03: ldc2_w 114265700256693
+      // 06: lxor
+      // 07: lstore 2
+      // 08: lload 2
+      // 09: dup2
+      // 0a: ldc2_w 2533471517544
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 4
+      // 15: dup2
+      // 16: bipush 32
+      // 18: lshl
+      // 19: bipush 48
+      // 1b: lushr
+      // 1c: l2i
+      // 1d: istore 5
+      // 1f: dup2
+      // 20: bipush 48
+      // 22: lshl
+      // 23: bipush 48
+      // 25: lushr
+      // 26: l2i
+      // 27: istore 6
+      // 29: pop2
+      // 2a: dup2
+      // 2b: ldc2_w 68840644630163
+      // 2e: lxor
+      // 2f: lstore 7
+      // 31: pop2
+      // 32: ldc2_w 8326785917998511017
+      // 35: lload 2
+      // 36: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3b: aload 1
+      // 3c: ldc "e"
+      // 3e: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 41: istore 10
+      // 43: aload 1
+      // 44: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 47: instanceof net/minecraft/network/protocol/game/ClientboundOpenScreenPacket
+      // 4a: iload 10
+      // 4c: ifeq 82
+      // 4f: ifeq aa
+      // 52: goto 5f
+      // 55: ldc2_w 8308046943365965249
+      // 58: lload 2
+      // 59: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5e: athrow
+      // 5f: aload 0
+      // 60: getfield su/catlean/AbstractBlockAuraBase.M Lsu/catlean/ii;
+      // 63: lload 7
+      // 65: sipush 17374
+      // 68: ldc2_w 4969768237350242002
+      // 6b: lload 2
+      // 6c: lxor
+      // 6d: invokedynamic w (IJ)I bsm=su/catlean/AbstractBlockAuraBase.e (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 72: invokevirtual su/catlean/ii.X (JI)Z
+      // 75: goto 82
+      // 78: ldc2_w 8308046943365965249
+      // 7b: lload 2
+      // 7c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 81: athrow
+      // 82: ifne aa
+      // 85: new net/minecraft/network/protocol/game/ServerboundContainerClosePacket
+      // 88: dup
+      // 89: aload 1
+      // 8a: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 8d: checkcast net/minecraft/network/protocol/game/ClientboundOpenScreenPacket
+      // 90: invokevirtual net/minecraft/network/protocol/game/ClientboundOpenScreenPacket.getContainerId ()I
+      // 93: invokespecial net/minecraft/network/protocol/game/ServerboundContainerClosePacket.<init> (I)V
+      // 96: checkcast net/minecraft/network/protocol/Packet
+      // 99: astore 9
+      // 9b: iload 4
+      // 9d: aload 9
+      // 9f: iload 5
+      // a1: iload 6
+      // a3: invokestatic su/catlean/lh.r (ILnet/minecraft/network/protocol/Packet;II)V
+      // a6: aload 1
+      // a7: invokevirtual su/catlean/api/event/events/network/ReceivePacket.cancel ()V
+      // aa: return
+
+=== }
+   // $VF: Irreducible bytecode was duplicated to produce valid code
+
+=== }
+   // $VF: Handled exception range with multiple entry points by splitting it
+   // $VF: Duplicated exception handlers to handle obfuscated exceptions
+
+=== protected final boolean i(short param1, @NotNull List param2, boolean param3, boolean param4, char param5, int param6, @NotNull List param7, boolean param8) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: iload 1
+      // 001: i2l
+      // 002: bipush 48
+      // 004: lshl
+      // 005: iload 5
+      // 007: i2l
+      // 008: bipush 48
+      // 00a: lshl
+      // 00b: bipush 16
+      // 00d: lushr
+      // 00e: lor
+      // 00f: iload 6
+      // 011: i2l
+      // 012: bipush 32
+      // 014: lshl
+      // 015: bipush 32
+      // 017: lushr
+      // 018: lor
+      // 019: getstatic su/catlean/AbstractBlockAuraBase.ab J
+      // 01c: lxor
+      // 01d: lstore 9
+      // 01f: lload 9
+      // 021: dup2
+      // 022: ldc2_w 87951272792623
+      // 025: lxor
+      // 026: lstore 11
+      // 028: dup2
+      // 029: ldc2_w 125363938419428
+      // 02c: lxor
+      // 02d: dup2
+      // 02e: bipush 32
+      // 030: lushr
+      // 031: l2i
+      // 032: istore 13
+      // 034: dup2
+      // 035: bipush 32
+      // 037: lshl
+      // 038: bipush 48
+      // 03a: lushr
+      // 03b: l2i
+      // 03c: istore 14
+      // 03e: dup2
+      // 03f: bipush 48
+      // 041: lshl
+      // 042: bipush 48
+      // 044: lushr
+      // 045: l2i
+      // 046: istore 15
+      // 048: pop2
+      // 049: dup2
+      // 04a: ldc2_w 94242505551600
+      // 04d: lxor
+      // 04e: lstore 16
+      // 050: dup2
+      // 051: ldc2_w 10650185767129
+      // 054: lxor
+      // 055: lstore 18
+      // 057: pop2
+      // 058: ldc2_w -8478921351141373325
+      // 05b: lload 9
+      // 05d: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 062: aload 2
+      // 063: sipush 24078
+      // 066: ldc2_w 6722710281969682910
+      // 069: lload 9
+      // 06b: lxor
+      // 06c: invokedynamic e (IJ)Ljava/lang/String; bsm=su/catlean/AbstractBlockAuraBase.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 071: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 074: istore 20
+      // 076: aload 7
+      // 078: sipush 14152
+      // 07b: ldc2_w 5513745160828264612
+      // 07e: lload 9
+      // 080: lxor
+      // 081: invokedynamic e (IJ)Ljava/lang/String; bsm=su/catlean/AbstractBlockAuraBase.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 086: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 089: aload 0
+      // 08a: getfield su/catlean/AbstractBlockAuraBase.v I
+      // 08d: iload 20
+      // 08f: ifeq 0b9
+      // 092: ifle 0b3
+      // 095: goto 0a3
+      // 098: ldc2_w -8460466041852404709
+      // 09b: lload 9
+      // 09d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0a2: athrow
+      // 0a3: aload 0
+      // 0a4: getfield su/catlean/AbstractBlockAuraBase.v I
+      // 0a7: istore 21
+      // 0a9: aload 0
+      // 0aa: iload 21
+      // 0ac: bipush -1
+      // 0ad: iadd
+      // 0ae: putfield su/catlean/AbstractBlockAuraBase.v I
+      // 0b1: bipush 0
+      // 0b2: ireturn
+      // 0b3: aload 2
+      // 0b4: invokeinterface java/util/List.isEmpty ()Z 1
+      // 0b9: iload 20
+      // 0bb: ifeq 0e2
+      // 0be: ifeq 0dc
+      // 0c1: goto 0cf
+      // 0c4: ldc2_w -8460466041852404709
+      // 0c7: lload 9
+      // 0c9: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ce: athrow
+      // 0cf: bipush 0
+      // 0d0: ireturn
+      // 0d1: ldc2_w -8460466041852404709
+      // 0d4: lload 9
+      // 0d6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0db: athrow
+      // 0dc: aload 0
+      // 0dd: lload 18
+      // 0df: invokespecial su/catlean/AbstractBlockAuraBase.C (J)I
+      // 0e2: istore 21
+      // 0e4: bipush 0
+      // 0e5: istore 22
+      // 0e7: aload 2
+      // 0e8: invokeinterface java/util/List.iterator ()Ljava/util/Iterator; 1
+      // 0ed: astore 23
+      // 0ef: aload 23
+      // 0f1: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 0f6: ifeq 1d7
+      // 0f9: aload 23
+      // 0fb: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 100: checkcast net/minecraft/core/BlockPos
+      // 103: astore 24
+      // 105: iload 21
+      // 107: iload 20
+      // 109: iload 1
+      // 10a: iflt 112
+      // 10d: ifeq 1d9
+      // 110: iload 20
+      // 112: iload 6
+      // 114: iflt 16f
+      // 117: ifeq 16d
+      // 11a: goto 128
+      // 11d: ldc2_w -8460466041852404709
+      // 120: lload 9
+      // 122: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 127: athrow
+      // 128: iload 1
+      // 129: iflt 15f
+      // 12c: ifgt 150
+      // 12f: goto 13d
+      // 132: ldc2_w -8460466041852404709
+      // 135: lload 9
+      // 137: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13c: athrow
+      // 13d: iload 20
+      // 13f: ifne 1d7
+      // 142: goto 150
+      // 145: ldc2_w -8460466041852404709
+      // 148: lload 9
+      // 14a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 14f: athrow
+      // 150: aload 0
+      // 151: lload 11
+      // 153: aload 24
+      // 155: aload 7
+      // 157: iload 3
+      // 158: iload 4
+      // 15a: iload 8
+      // 15c: invokespecial su/catlean/AbstractBlockAuraBase.Y (JLnet/minecraft/core/BlockPos;Ljava/util/List;ZZZ)Z
+      // 15f: goto 16d
+      // 162: ldc2_w -8460466041852404709
+      // 165: lload 9
+      // 167: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 16c: athrow
+      // 16d: iload 20
+      // 16f: ifeq 184
+      // 172: ifeq 0ef
+      // 175: goto 183
+      // 178: ldc2_w -8460466041852404709
+      // 17b: lload 9
+      // 17d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 182: athrow
+      // 183: bipush 1
+      // 184: istore 22
+      // 186: aload 0
+      // 187: iload 20
+      // 189: iload 1
+      // 18a: iflt 1c7
+      // 18d: ifeq 1c1
+      // 190: iload 13
+      // 192: iload 14
+      // 194: i2s
+      // 195: iload 15
+      // 197: i2c
+      // 198: invokespecial su/catlean/AbstractBlockAuraBase.U (ISC)Lsu/catlean/u_;
+      // 19b: getstatic su/catlean/u_.Instant Lsu/catlean/u_;
+      // 19e: if_acmpne 1cf
+      // 1a1: goto 1af
+      // 1a4: ldc2_w -8460466041852404709
+      // 1a7: lload 9
+      // 1a9: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1ae: athrow
+      // 1af: iinc 21 -1
+      // 1b2: aload 0
+      // 1b3: goto 1c1
+      // 1b6: ldc2_w -8460466041852404709
+      // 1b9: lload 9
+      // 1bb: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c0: athrow
+      // 1c1: aload 0
+      // 1c2: lload 16
+      // 1c4: invokespecial su/catlean/AbstractBlockAuraBase.q (J)I
+      // 1c7: putfield su/catlean/AbstractBlockAuraBase.v I
+      // 1ca: iload 20
+      // 1cc: ifne 0ef
+      // 1cf: iload 6
+      // 1d1: iflt 105
+      // 1d4: goto 1d7
+      // 1d7: iload 22
+      // 1d9: ireturn
+
+=== }
+   // $VF: Handled exception range with multiple entry points by splitting it
+   // $VF: Duplicated exception handlers to handle obfuscated exceptions
+
+=== private final boolean Y(long param1, BlockPos param3, List param4, boolean param5, boolean param6, boolean param7) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/AbstractBlockAuraBase.ab J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 41710075058231
+      // 00b: lxor
+      // 00c: lstore 8
+      // 00e: dup2
+      // 00f: ldc2_w 51758873935453
+      // 012: lxor
+      // 013: lstore 10
+      // 015: dup2
+      // 016: ldc2_w 85683878480815
+      // 019: lxor
+      // 01a: lstore 12
+      // 01c: dup2
+      // 01d: ldc2_w 107944834304422
+      // 020: lxor
+      // 021: dup2
+      // 022: bipush 32
+      // 024: lushr
+      // 025: l2i
+      // 026: istore 14
+      // 028: dup2
+      // 029: bipush 32
+      // 02b: lshl
+      // 02c: bipush 48
+      // 02e: lushr
+      // 02f: l2i
+      // 030: istore 15
+      // 032: dup2
+      // 033: bipush 48
+      // 035: lshl
+      // 036: bipush 48
+      // 038: lushr
+      // 039: l2i
+      // 03a: istore 16
+      // 03c: pop2
+      // 03d: dup2
+      // 03e: ldc2_w 62260853770141
+      // 041: lxor
+      // 042: lstore 17
+      // 044: dup2
+      // 045: ldc2_w 32658121739614
+      // 048: lxor
+      // 049: lstore 19
+      // 04b: dup2
+      // 04c: ldc2_w 7201601895728
+      // 04f: lxor
+      // 050: lstore 21
+      // 052: dup2
+      // 053: ldc2_w 52897504356598
+      // 056: lxor
+      // 057: lstore 23
+      // 059: dup2
+      // 05a: ldc2_w 24367872246040
+      // 05d: lxor
+      // 05e: lstore 25
+      // 060: dup2
+      // 061: ldc2_w 9614493622896
+      // 064: lxor
+      // 065: lstore 27
+      // 067: dup2
+      // 068: ldc2_w 103694360518444
+      // 06b: lxor
+      // 06c: lstore 29
+      // 06e: dup2
+      // 06f: ldc2_w 119009711679984
+      // 072: lxor
+      // 073: dup2
+      // 074: bipush 32
+      // 076: lushr
+      // 077: l2i
+      // 078: istore 31
+      // 07a: dup2
+      // 07b: bipush 32
+      // 07d: lshl
+      // 07e: bipush 48
+      // 080: lushr
+      // 081: l2i
+      // 082: istore 32
+      // 084: dup2
+      // 085: bipush 48
+      // 087: lshl
+      // 088: bipush 48
+      // 08a: lushr
+      // 08b: l2i
+      // 08c: istore 33
+      // 08e: pop2
+      // 08f: dup2
+      // 090: ldc2_w 52182673677894
+      // 093: lxor
+      // 094: dup2
+      // 095: bipush 48
+      // 097: lushr
+      // 098: l2i
+      // 099: istore 34
+      // 09b: dup2
+      // 09c: bipush 16
+      // 09e: lshl
+      // 09f: bipush 32
+      // 0a1: lushr
+      // 0a2: l2i
+      // 0a3: istore 35
+      // 0a5: dup2
+      // 0a6: bipush 48
+      // 0a8: lshl
+      // 0a9: bipush 48
+      // 0ab: lushr
+      // 0ac: l2i
+      // 0ad: istore 36
+      // 0af: pop2
+      // 0b0: dup2
+      // 0b1: ldc2_w 122597250463195
+      // 0b4: lxor
+      // 0b5: lstore 37
+      // 0b7: dup2
+      // 0b8: ldc2_w 133958050158299
+      // 0bb: lxor
+      // 0bc: lstore 39
+      // 0be: dup2
+      // 0bf: ldc2_w 79216615901831
+      // 0c2: lxor
+      // 0c3: lstore 41
+      // 0c5: dup2
+      // 0c6: ldc2_w 55944497111451
+      // 0c9: lxor
+      // 0ca: lstore 43
+      // 0cc: dup2
+      // 0cd: ldc2_w 82367490882322
+      // 0d0: lxor
+      // 0d1: lstore 45
+      // 0d3: dup2
+      // 0d4: ldc2_w 108840360314811
+      // 0d7: lxor
+      // 0d8: dup2
+      // 0d9: bipush 32
+      // 0db: lushr
+      // 0dc: l2i
+      // 0dd: istore 47
+      // 0df: dup2
+      // 0e0: bipush 32
+      // 0e2: lshl
+      // 0e3: bipush 32
+      // 0e5: lushr
+      // 0e6: l2i
+      // 0e7: istore 48
+      // 0e9: pop2
+      // 0ea: dup2
+      // 0eb: ldc2_w 13315622659585
+      // 0ee: lxor
+      // 0ef: lstore 49
+      // 0f1: dup2
+      // 0f2: ldc2_w 10487946577182
+      // 0f5: lxor
+      // 0f6: dup2
+      // 0f7: bipush 32
+      // 0f9: lushr
+      // 0fa: l2i
+      // 0fb: istore 51
+      // 0fd: dup2
+      // 0fe: bipush 32
+      // 100: lshl
+      // 101: bipush 48
+      // 103: lushr
+      // 104: l2i
+      // 105: istore 52
+      // 107: dup2
+      // 108: bipush 48
+      // 10a: lshl
+      // 10b: bipush 48
+      // 10d: lushr
+      // 10e: l2i
+      // 10f: istore 53
+      // 111: pop2
+      // 112: dup2
+      // 113: ldc2_w 115575279097444
+      // 116: lxor
+      // 117: lstore 54
+      // 119: dup2
+      // 11a: ldc2_w 4822409871502
+      // 11d: lxor
+      // 11e: dup2
+      // 11f: bipush 48
+      // 121: lushr
+      // 122: l2i
+      // 123: istore 56
+      // 125: dup2
+      // 126: bipush 16
+      // 128: lshl
+      // 129: bipush 48
+      // 12b: lushr
+      // 12c: l2i
+      // 12d: istore 57
+      // 12f: dup2
+      // 130: bipush 32
+      // 132: lshl
+      // 133: bipush 32
+      // 135: lushr
+      // 136: l2i
+      // 137: istore 58
+      // 139: pop2
+      // 13a: dup2
+      // 13b: ldc2_w 98076220799850
+      // 13e: lxor
+      // 13f: lstore 59
+      // 141: dup2
+      // 142: ldc2_w 13221334248174
+      // 145: lxor
+      // 146: lstore 61
+      // 148: dup2
+      // 149: ldc2_w 91493385664212
+      // 14c: lxor
+      // 14d: lstore 63
+      // 14f: dup2
+      // 150: ldc2_w 11622575979070
+      // 153: lxor
+      // 154: lstore 65
+      // 156: pop2
+      // 157: ldc2_w -2167562102152238497
+      // 15a: lload 1
+      // 15b: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 160: istore 70
+      // 162: iload 7
+      // 164: ifeq 18c
+      // 167: getstatic su/catlean/p2.N Lsu/catlean/p2;
+      // 16a: aload 4
+      // 16c: invokedynamic j (Ljava/util/List;)Lsu/catlean/w; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ (Lnet/minecraft/world/item/ItemStack;)Z, su/catlean/AbstractBlockAuraBase.I (Ljava/util/List;Lnet/minecraft/world/item/ItemStack;)Z, (Lnet/minecraft/world/item/ItemStack;)Z ]
+      // 171: iload 51
+      // 173: swap
+      // 174: iload 52
+      // 176: i2c
+      // 177: swap
+      // 178: iload 53
+      // 17a: i2s
+      // 17b: swap
+      // 17c: invokevirtual su/catlean/p2.s (ICSLsu/catlean/w;)Lsu/catlean/ga;
+      // 17f: goto 196
+      // 182: ldc2_w -2173986424156276903
+      // 185: lload 1
+      // 186: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 18b: athrow
+      // 18c: getstatic su/catlean/p2.N Lsu/catlean/p2;
+      // 18f: lload 29
+      // 191: aload 4
+      // 193: invokevirtual su/catlean/p2.q (JLjava/util/List;)Lsu/catlean/ga;
+      // 196: astore 71
+      // 198: aload 71
+      // 19a: invokevirtual su/catlean/ga.b ()Z
+      // 19d: iload 70
+      // 19f: lload 1
+      // 1a0: lconst_0
+      // 1a1: lcmp
+      // 1a2: iflt 1d2
+      // 1a5: ifne 1d0
+      // 1a8: ifne 1c4
+      // 1ab: goto 1b8
+      // 1ae: ldc2_w -2173986424156276903
+      // 1b1: lload 1
+      // 1b2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1b7: athrow
+      // 1b8: bipush 0
+      // 1b9: ireturn
+      // 1ba: ldc2_w -2173986424156276903
+      // 1bd: lload 1
+      // 1be: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c3: athrow
+      // 1c4: aload 0
+      // 1c5: iload 34
+      // 1c7: i2s
+      // 1c8: iload 35
+      // 1ca: iload 36
+      // 1cc: i2s
+      // 1cd: invokevirtual su/catlean/AbstractBlockAuraBase.i (SIS)Z
+      // 1d0: iload 70
+      // 1d2: ifne 1e6
+      // 1d5: ifeq 1e7
+      // 1d8: goto 1e5
+      // 1db: ldc2_w -2173986424156276903
+      // 1de: lload 1
+      // 1df: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1e4: athrow
+      // 1e5: bipush 0
+      // 1e6: ireturn
+      // 1e7: getstatic su/catlean/w4.W Lsu/catlean/w4;
+      // 1ea: aload 3
+      // 1eb: aload 71
+      // 1ed: invokevirtual su/catlean/ga.S ()I
+      // 1f0: iload 6
+      // 1f2: ifeq 205
+      // 1f5: getstatic su/catlean/tm.Vanilla Lsu/catlean/tm;
+      // 1f8: goto 20b
+      // 1fb: ldc2_w -2173986424156276903
+      // 1fe: lload 1
+      // 1ff: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 204: athrow
+      // 205: aload 0
+      // 206: lload 21
+      // 208: invokevirtual su/catlean/AbstractBlockAuraBase.Y (J)Lsu/catlean/tm;
+      // 20b: aload 0
+      // 20c: lload 43
+      // 20e: invokevirtual su/catlean/AbstractBlockAuraBase.A (J)Lsu/catlean/eb;
+      // 211: aload 0
+      // 212: invokevirtual su/catlean/AbstractBlockAuraBase.N ()Lsu/catlean/t2;
+      // 215: aload 0
+      // 216: lload 23
+      // 218: invokevirtual su/catlean/AbstractBlockAuraBase.R (J)F
+      // 21b: aload 0
+      // 21c: iload 47
+      // 21e: iload 48
+      // 220: invokevirtual su/catlean/AbstractBlockAuraBase.O (II)F
+      // 223: aload 0
+      // 224: getfield su/catlean/AbstractBlockAuraBase.O I
+      // 227: aload 0
+      // 228: lload 45
+      // 22a: invokevirtual su/catlean/AbstractBlockAuraBase.v (J)Lsu/catlean/iu;
+      // 22d: aconst_null
+      // 22e: aload 0
+      // 22f: lload 41
+      // 231: invokevirtual su/catlean/AbstractBlockAuraBase.M (J)Z
+      // 234: lload 8
+      // 236: dup2_x1
+      // 237: pop2
+      // 238: sipush 17558
+      // 23b: ldc2_w 9123303434422014772
+      // 23e: lload 1
+      // 23f: lxor
+      // 240: invokedynamic w (IJ)I bsm=su/catlean/AbstractBlockAuraBase.e (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 245: aconst_null
+      // 246: invokestatic su/catlean/w4.j (Lsu/catlean/w4;Lnet/minecraft/core/BlockPos;ILsu/catlean/tm;Lsu/catlean/eb;Lsu/catlean/t2;FFILsu/catlean/iu;Ljava/util/List;JZILjava/lang/Object;)Lsu/catlean/p8;
+      // 249: astore 72
+      // 24b: aload 72
+      // 24d: iload 70
+      // 24f: ifne 264
+      // 252: ifnull 5f8
+      // 255: goto 262
+      // 258: ldc2_w -2173986424156276903
+      // 25b: lload 1
+      // 25c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 261: athrow
+      // 262: aload 72
+      // 264: astore 73
+      // 266: bipush 0
+      // 267: istore 74
+      // 269: aload 0
+      // 26a: aload 3
+      // 26b: lload 63
+      // 26d: invokespecial su/catlean/AbstractBlockAuraBase.W (Lnet/minecraft/core/BlockPos;J)Lnet/minecraft/world/entity/Entity;
+      // 270: astore 75
+      // 272: lload 1
+      // 273: lconst_0
+      // 274: lcmp
+      // 275: ifle 2e8
+      // 278: aload 75
+      // 27a: ifnull 2e8
+      // 27d: aload 0
+      // 27e: aload 75
+      // 280: lload 10
+      // 282: invokevirtual su/catlean/AbstractBlockAuraBase.I (Lnet/minecraft/world/entity/Entity;J)Z
+      // 285: iload 70
+      // 287: ifne 2e7
+      // 28a: goto 297
+      // 28d: ldc2_w -2173986424156276903
+      // 290: lload 1
+      // 291: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 296: athrow
+      // 297: ifeq 2d9
+      // 29a: goto 2a7
+      // 29d: ldc2_w -2173986424156276903
+      // 2a0: lload 1
+      // 2a1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2a6: athrow
+      // 2a7: new net/minecraft/network/protocol/game/ServerboundAttackPacket
+      // 2aa: dup
+      // 2ab: aload 75
+      // 2ad: invokevirtual net/minecraft/world/entity/Entity.getId ()I
+      // 2b0: invokespecial net/minecraft/network/protocol/game/ServerboundAttackPacket.<init> (I)V
+      // 2b3: astore 76
+      // 2b5: iload 31
+      // 2b7: aload 76
+      // 2b9: checkcast net/minecraft/network/protocol/Packet
+      // 2bc: iload 32
+      // 2be: iload 33
+      // 2c0: invokestatic su/catlean/lh.r (ILnet/minecraft/network/protocol/Packet;II)V
+      // 2c3: lload 54
+      // 2c5: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 2c8: getstatic net/minecraft/world/InteractionHand.MAIN_HAND Lnet/minecraft/world/InteractionHand;
+      // 2cb: invokevirtual net/minecraft/client/player/LocalPlayer.swing (Lnet/minecraft/world/InteractionHand;)V
+      // 2ce: iload 70
+      // 2d0: lload 1
+      // 2d1: lconst_0
+      // 2d2: lcmp
+      // 2d3: iflt 2ee
+      // 2d6: ifeq 2e8
+      // 2d9: bipush 0
+      // 2da: goto 2e7
+      // 2dd: ldc2_w -2173986424156276903
+      // 2e0: lload 1
+      // 2e1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2e6: athrow
+      // 2e7: ireturn
+      // 2e8: aload 0
+      // 2e9: lload 27
+      // 2eb: invokevirtual su/catlean/AbstractBlockAuraBase.G (J)Z
+      // 2ee: iload 70
+      // 2f0: lload 1
+      // 2f1: lconst_0
+      // 2f2: lcmp
+      // 2f3: ifle 365
+      // 2f6: ifne 363
+      // 2f9: ifeq 361
+      // 2fc: goto 309
+      // 2ff: ldc2_w -2173986424156276903
+      // 302: lload 1
+      // 303: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 308: athrow
+      // 309: lload 1
+      // 30a: lconst_0
+      // 30b: lcmp
+      // 30c: ifle 354
+      // 30f: aload 0
+      // 310: iload 14
+      // 312: iload 15
+      // 314: i2s
+      // 315: iload 16
+      // 317: i2c
+      // 318: invokespecial su/catlean/AbstractBlockAuraBase.U (ISC)Lsu/catlean/u_;
+      // 31b: getstatic su/catlean/u_.Instant Lsu/catlean/u_;
+      // 31e: if_acmpne 34a
+      // 321: goto 32e
+      // 324: ldc2_w -2173986424156276903
+      // 327: lload 1
+      // 328: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 32d: athrow
+      // 32e: getstatic su/catlean/n8.D Lsu/catlean/n8;
+      // 331: aload 72
+      // 333: lload 12
+      // 335: invokevirtual su/catlean/n8.Y (Lsu/catlean/p8;J)V
+      // 338: iload 70
+      // 33a: ifeq 361
+      // 33d: goto 34a
+      // 340: ldc2_w -2173986424156276903
+      // 343: lload 1
+      // 344: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 349: athrow
+      // 34a: getstatic su/catlean/n8.D Lsu/catlean/n8;
+      // 34d: lload 37
+      // 34f: aload 72
+      // 351: invokevirtual su/catlean/n8.p (JLsu/catlean/p8;)V
+      // 354: goto 361
+      // 357: ldc2_w -2173986424156276903
+      // 35a: lload 1
+      // 35b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 360: athrow
+      // 361: iload 5
+      // 363: iload 70
+      // 365: lload 1
+      // 366: lconst_0
+      // 367: lcmp
+      // 368: ifle 3c1
+      // 36b: ifne 3bf
+      // 36e: ifne 3ac
+      // 371: goto 37e
+      // 374: ldc2_w -2173986424156276903
+      // 377: lload 1
+      // 378: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 37d: athrow
+      // 37e: aload 0
+      // 37f: iload 70
+      // 381: lload 1
+      // 382: lconst_0
+      // 383: lcmp
+      // 384: ifle 50d
+      // 387: ifne 50b
+      // 38a: goto 397
+      // 38d: ldc2_w -2173986424156276903
+      // 390: lload 1
+      // 391: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 396: athrow
+      // 397: lload 27
+      // 399: invokevirtual su/catlean/AbstractBlockAuraBase.G (J)Z
+      // 39c: ifne 50a
+      // 39f: goto 3ac
+      // 3a2: ldc2_w -2173986424156276903
+      // 3a5: lload 1
+      // 3a6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3ab: athrow
+      // 3ac: aload 0
+      // 3ad: lload 27
+      // 3af: invokevirtual su/catlean/AbstractBlockAuraBase.G (J)Z
+      // 3b2: goto 3bf
+      // 3b5: ldc2_w -2173986424156276903
+      // 3b8: lload 1
+      // 3b9: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3be: athrow
+      // 3bf: iload 70
+      // 3c1: ifne 487
+      // 3c4: ifeq 45e
+      // 3c7: goto 3d4
+      // 3ca: ldc2_w -2173986424156276903
+      // 3cd: lload 1
+      // 3ce: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3d3: athrow
+      // 3d4: aload 0
+      // 3d5: lload 41
+      // 3d7: invokevirtual su/catlean/AbstractBlockAuraBase.M (J)Z
+      // 3da: lload 1
+      // 3db: lconst_0
+      // 3dc: lcmp
+      // 3dd: iflt 487
+      // 3e0: iload 70
+      // 3e2: ifne 487
+      // 3e5: goto 3f2
+      // 3e8: ldc2_w -2173986424156276903
+      // 3eb: lload 1
+      // 3ec: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3f1: athrow
+      // 3f2: ifeq 45e
+      // 3f5: goto 402
+      // 3f8: ldc2_w -2173986424156276903
+      // 3fb: lload 1
+      // 3fc: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 401: athrow
+      // 402: aload 0
+      // 403: lload 1
+      // 404: lconst_0
+      // 405: lcmp
+      // 406: ifle 482
+      // 409: iload 14
+      // 40b: iload 15
+      // 40d: i2s
+      // 40e: iload 16
+      // 410: i2c
+      // 411: invokespecial su/catlean/AbstractBlockAuraBase.U (ISC)Lsu/catlean/u_;
+      // 414: iload 70
+      // 416: ifne 480
+      // 419: goto 426
+      // 41c: ldc2_w -2173986424156276903
+      // 41f: lload 1
+      // 420: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 425: athrow
+      // 426: getstatic su/catlean/u_.Instant Lsu/catlean/u_;
+      // 429: if_acmpne 45e
+      // 42c: goto 439
+      // 42f: ldc2_w -2173986424156276903
+      // 432: lload 1
+      // 433: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 438: athrow
+      // 439: getstatic su/catlean/n8.D Lsu/catlean/n8;
+      // 43c: aload 73
+      // 43e: invokevirtual su/catlean/p8.J ()Lsu/catlean/v1;
+      // 441: invokevirtual su/catlean/v1.V ()F
+      // 444: aload 73
+      // 446: invokevirtual su/catlean/p8.J ()Lsu/catlean/v1;
+      // 449: invokevirtual su/catlean/v1.a ()F
+      // 44c: lload 17
+      // 44e: invokevirtual su/catlean/n8.B (FFJ)V
+      // 451: goto 45e
+      // 454: ldc2_w -2173986424156276903
+      // 457: lload 1
+      // 458: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 45d: athrow
+      // 45e: aload 72
+      // 460: lload 1
+      // 461: lconst_0
+      // 462: lcmp
+      // 463: iflt 473
+      // 466: iload 70
+      // 468: ifne 4fe
+      // 46b: invokevirtual su/catlean/p8.P ()Lkotlin/jvm/functions/Function0;
+      // 46e: invokeinterface kotlin/jvm/functions/Function0.invoke ()Ljava/lang/Object; 1
+      // 473: goto 480
+      // 476: ldc2_w -2173986424156276903
+      // 479: lload 1
+      // 47a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 47f: athrow
+      // 480: pop
+      // 481: aload 0
+      // 482: lload 27
+      // 484: invokevirtual su/catlean/AbstractBlockAuraBase.G (J)Z
+      // 487: ifeq 4fc
+      // 48a: aload 0
+      // 48b: iload 70
+      // 48d: lload 1
+      // 48e: lconst_0
+      // 48f: lcmp
+      // 490: iflt 4c8
+      // 493: ifne 4c6
+      // 496: goto 4a3
+      // 499: ldc2_w -2173986424156276903
+      // 49c: lload 1
+      // 49d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4a2: athrow
+      // 4a3: lload 41
+      // 4a5: invokevirtual su/catlean/AbstractBlockAuraBase.M (J)Z
+      // 4a8: ifeq 4fc
+      // 4ab: goto 4b8
+      // 4ae: ldc2_w -2173986424156276903
+      // 4b1: lload 1
+      // 4b2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4b7: athrow
+      // 4b8: aload 0
+      // 4b9: goto 4c6
+      // 4bc: ldc2_w -2173986424156276903
+      // 4bf: lload 1
+      // 4c0: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4c5: athrow
+      // 4c6: iload 14
+      // 4c8: iload 15
+      // 4ca: i2s
+      // 4cb: iload 16
+      // 4cd: i2c
+      // 4ce: invokespecial su/catlean/AbstractBlockAuraBase.U (ISC)Lsu/catlean/u_;
+      // 4d1: getstatic su/catlean/u_.Instant Lsu/catlean/u_;
+      // 4d4: if_acmpne 4fc
+      // 4d7: getstatic su/catlean/n8.D Lsu/catlean/n8;
+      // 4da: lload 54
+      // 4dc: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 4df: invokevirtual net/minecraft/client/player/LocalPlayer.getYRot ()F
+      // 4e2: lload 54
+      // 4e4: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 4e7: invokevirtual net/minecraft/client/player/LocalPlayer.getXRot ()F
+      // 4ea: lload 17
+      // 4ec: invokevirtual su/catlean/n8.B (FFJ)V
+      // 4ef: goto 4fc
+      // 4f2: ldc2_w -2173986424156276903
+      // 4f5: lload 1
+      // 4f6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4fb: athrow
+      // 4fc: aload 72
+      // 4fe: invokedynamic invoke ()Lkotlin/jvm/functions/Function0; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ ()Ljava/lang/Object;, su/catlean/AbstractBlockAuraBase.d ()Lkotlin/Unit;, ()Lkotlin/Unit; ]
+      // 503: lload 25
+      // 505: dup2_x1
+      // 506: pop2
+      // 507: invokevirtual su/catlean/p8.d (JLkotlin/jvm/functions/Function0;)V
+      // 50a: aload 0
+      // 50b: iload 70
+      // 50d: ifne 5f0
+      // 510: lload 49
+      // 512: invokevirtual su/catlean/AbstractBlockAuraBase.n (J)Lsu/catlean/p;
+      // 515: getstatic su/catlean/p.NONE Lsu/catlean/p;
+      // 518: if_acmpeq 5e6
+      // 51b: goto 528
+      // 51e: ldc2_w -2173986424156276903
+      // 521: lload 1
+      // 522: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 527: athrow
+      // 528: getstatic su/catlean/z3.W Lsu/catlean/z3;
+      // 52b: aload 3
+      // 52c: aload 0
+      // 52d: iload 70
+      // 52f: ifne 579
+      // 532: goto 53f
+      // 535: ldc2_w -2173986424156276903
+      // 538: lload 1
+      // 539: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 53e: athrow
+      // 53f: iload 56
+      // 541: i2c
+      // 542: iload 57
+      // 544: i2c
+      // 545: iload 58
+      // 547: invokevirtual su/catlean/AbstractBlockAuraBase.m (CCI)Z
+      // 54a: ifeq 578
+      // 54d: goto 55a
+      // 550: ldc2_w -2173986424156276903
+      // 553: lload 1
+      // 554: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 559: athrow
+      // 55a: getstatic su/catlean/sf.q Lsu/catlean/sf;
+      // 55d: getstatic su/catlean/zo.p Lsu/catlean/zo;
+      // 560: invokevirtual su/catlean/zo.U ()Ljava/awt/Color;
+      // 563: lload 59
+      // 565: dup2_x1
+      // 566: pop2
+      // 567: fconst_1
+      // 568: invokevirtual su/catlean/sf.x (JLjava/awt/Color;F)Ljava/awt/Color;
+      // 56b: goto 57e
+      // 56e: ldc2_w -2173986424156276903
+      // 571: lload 1
+      // 572: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 577: athrow
+      // 578: aload 0
+      // 579: lload 65
+      // 57b: invokevirtual su/catlean/AbstractBlockAuraBase.a (J)Ljava/awt/Color;
+      // 57e: aload 0
+      // 57f: iload 70
+      // 581: lload 1
+      // 582: lconst_0
+      // 583: lcmp
+      // 584: ifle 58d
+      // 587: ifne 5c4
+      // 58a: iload 56
+      // 58c: i2c
+      // 58d: iload 57
+      // 58f: i2c
+      // 590: iload 58
+      // 592: invokevirtual su/catlean/AbstractBlockAuraBase.m (CCI)Z
+      // 595: ifeq 5c3
+      // 598: goto 5a5
+      // 59b: ldc2_w -2173986424156276903
+      // 59e: lload 1
+      // 59f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a4: athrow
+      // 5a5: getstatic su/catlean/sf.q Lsu/catlean/sf;
+      // 5a8: getstatic su/catlean/zo.p Lsu/catlean/zo;
+      // 5ab: invokevirtual su/catlean/zo.U ()Ljava/awt/Color;
+      // 5ae: lload 59
+      // 5b0: dup2_x1
+      // 5b1: pop2
+      // 5b2: fconst_1
+      // 5b3: invokevirtual su/catlean/sf.x (JLjava/awt/Color;F)Ljava/awt/Color;
+      // 5b6: goto 5c9
+      // 5b9: ldc2_w -2173986424156276903
+      // 5bc: lload 1
+      // 5bd: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5c2: athrow
+      // 5c3: aload 0
+      // 5c4: lload 19
+      // 5c6: invokevirtual su/catlean/AbstractBlockAuraBase.S (J)Ljava/awt/Color;
+      // 5c9: aload 0
+      // 5ca: lload 61
+      // 5cc: invokevirtual su/catlean/AbstractBlockAuraBase.s (J)Lsu/catlean/yp;
+      // 5cf: aload 0
+      // 5d0: lload 49
+      // 5d2: invokevirtual su/catlean/AbstractBlockAuraBase.n (J)Lsu/catlean/p;
+      // 5d5: astore 67
+      // 5d7: astore 68
+      // 5d9: astore 69
+      // 5db: lload 39
+      // 5dd: aload 69
+      // 5df: aload 68
+      // 5e1: aload 67
+      // 5e3: invokevirtual su/catlean/z3.P (Lnet/minecraft/core/BlockPos;Ljava/awt/Color;JLjava/awt/Color;Lsu/catlean/yp;Lsu/catlean/p;)V
+      // 5e6: getstatic su/catlean/AutoMend.i Lsu/catlean/AutoMend;
+      // 5e9: invokevirtual su/catlean/AutoMend.v ()Lsu/catlean/ii;
+      // 5ec: invokevirtual su/catlean/ii.l ()V
+      // 5ef: aload 0
+      // 5f0: getfield su/catlean/AbstractBlockAuraBase.M Lsu/catlean/ii;
+      // 5f3: invokevirtual su/catlean/ii.l ()V
+      // 5f6: bipush 1
+      // 5f7: ireturn
+      // 5f8: bipush 0
+      // 5f9: ireturn
+
+=== protected boolean i(short param1, int param2, short param3) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: iload 1
+      // 001: i2l
+      // 002: bipush 48
+      // 004: lshl
+      // 005: iload 2
+      // 006: i2l
+      // 007: bipush 32
+      // 009: lshl
+      // 00a: bipush 16
+      // 00c: lushr
+      // 00d: lor
+      // 00e: iload 3
+      // 00f: i2l
+      // 010: bipush 48
+      // 012: lshl
+      // 013: bipush 48
+      // 015: lushr
+      // 016: lor
+      // 017: getstatic su/catlean/AbstractBlockAuraBase.ab J
+      // 01a: lxor
+      // 01b: lstore 4
+      // 01d: lload 4
+      // 01f: dup2
+      // 020: ldc2_w 28300648182095
+      // 023: lxor
+      // 024: lstore 6
+      // 026: dup2
+      // 027: ldc2_w 67786628548962
+      // 02a: lxor
+      // 02b: dup2
+      // 02c: bipush 32
+      // 02e: lushr
+      // 02f: l2i
+      // 030: istore 8
+      // 032: dup2
+      // 033: bipush 32
+      // 035: lshl
+      // 036: bipush 48
+      // 038: lushr
+      // 039: l2i
+      // 03a: istore 9
+      // 03c: dup2
+      // 03d: bipush 48
+      // 03f: lshl
+      // 040: bipush 48
+      // 042: lushr
+      // 043: l2i
+      // 044: istore 10
+      // 046: pop2
+      // 047: dup2
+      // 048: ldc2_w 125750381270258
+      // 04b: lxor
+      // 04c: lstore 11
+      // 04e: dup2
+      // 04f: ldc2_w 87387993739673
+      // 052: lxor
+      // 053: lstore 13
+      // 055: dup2
+      // 056: ldc2_w 25170998164885
+      // 059: lxor
+      // 05a: lstore 15
+      // 05c: dup2
+      // 05d: ldc2_w 2920739753141
+      // 060: lxor
+      // 061: dup2
+      // 062: bipush 48
+      // 064: lushr
+      // 065: l2i
+      // 066: istore 17
+      // 068: dup2
+      // 069: bipush 16
+      // 06b: lshl
+      // 06c: bipush 48
+      // 06e: lushr
+      // 06f: l2i
+      // 070: istore 18
+      // 072: dup2
+      // 073: bipush 32
+      // 075: lshl
+      // 076: bipush 32
+      // 078: lushr
+      // 079: l2i
+      // 07a: istore 19
+      // 07c: pop2
+      // 07d: dup2
+      // 07e: ldc2_w 24422754711928
+      // 081: lxor
+      // 082: lstore 20
+      // 084: pop2
+      // 085: ldc2_w -8773661352186395110
+      // 088: lload 4
+      // 08a: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 08f: istore 22
+      // 091: lload 11
+      // 093: invokestatic su/catlean/lz.j (J)Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+      // 096: invokevirtual net/minecraft/client/multiplayer/MultiPlayerGameMode.isDestroying ()Z
+      // 099: iload 22
+      // 09b: ifeq 0f8
+      // 09e: ifeq 0f0
+      // 0a1: goto 0af
+      // 0a4: ldc2_w -8719247614907461518
+      // 0a7: lload 4
+      // 0a9: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ae: athrow
+      // 0af: aload 0
+      // 0b0: iload 17
+      // 0b2: i2s
+      // 0b3: iload 18
+      // 0b5: i2c
+      // 0b6: iload 19
+      // 0b8: invokevirtual su/catlean/AbstractBlockAuraBase.h (SCI)Z
+      // 0bb: iload 22
+      // 0bd: iload 1
+      // 0be: iflt 0fa
+      // 0c1: ifeq 0f8
+      // 0c4: goto 0d2
+      // 0c7: ldc2_w -8719247614907461518
+      // 0ca: lload 4
+      // 0cc: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d1: athrow
+      // 0d2: ifeq 0f0
+      // 0d5: goto 0e3
+      // 0d8: ldc2_w -8719247614907461518
+      // 0db: lload 4
+      // 0dd: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0e2: athrow
+      // 0e3: bipush 1
+      // 0e4: ireturn
+      // 0e5: ldc2_w -8719247614907461518
+      // 0e8: lload 4
+      // 0ea: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ef: athrow
+      // 0f0: getstatic su/catlean/Velocity.U Lsu/catlean/Velocity;
+      // 0f3: lload 13
+      // 0f5: invokevirtual su/catlean/Velocity.l (J)Z
+      // 0f8: iload 22
+      // 0fa: ifeq 151
+      // 0fd: ifeq 149
+      // 100: goto 10e
+      // 103: ldc2_w -8719247614907461518
+      // 106: lload 4
+      // 108: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 10d: athrow
+      // 10e: aload 0
+      // 10f: lload 20
+      // 111: invokevirtual su/catlean/AbstractBlockAuraBase.J (J)Z
+      // 114: iload 22
+      // 116: iload 1
+      // 117: iflt 153
+      // 11a: ifeq 151
+      // 11d: goto 12b
+      // 120: ldc2_w -8719247614907461518
+      // 123: lload 4
+      // 125: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 12a: athrow
+      // 12b: ifeq 149
+      // 12e: goto 13c
+      // 131: ldc2_w -8719247614907461518
+      // 134: lload 4
+      // 136: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13b: athrow
+      // 13c: bipush 1
+      // 13d: ireturn
+      // 13e: ldc2_w -8719247614907461518
+      // 141: lload 4
+      // 143: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 148: athrow
+      // 149: lload 6
+      // 14b: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 14e: invokevirtual net/minecraft/client/player/LocalPlayer.isUsingItem ()Z
+      // 151: iload 22
+      // 153: ifeq 1b0
+      // 156: ifeq 1a7
+      // 159: goto 167
+      // 15c: ldc2_w -8719247614907461518
+      // 15f: lload 4
+      // 161: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 166: athrow
+      // 167: aload 0
+      // 168: iload 8
+      // 16a: iload 9
+      // 16c: i2c
+      // 16d: iload 10
+      // 16f: invokevirtual su/catlean/AbstractBlockAuraBase.k (ICI)Z
+      // 172: iload 22
+      // 174: iload 1
+      // 175: iflt 1b2
+      // 178: ifeq 1b0
+      // 17b: goto 189
+      // 17e: ldc2_w -8719247614907461518
+      // 181: lload 4
+      // 183: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 188: athrow
+      // 189: ifeq 1a7
+      // 18c: goto 19a
+      // 18f: ldc2_w -8719247614907461518
+      // 192: lload 4
+      // 194: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 199: athrow
+      // 19a: bipush 1
+      // 19b: ireturn
+      // 19c: ldc2_w -8719247614907461518
+      // 19f: lload 4
+      // 1a1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a6: athrow
+      // 1a7: getstatic su/catlean/SpeedMine2.H Lsu/catlean/SpeedMine2;
+      // 1aa: invokevirtual su/catlean/SpeedMine2.R ()Ljava/util/concurrent/atomic/AtomicBoolean;
+      // 1ad: invokevirtual java/util/concurrent/atomic/AtomicBoolean.get ()Z
+      // 1b0: iload 22
+      // 1b2: iload 3
+      // 1b3: ifgt 1df
+      // 1b6: ifeq 1dd
+      // 1b9: ifeq 1d7
+      // 1bc: goto 1ca
+      // 1bf: ldc2_w -8719247614907461518
+      // 1c2: lload 4
+      // 1c4: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c9: athrow
+      // 1ca: bipush 1
+      // 1cb: ireturn
+      // 1cc: ldc2_w -8719247614907461518
+      // 1cf: lload 4
+      // 1d1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1d6: athrow
+      // 1d7: getstatic su/catlean/kk.Q Lsu/catlean/kk;
+      // 1da: invokevirtual su/catlean/kk.J ()Z
+      // 1dd: iload 22
+      // 1df: ifeq 22b
+      // 1e2: ifeq 22a
+      // 1e5: goto 1f3
+      // 1e8: ldc2_w -8719247614907461518
+      // 1eb: lload 4
+      // 1ed: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1f2: athrow
+      // 1f3: aload 0
+      // 1f4: lload 15
+      // 1f6: invokevirtual su/catlean/AbstractBlockAuraBase.Q (J)Z
+      // 1f9: iload 22
+      // 1fb: ifeq 22b
+      // 1fe: goto 20c
+      // 201: ldc2_w -8719247614907461518
+      // 204: lload 4
+      // 206: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20b: athrow
+      // 20c: ifeq 22a
+      // 20f: goto 21d
+      // 212: ldc2_w -8719247614907461518
+      // 215: lload 4
+      // 217: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 21c: athrow
+      // 21d: bipush 1
+      // 21e: ireturn
+      // 21f: ldc2_w -8719247614907461518
+      // 222: lload 4
+      // 224: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 229: athrow
+      // 22a: bipush 0
+      // 22b: ireturn
+
+=== private static final boolean Q(AbstractBlockAuraBase param0) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/AbstractBlockAuraBase.ab J
+      // 03: ldc2_w 74442519751657
+      // 06: lxor
+      // 07: lstore 1
+      // 08: lload 1
+      // 09: dup2
+      // 0a: ldc2_w 44001557740386
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 3
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 4
+      // 1e: dup2
+      // 1f: bipush 48
+      // 21: lshl
+      // 22: bipush 48
+      // 24: lushr
+      // 25: l2i
+      // 26: istore 5
+      // 28: pop2
+      // 29: dup2
+      // 2a: ldc2_w 73215112958132
+      // 2d: lxor
+      // 2e: lstore 6
+      // 30: pop2
+      // 31: ldc2_w 1428357912632087541
+      // 34: lload 1
+      // 35: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3a: istore 8
+      // 3c: aload 0
+      // 3d: iload 8
+      // 3f: ifeq 65
+      // 42: lload 6
+      // 44: invokevirtual su/catlean/AbstractBlockAuraBase.G (J)Z
+      // 47: ifeq 83
+      // 4a: goto 57
+      // 4d: ldc2_w 1373660514035582365
+      // 50: lload 1
+      // 51: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 56: athrow
+      // 57: aload 0
+      // 58: goto 65
+      // 5b: ldc2_w 1373660514035582365
+      // 5e: lload 1
+      // 5f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 64: athrow
+      // 65: iload 3
+      // 66: iload 4
+      // 68: i2s
+      // 69: iload 5
+      // 6b: i2c
+      // 6c: invokespecial su/catlean/AbstractBlockAuraBase.U (ISC)Lsu/catlean/u_;
+      // 6f: getstatic su/catlean/u_.Instant Lsu/catlean/u_;
+      // 72: if_acmpne 83
+      // 75: bipush 1
+      // 76: goto 84
+      // 79: ldc2_w 1373660514035582365
+      // 7c: lload 1
+      // 7d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 82: athrow
+      // 83: bipush 0
+      // 84: ireturn
+
+=== private static final boolean I(List param0, ItemStack param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/AbstractBlockAuraBase.ab J
+      // 03: ldc2_w 126656002431210
+      // 06: lxor
+      // 07: lstore 2
+      // 08: ldc2_w -6858494662639394570
+      // 0b: lload 2
+      // 0c: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 11: aload 1
+      // 12: sipush 28821
+      // 15: ldc2_w 4680939217593978354
+      // 18: lload 2
+      // 19: lxor
+      // 1a: invokedynamic e (IJ)Ljava/lang/String; bsm=su/catlean/AbstractBlockAuraBase.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1f: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 22: istore 4
+      // 24: aload 1
+      // 25: invokevirtual net/minecraft/world/item/ItemStack.getItem ()Lnet/minecraft/world/item/Item;
+      // 28: instanceof net/minecraft/world/item/BlockItem
+      // 2b: iload 4
+      // 2d: ifeq 57
+      // 30: ifeq 70
+      // 33: goto 40
+      // 36: ldc2_w -6912171722784835938
+      // 39: lload 2
+      // 3a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3f: athrow
+      // 40: aload 0
+      // 41: aload 1
+      // 42: invokevirtual net/minecraft/world/item/ItemStack.getItem ()Lnet/minecraft/world/item/Item;
+      // 45: invokeinterface java/util/List.contains (Ljava/lang/Object;)Z 2
+      // 4a: goto 57
+      // 4d: ldc2_w -6912171722784835938
+      // 50: lload 2
+      // 51: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 56: athrow
+      // 57: iload 4
+      // 59: ifeq 6d
+      // 5c: ifne 70
+      // 5f: goto 6c
+      // 62: ldc2_w -6912171722784835938
+      // 65: lload 2
+      // 66: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/UnsupportedOperationException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6b: athrow
+      // 6c: bipush 1
+      // 6d: goto 71
+      // 70: bipush 0
+      // 71: ireturn
+

@@ -1,0 +1,1354 @@
+=== private final void Y(Render3DEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/StorageESP.j J
+      // 003: ldc2_w 57041716315053
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 25342551821689
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 60682339355177
+      // 014: lxor
+      // 015: lstore 6
+      // 017: dup2
+      // 018: ldc2_w 22790904979860
+      // 01b: lxor
+      // 01c: dup2
+      // 01d: bipush 48
+      // 01f: lushr
+      // 020: l2i
+      // 021: istore 8
+      // 023: dup2
+      // 024: bipush 16
+      // 026: lshl
+      // 027: bipush 48
+      // 029: lushr
+      // 02a: l2i
+      // 02b: istore 9
+      // 02d: dup2
+      // 02e: bipush 32
+      // 030: lshl
+      // 031: bipush 32
+      // 033: lushr
+      // 034: l2i
+      // 035: istore 10
+      // 037: pop2
+      // 038: dup2
+      // 039: ldc2_w 41852721087791
+      // 03c: lxor
+      // 03d: lstore 11
+      // 03f: dup2
+      // 040: ldc2_w 18561532639441
+      // 043: lxor
+      // 044: lstore 13
+      // 046: dup2
+      // 047: ldc2_w 2058880693864
+      // 04a: lxor
+      // 04b: lstore 15
+      // 04d: dup2
+      // 04e: ldc2_w 120261511769977
+      // 051: lxor
+      // 052: lstore 17
+      // 054: dup2
+      // 055: ldc2_w 37015688679256
+      // 058: lxor
+      // 059: dup2
+      // 05a: bipush 32
+      // 05c: lushr
+      // 05d: l2i
+      // 05e: istore 19
+      // 060: dup2
+      // 061: bipush 32
+      // 063: lshl
+      // 064: bipush 32
+      // 066: lushr
+      // 067: l2i
+      // 068: istore 20
+      // 06a: pop2
+      // 06b: dup2
+      // 06c: ldc2_w 105189603071100
+      // 06f: lxor
+      // 070: lstore 21
+      // 072: pop2
+      // 073: ldc2_w 2277689457201838236
+      // 076: lload 2
+      // 077: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 07c: getstatic su/catlean/ws.K Lsu/catlean/ws;
+      // 07f: invokevirtual su/catlean/ws.c ()Ljava/util/List;
+      // 082: invokeinterface java/util/List.iterator ()Ljava/util/Iterator; 1
+      // 087: astore 25
+      // 089: istore 24
+      // 08b: aload 25
+      // 08d: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 092: ifeq 344
+      // 095: aload 25
+      // 097: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 09c: checkcast net/minecraft/world/level/block/entity/BlockEntity
+      // 09f: astore 26
+      // 0a1: aload 0
+      // 0a2: aload 26
+      // 0a4: iload 8
+      // 0a6: i2s
+      // 0a7: iload 9
+      // 0a9: i2s
+      // 0aa: iload 10
+      // 0ac: invokespecial su/catlean/StorageESP.C (Lnet/minecraft/world/level/block/entity/BlockEntity;SSI)Ljava/awt/Color;
+      // 0af: astore 27
+      // 0b1: aload 27
+      // 0b3: getstatic java/awt/Color.white Ljava/awt/Color;
+      // 0b6: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 0b9: iload 24
+      // 0bb: ifne 35a
+      // 0be: iload 24
+      // 0c0: ifne 0e5
+      // 0c3: goto 0d0
+      // 0c6: ldc2_w 2299138586062982910
+      // 0c9: lload 2
+      // 0ca: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0cf: athrow
+      // 0d0: ifne 08b
+      // 0d3: goto 0e0
+      // 0d6: ldc2_w 2299138586062982910
+      // 0d9: lload 2
+      // 0da: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0df: athrow
+      // 0e0: aload 26
+      // 0e2: instanceof net/minecraft/world/level/block/entity/BrewingStandBlockEntity
+      // 0e5: iload 24
+      // 0e7: ifne 192
+      // 0ea: ifeq 17b
+      // 0ed: goto 0fa
+      // 0f0: ldc2_w 2299138586062982910
+      // 0f3: lload 2
+      // 0f4: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f9: athrow
+      // 0fa: new net/minecraft/world/phys/AABB
+      // 0fd: dup
+      // 0fe: aload 26
+      // 100: checkcast net/minecraft/world/level/block/entity/BrewingStandBlockEntity
+      // 103: invokevirtual net/minecraft/world/level/block/entity/BrewingStandBlockEntity.getBlockPos ()Lnet/minecraft/core/BlockPos;
+      // 106: invokespecial net/minecraft/world/phys/AABB.<init> (Lnet/minecraft/core/BlockPos;)V
+      // 109: astore 28
+      // 10b: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 10e: aload 28
+      // 110: ldc2_w 0.1
+      // 113: ldc2_w 0.9
+      // 116: ldc2_w 0.1
+      // 119: invokevirtual net/minecraft/world/phys/AABB.contract (DDD)Lnet/minecraft/world/phys/AABB;
+      // 11c: ldc2_w 0.05
+      // 11f: dconst_0
+      // 120: ldc2_w 0.05
+      // 123: invokevirtual net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+      // 126: dup
+      // 127: sipush 17119
+      // 12a: ldc2_w 8833240669889692647
+      // 12d: lload 2
+      // 12e: lxor
+      // 12f: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 134: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 137: lload 15
+      // 139: aload 27
+      // 13b: aconst_null
+      // 13c: bipush 4
+      // 13d: aconst_null
+      // 13e: invokestatic su/catlean/h3.S (Lsu/catlean/h3;Lnet/minecraft/world/phys/AABB;JLjava/awt/Color;Ljava/awt/Color;ILjava/lang/Object;)Z
+      // 141: pop
+      // 142: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 145: aload 28
+      // 147: ldc2_w 0.9
+      // 14a: ldc2_w 0.12
+      // 14d: ldc2_w 0.9
+      // 150: invokevirtual net/minecraft/world/phys/AABB.contract (DDD)Lnet/minecraft/world/phys/AABB;
+      // 153: ldc2_w 0.45
+      // 156: dconst_0
+      // 157: ldc2_w 0.45
+      // 15a: invokevirtual net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+      // 15d: dup
+      // 15e: sipush 15445
+      // 161: ldc2_w 1013921870293105952
+      // 164: lload 2
+      // 165: lxor
+      // 166: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 16b: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 16e: lload 15
+      // 170: aload 27
+      // 172: aconst_null
+      // 173: bipush 4
+      // 174: aconst_null
+      // 175: invokestatic su/catlean/h3.S (Lsu/catlean/h3;Lnet/minecraft/world/phys/AABB;JLjava/awt/Color;Ljava/awt/Color;ILjava/lang/Object;)Z
+      // 178: goto 28b
+      // 17b: aload 26
+      // 17d: iload 24
+      // 17f: ifne 24b
+      // 182: instanceof net/minecraft/world/level/block/entity/HopperBlockEntity
+      // 185: goto 192
+      // 188: ldc2_w 2299138586062982910
+      // 18b: lload 2
+      // 18c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 191: athrow
+      // 192: ifeq 249
+      // 195: new net/minecraft/world/phys/AABB
+      // 198: dup
+      // 199: aload 26
+      // 19b: checkcast net/minecraft/world/level/block/entity/HopperBlockEntity
+      // 19e: invokevirtual net/minecraft/world/level/block/entity/HopperBlockEntity.getBlockPos ()Lnet/minecraft/core/BlockPos;
+      // 1a1: invokespecial net/minecraft/world/phys/AABB.<init> (Lnet/minecraft/core/BlockPos;)V
+      // 1a4: astore 28
+      // 1a6: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 1a9: aload 28
+      // 1ab: dconst_0
+      // 1ac: ldc2_w 0.62
+      // 1af: dconst_0
+      // 1b0: invokevirtual net/minecraft/world/phys/AABB.contract (DDD)Lnet/minecraft/world/phys/AABB;
+      // 1b3: dconst_0
+      // 1b4: ldc2_w 0.62
+      // 1b7: dconst_0
+      // 1b8: invokevirtual net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+      // 1bb: dup
+      // 1bc: sipush 15445
+      // 1bf: ldc2_w 1013921870293105952
+      // 1c2: lload 2
+      // 1c3: lxor
+      // 1c4: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c9: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 1cc: lload 15
+      // 1ce: aload 27
+      // 1d0: aconst_null
+      // 1d1: bipush 4
+      // 1d2: aconst_null
+      // 1d3: invokestatic su/catlean/h3.S (Lsu/catlean/h3;Lnet/minecraft/world/phys/AABB;JLjava/awt/Color;Ljava/awt/Color;ILjava/lang/Object;)Z
+      // 1d6: pop
+      // 1d7: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 1da: aload 28
+      // 1dc: ldc2_w 0.5
+      // 1df: ldc2_w 0.63
+      // 1e2: ldc2_w 0.5
+      // 1e5: invokevirtual net/minecraft/world/phys/AABB.contract (DDD)Lnet/minecraft/world/phys/AABB;
+      // 1e8: ldc2_w 0.25
+      // 1eb: ldc2_w 0.25
+      // 1ee: ldc2_w 0.25
+      // 1f1: invokevirtual net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+      // 1f4: dup
+      // 1f5: sipush 15445
+      // 1f8: ldc2_w 1013921870293105952
+      // 1fb: lload 2
+      // 1fc: lxor
+      // 1fd: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 202: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 205: lload 15
+      // 207: aload 27
+      // 209: aconst_null
+      // 20a: bipush 4
+      // 20b: aconst_null
+      // 20c: invokestatic su/catlean/h3.S (Lsu/catlean/h3;Lnet/minecraft/world/phys/AABB;JLjava/awt/Color;Ljava/awt/Color;ILjava/lang/Object;)Z
+      // 20f: pop
+      // 210: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 213: aload 28
+      // 215: ldc2_w 0.76
+      // 218: ldc2_w 0.75
+      // 21b: ldc2_w 0.75
+      // 21e: invokevirtual net/minecraft/world/phys/AABB.contract (DDD)Lnet/minecraft/world/phys/AABB;
+      // 221: ldc2_w 0.38
+      // 224: dconst_0
+      // 225: ldc2_w 0.38
+      // 228: invokevirtual net/minecraft/world/phys/AABB.move (DDD)Lnet/minecraft/world/phys/AABB;
+      // 22b: dup
+      // 22c: sipush 15445
+      // 22f: ldc2_w 1013921870293105952
+      // 232: lload 2
+      // 233: lxor
+      // 234: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 239: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 23c: lload 15
+      // 23e: aload 27
+      // 240: aconst_null
+      // 241: bipush 4
+      // 242: aconst_null
+      // 243: invokestatic su/catlean/h3.S (Lsu/catlean/h3;Lnet/minecraft/world/phys/AABB;JLjava/awt/Color;Ljava/awt/Color;ILjava/lang/Object;)Z
+      // 246: goto 28b
+      // 249: aload 26
+      // 24b: invokevirtual net/minecraft/world/level/block/entity/BlockEntity.getBlockState ()Lnet/minecraft/world/level/block/state/BlockState;
+      // 24e: lload 4
+      // 250: invokestatic su/catlean/lz.M (J)Lnet/minecraft/client/multiplayer/ClientLevel;
+      // 253: checkcast net/minecraft/world/level/BlockGetter
+      // 256: aload 26
+      // 258: invokevirtual net/minecraft/world/level/block/entity/BlockEntity.getBlockPos ()Lnet/minecraft/core/BlockPos;
+      // 25b: invokevirtual net/minecraft/world/level/block/state/BlockState.getShape (Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;
+      // 25e: invokevirtual net/minecraft/world/phys/shapes/VoxelShape.bounds ()Lnet/minecraft/world/phys/AABB;
+      // 261: aload 26
+      // 263: invokevirtual net/minecraft/world/level/block/entity/BlockEntity.getBlockPos ()Lnet/minecraft/core/BlockPos;
+      // 266: invokevirtual net/minecraft/world/phys/AABB.move (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/AABB;
+      // 269: dup
+      // 26a: sipush 15445
+      // 26d: ldc2_w 1013921870293105952
+      // 270: lload 2
+      // 271: lxor
+      // 272: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 277: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 27a: astore 28
+      // 27c: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 27f: aload 28
+      // 281: lload 15
+      // 283: aload 27
+      // 285: aconst_null
+      // 286: bipush 4
+      // 287: aconst_null
+      // 288: invokestatic su/catlean/h3.S (Lsu/catlean/h3;Lnet/minecraft/world/phys/AABB;JLjava/awt/Color;Ljava/awt/Color;ILjava/lang/Object;)Z
+      // 28b: pop
+      // 28c: aload 0
+      // 28d: lload 21
+      // 28f: invokespecial su/catlean/StorageESP.T (J)Z
+      // 292: iload 24
+      // 294: ifne 092
+      // 297: ifeq 08b
+      // 29a: new net/minecraft/world/phys/Vec3
+      // 29d: dup
+      // 29e: dconst_0
+      // 29f: dconst_0
+      // 2a0: ldc2_w 75.0
+      // 2a3: invokespecial net/minecraft/world/phys/Vec3.<init> (DDD)V
+      // 2a6: lload 6
+      // 2a8: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 2ab: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 2ae: invokevirtual net/minecraft/client/renderer/GameRenderer.mainCamera ()Lnet/minecraft/client/Camera;
+      // 2b1: invokevirtual net/minecraft/client/Camera.xRot ()F
+      // 2b4: f2d
+      // 2b5: invokestatic java/lang/Math.toRadians (D)D
+      // 2b8: d2f
+      // 2b9: fneg
+      // 2ba: invokevirtual net/minecraft/world/phys/Vec3.xRot (F)Lnet/minecraft/world/phys/Vec3;
+      // 2bd: lload 6
+      // 2bf: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 2c2: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 2c5: invokevirtual net/minecraft/client/renderer/GameRenderer.mainCamera ()Lnet/minecraft/client/Camera;
+      // 2c8: invokevirtual net/minecraft/client/Camera.yRot ()F
+      // 2cb: f2d
+      // 2cc: invokestatic java/lang/Math.toRadians (D)D
+      // 2cf: d2f
+      // 2d0: fneg
+      // 2d1: invokevirtual net/minecraft/world/phys/Vec3.yRot (F)Lnet/minecraft/world/phys/Vec3;
+      // 2d4: lload 6
+      // 2d6: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 2d9: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 2dc: invokevirtual net/minecraft/client/renderer/GameRenderer.mainCamera ()Lnet/minecraft/client/Camera;
+      // 2df: invokevirtual net/minecraft/client/Camera.position ()Lnet/minecraft/world/phys/Vec3;
+      // 2e2: invokevirtual net/minecraft/world/phys/Vec3.add (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      // 2e5: dup
+      // 2e6: sipush 10830
+      // 2e9: ldc2_w 1340381809007946558
+      // 2ec: lload 2
+      // 2ed: lxor
+      // 2ee: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2f3: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 2f6: astore 28
+      // 2f8: lload 17
+      // 2fa: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 2fd: aload 28
+      // 2ff: aload 26
+      // 301: invokevirtual net/minecraft/world/level/block/entity/BlockEntity.getBlockPos ()Lnet/minecraft/core/BlockPos;
+      // 304: dup
+      // 305: sipush 12018
+      // 308: ldc2_w 5454941571641667551
+      // 30b: lload 2
+      // 30c: lxor
+      // 30d: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 312: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 315: astore 23
+      // 317: iload 19
+      // 319: aload 23
+      // 31b: iload 20
+      // 31d: invokestatic su/catlean/n0.V (ILnet/minecraft/core/BlockPos;I)Lnet/minecraft/world/phys/Vec3;
+      // 320: getstatic su/catlean/sf.q Lsu/catlean/sf;
+      // 323: lload 11
+      // 325: aload 27
+      // 327: fconst_1
+      // 328: invokevirtual su/catlean/sf.x (JLjava/awt/Color;F)Ljava/awt/Color;
+      // 32b: aconst_null
+      // 32c: bipush 1
+      // 32d: sipush 29718
+      // 330: ldc2_w 6511862902215638055
+      // 333: lload 2
+      // 334: lxor
+      // 335: invokedynamic m (IJ)I bsm=su/catlean/StorageESP.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 33a: aconst_null
+      // 33b: invokestatic su/catlean/h3.n (JLsu/catlean/h3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Ljava/awt/Color;Ljava/awt/Color;ZILjava/lang/Object;)Z
+      // 33e: pop
+      // 33f: iload 24
+      // 341: ifeq 08b
+      // 344: lload 4
+      // 346: invokestatic su/catlean/lz.M (J)Lnet/minecraft/client/multiplayer/ClientLevel;
+      // 349: invokevirtual net/minecraft/client/multiplayer/ClientLevel.entitiesForRendering ()Ljava/lang/Iterable;
+      // 34c: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 351: astore 25
+      // 353: aload 25
+      // 355: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 35a: ifeq 475
+      // 35d: aload 25
+      // 35f: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 364: dup
+      // 365: sipush 16570
+      // 368: ldc2_w 5290560830109942256
+      // 36b: lload 2
+      // 36c: lxor
+      // 36d: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 372: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 375: checkcast net/minecraft/world/entity/Entity
+      // 378: astore 26
+      // 37a: aload 0
+      // 37b: lload 13
+      // 37d: aload 26
+      // 37f: invokespecial su/catlean/StorageESP.A (JLnet/minecraft/world/entity/Entity;)Ljava/awt/Color;
+      // 382: astore 27
+      // 384: aload 27
+      // 386: getstatic java/awt/Color.white Ljava/awt/Color;
+      // 389: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 38c: iload 24
+      // 38e: ifne 3cb
+      // 391: ifne 353
+      // 394: goto 3a1
+      // 397: ldc2_w 2299138586062982910
+      // 39a: lload 2
+      // 39b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3a0: athrow
+      // 3a1: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 3a4: aload 26
+      // 3a6: invokevirtual net/minecraft/world/entity/Entity.getBoundingBox ()Lnet/minecraft/world/phys/AABB;
+      // 3a9: dup
+      // 3aa: sipush 25521
+      // 3ad: ldc2_w 2928040705923130053
+      // 3b0: lload 2
+      // 3b1: lxor
+      // 3b2: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3b7: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 3ba: lload 15
+      // 3bc: aload 27
+      // 3be: aconst_null
+      // 3bf: bipush 4
+      // 3c0: aconst_null
+      // 3c1: invokestatic su/catlean/h3.S (Lsu/catlean/h3;Lnet/minecraft/world/phys/AABB;JLjava/awt/Color;Ljava/awt/Color;ILjava/lang/Object;)Z
+      // 3c4: pop
+      // 3c5: aload 0
+      // 3c6: lload 21
+      // 3c8: invokespecial su/catlean/StorageESP.T (J)Z
+      // 3cb: iload 24
+      // 3cd: ifne 35a
+      // 3d0: ifeq 353
+      // 3d3: new net/minecraft/world/phys/Vec3
+      // 3d6: dup
+      // 3d7: dconst_0
+      // 3d8: dconst_0
+      // 3d9: ldc2_w 75.0
+      // 3dc: invokespecial net/minecraft/world/phys/Vec3.<init> (DDD)V
+      // 3df: lload 6
+      // 3e1: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 3e4: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 3e7: invokevirtual net/minecraft/client/renderer/GameRenderer.mainCamera ()Lnet/minecraft/client/Camera;
+      // 3ea: invokevirtual net/minecraft/client/Camera.xRot ()F
+      // 3ed: f2d
+      // 3ee: invokestatic java/lang/Math.toRadians (D)D
+      // 3f1: d2f
+      // 3f2: fneg
+      // 3f3: invokevirtual net/minecraft/world/phys/Vec3.xRot (F)Lnet/minecraft/world/phys/Vec3;
+      // 3f6: lload 6
+      // 3f8: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 3fb: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 3fe: invokevirtual net/minecraft/client/renderer/GameRenderer.mainCamera ()Lnet/minecraft/client/Camera;
+      // 401: invokevirtual net/minecraft/client/Camera.yRot ()F
+      // 404: f2d
+      // 405: invokestatic java/lang/Math.toRadians (D)D
+      // 408: d2f
+      // 409: fneg
+      // 40a: invokevirtual net/minecraft/world/phys/Vec3.yRot (F)Lnet/minecraft/world/phys/Vec3;
+      // 40d: lload 6
+      // 40f: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 412: getfield net/minecraft/client/Minecraft.gameRenderer Lnet/minecraft/client/renderer/GameRenderer;
+      // 415: invokevirtual net/minecraft/client/renderer/GameRenderer.mainCamera ()Lnet/minecraft/client/Camera;
+      // 418: invokevirtual net/minecraft/client/Camera.position ()Lnet/minecraft/world/phys/Vec3;
+      // 41b: invokevirtual net/minecraft/world/phys/Vec3.add (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+      // 41e: dup
+      // 41f: sipush 16949
+      // 422: ldc2_w 6018863807076696933
+      // 425: lload 2
+      // 426: lxor
+      // 427: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 42c: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 42f: astore 28
+      // 431: lload 17
+      // 433: getstatic su/catlean/h3.M Lsu/catlean/h3;
+      // 436: aload 28
+      // 438: aload 26
+      // 43a: invokevirtual net/minecraft/world/entity/Entity.getBoundingBox ()Lnet/minecraft/world/phys/AABB;
+      // 43d: invokevirtual net/minecraft/world/phys/AABB.getCenter ()Lnet/minecraft/world/phys/Vec3;
+      // 440: dup
+      // 441: sipush 31600
+      // 444: ldc2_w 3876814483938818636
+      // 447: lload 2
+      // 448: lxor
+      // 449: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 44e: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 451: getstatic su/catlean/sf.q Lsu/catlean/sf;
+      // 454: lload 11
+      // 456: aload 27
+      // 458: fconst_1
+      // 459: invokevirtual su/catlean/sf.x (JLjava/awt/Color;F)Ljava/awt/Color;
+      // 45c: aconst_null
+      // 45d: bipush 1
+      // 45e: sipush 29370
+      // 461: ldc2_w 5412650298836613811
+      // 464: lload 2
+      // 465: lxor
+      // 466: invokedynamic m (IJ)I bsm=su/catlean/StorageESP.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 46b: aconst_null
+      // 46c: invokestatic su/catlean/h3.n (JLsu/catlean/h3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Ljava/awt/Color;Ljava/awt/Color;ZILjava/lang/Object;)Z
+      // 46f: pop
+      // 470: iload 24
+      // 472: ifeq 353
+      // 475: return
+
+=== private final Color C(BlockEntity param1, short param2, short param3, int param4) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: iload 2
+      // 001: i2l
+      // 002: bipush 48
+      // 004: lshl
+      // 005: iload 3
+      // 006: i2l
+      // 007: bipush 48
+      // 009: lshl
+      // 00a: bipush 16
+      // 00c: lushr
+      // 00d: lor
+      // 00e: iload 4
+      // 010: i2l
+      // 011: bipush 32
+      // 013: lshl
+      // 014: bipush 32
+      // 016: lushr
+      // 017: lor
+      // 018: getstatic su/catlean/StorageESP.j J
+      // 01b: lxor
+      // 01c: lstore 5
+      // 01e: lload 5
+      // 020: dup2
+      // 021: ldc2_w 81157206448118
+      // 024: lxor
+      // 025: lstore 7
+      // 027: dup2
+      // 028: ldc2_w 38250011116319
+      // 02b: lxor
+      // 02c: lstore 9
+      // 02e: dup2
+      // 02f: ldc2_w 60930920316232
+      // 032: lxor
+      // 033: lstore 11
+      // 035: dup2
+      // 036: ldc2_w 128240045075933
+      // 039: lxor
+      // 03a: lstore 13
+      // 03c: dup2
+      // 03d: ldc2_w 70422245673297
+      // 040: lxor
+      // 041: dup2
+      // 042: bipush 56
+      // 044: lushr
+      // 045: l2i
+      // 046: istore 15
+      // 048: dup2
+      // 049: bipush 8
+      // 04b: lshl
+      // 04c: bipush 8
+      // 04e: lushr
+      // 04f: lstore 16
+      // 051: pop2
+      // 052: dup2
+      // 053: ldc2_w 27571358955917
+      // 056: lxor
+      // 057: dup2
+      // 058: bipush 32
+      // 05a: lushr
+      // 05b: l2i
+      // 05c: istore 18
+      // 05e: dup2
+      // 05f: bipush 32
+      // 061: lshl
+      // 062: bipush 32
+      // 064: lushr
+      // 065: l2i
+      // 066: istore 19
+      // 068: pop2
+      // 069: dup2
+      // 06a: ldc2_w 107467466899316
+      // 06d: lxor
+      // 06e: lstore 20
+      // 070: dup2
+      // 071: ldc2_w 123575453394813
+      // 074: lxor
+      // 075: lstore 22
+      // 077: dup2
+      // 078: ldc2_w 17123573006296
+      // 07b: lxor
+      // 07c: lstore 24
+      // 07e: dup2
+      // 07f: ldc2_w 9250533062575
+      // 082: lxor
+      // 083: lstore 26
+      // 085: dup2
+      // 086: ldc2_w 138737462215933
+      // 089: lxor
+      // 08a: lstore 28
+      // 08c: dup2
+      // 08d: ldc2_w 69208686272048
+      // 090: lxor
+      // 091: lstore 30
+      // 093: dup2
+      // 094: ldc2_w 57022101334275
+      // 097: lxor
+      // 098: dup2
+      // 099: bipush 32
+      // 09b: lushr
+      // 09c: l2i
+      // 09d: istore 32
+      // 09f: dup2
+      // 0a0: bipush 32
+      // 0a2: lshl
+      // 0a3: bipush 48
+      // 0a5: lushr
+      // 0a6: l2i
+      // 0a7: istore 33
+      // 0a9: dup2
+      // 0aa: bipush 48
+      // 0ac: lshl
+      // 0ad: bipush 48
+      // 0af: lushr
+      // 0b0: l2i
+      // 0b1: istore 34
+      // 0b3: pop2
+      // 0b4: dup2
+      // 0b5: ldc2_w 134857041727959
+      // 0b8: lxor
+      // 0b9: lstore 35
+      // 0bb: dup2
+      // 0bc: ldc2_w 56122843900876
+      // 0bf: lxor
+      // 0c0: dup2
+      // 0c1: bipush 32
+      // 0c3: lushr
+      // 0c4: l2i
+      // 0c5: istore 37
+      // 0c7: dup2
+      // 0c8: bipush 32
+      // 0ca: lshl
+      // 0cb: bipush 48
+      // 0cd: lushr
+      // 0ce: l2i
+      // 0cf: istore 38
+      // 0d1: dup2
+      // 0d2: bipush 48
+      // 0d4: lshl
+      // 0d5: bipush 48
+      // 0d7: lushr
+      // 0d8: l2i
+      // 0d9: istore 39
+      // 0db: pop2
+      // 0dc: dup2
+      // 0dd: ldc2_w 53659363440458
+      // 0e0: lxor
+      // 0e1: lstore 40
+      // 0e3: dup2
+      // 0e4: ldc2_w 60223797477971
+      // 0e7: lxor
+      // 0e8: lstore 42
+      // 0ea: dup2
+      // 0eb: ldc2_w 900164402253
+      // 0ee: lxor
+      // 0ef: dup2
+      // 0f0: bipush 32
+      // 0f2: lushr
+      // 0f3: l2i
+      // 0f4: istore 44
+      // 0f6: dup2
+      // 0f7: bipush 32
+      // 0f9: lshl
+      // 0fa: bipush 56
+      // 0fc: lushr
+      // 0fd: l2i
+      // 0fe: istore 45
+      // 100: dup2
+      // 101: bipush 40
+      // 103: lshl
+      // 104: bipush 40
+      // 106: lushr
+      // 107: l2i
+      // 108: istore 46
+      // 10a: pop2
+      // 10b: pop2
+      // 10c: ldc2_w -6654081303192976224
+      // 10f: lload 5
+      // 111: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 116: istore 47
+      // 118: aload 1
+      // 119: instanceof net/minecraft/world/level/block/entity/TrappedChestBlockEntity
+      // 11c: iload 47
+      // 11e: ifne 190
+      // 121: ifeq 18c
+      // 124: goto 132
+      // 127: ldc2_w -6641647894550400318
+      // 12a: lload 5
+      // 12c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 131: athrow
+      // 132: aload 0
+      // 133: iload 47
+      // 135: ifne 16e
+      // 138: goto 146
+      // 13b: ldc2_w -6641647894550400318
+      // 13e: lload 5
+      // 140: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 145: athrow
+      // 146: iload 15
+      // 148: i2b
+      // 149: lload 16
+      // 14b: invokespecial su/catlean/StorageESP.Y (BJ)Z
+      // 14e: ifeq 176
+      // 151: goto 15f
+      // 154: ldc2_w -6641647894550400318
+      // 157: lload 5
+      // 159: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 15e: athrow
+      // 15f: aload 0
+      // 160: goto 16e
+      // 163: ldc2_w -6641647894550400318
+      // 166: lload 5
+      // 168: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 16d: athrow
+      // 16e: lload 28
+      // 170: invokespecial su/catlean/StorageESP.SW (J)Ljava/awt/Color;
+      // 173: goto 18b
+      // 176: getstatic java/awt/Color.WHITE Ljava/awt/Color;
+      // 179: dup
+      // 17a: sipush 10320
+      // 17d: ldc2_w 3790232317643052387
+      // 180: lload 5
+      // 182: lxor
+      // 183: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 188: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 18b: areturn
+      // 18c: aload 1
+      // 18d: instanceof net/minecraft/world/level/block/entity/ChestBlockEntity
+      // 190: iload 47
+      // 192: ifne 1f2
+      // 195: ifeq 1ee
+      // 198: goto 1a6
+      // 19b: ldc2_w -6641647894550400318
+      // 19e: lload 5
+      // 1a0: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a5: athrow
+      // 1a6: aload 0
+      // 1a7: iload 44
+      // 1a9: iload 45
+      // 1ab: i2b
+      // 1ac: iload 46
+      // 1ae: invokespecial su/catlean/StorageESP.w (IBI)Z
+      // 1b1: iload 47
+      // 1b3: iload 4
+      // 1b5: ifle 1f4
+      // 1b8: ifne 1f2
+      // 1bb: goto 1c9
+      // 1be: ldc2_w -6641647894550400318
+      // 1c1: lload 5
+      // 1c3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c8: athrow
+      // 1c9: ifeq 1ee
+      // 1cc: goto 1da
+      // 1cf: ldc2_w -6641647894550400318
+      // 1d2: lload 5
+      // 1d4: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1d9: athrow
+      // 1da: aload 0
+      // 1db: iload 18
+      // 1dd: iload 19
+      // 1df: invokespecial su/catlean/StorageESP.y (II)Ljava/awt/Color;
+      // 1e2: areturn
+      // 1e3: ldc2_w -6641647894550400318
+      // 1e6: lload 5
+      // 1e8: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1ed: athrow
+      // 1ee: aload 1
+      // 1ef: instanceof net/minecraft/world/level/block/entity/EnderChestBlockEntity
+      // 1f2: iload 47
+      // 1f4: ifne 24c
+      // 1f7: ifeq 248
+      // 1fa: goto 208
+      // 1fd: ldc2_w -6641647894550400318
+      // 200: lload 5
+      // 202: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 207: athrow
+      // 208: aload 0
+      // 209: lload 30
+      // 20b: invokespecial su/catlean/StorageESP.q (J)Z
+      // 20e: iload 47
+      // 210: iload 2
+      // 211: iflt 24e
+      // 214: ifne 24c
+      // 217: goto 225
+      // 21a: ldc2_w -6641647894550400318
+      // 21d: lload 5
+      // 21f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 224: athrow
+      // 225: ifeq 248
+      // 228: goto 236
+      // 22b: ldc2_w -6641647894550400318
+      // 22e: lload 5
+      // 230: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 235: athrow
+      // 236: aload 0
+      // 237: lload 42
+      // 239: invokespecial su/catlean/StorageESP.d (J)Ljava/awt/Color;
+      // 23c: areturn
+      // 23d: ldc2_w -6641647894550400318
+      // 240: lload 5
+      // 242: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 247: athrow
+      // 248: aload 1
+      // 249: instanceof net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity
+      // 24c: iload 47
+      // 24e: ifne 2a6
+      // 251: ifeq 2a2
+      // 254: goto 262
+      // 257: ldc2_w -6641647894550400318
+      // 25a: lload 5
+      // 25c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 261: athrow
+      // 262: aload 0
+      // 263: lload 20
+      // 265: invokespecial su/catlean/StorageESP.X (J)Z
+      // 268: iload 47
+      // 26a: iload 3
+      // 26b: ifle 2a8
+      // 26e: ifne 2a6
+      // 271: goto 27f
+      // 274: ldc2_w -6641647894550400318
+      // 277: lload 5
+      // 279: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 27e: athrow
+      // 27f: ifeq 2a2
+      // 282: goto 290
+      // 285: ldc2_w -6641647894550400318
+      // 288: lload 5
+      // 28a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 28f: athrow
+      // 290: aload 0
+      // 291: lload 7
+      // 293: invokespecial su/catlean/StorageESP.k (J)Ljava/awt/Color;
+      // 296: areturn
+      // 297: ldc2_w -6641647894550400318
+      // 29a: lload 5
+      // 29c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2a1: athrow
+      // 2a2: aload 1
+      // 2a3: instanceof net/minecraft/world/level/block/entity/DispenserBlockEntity
+      // 2a6: iload 47
+      // 2a8: ifne 300
+      // 2ab: ifeq 2fc
+      // 2ae: goto 2bc
+      // 2b1: ldc2_w -6641647894550400318
+      // 2b4: lload 5
+      // 2b6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2bb: athrow
+      // 2bc: aload 0
+      // 2bd: lload 22
+      // 2bf: invokespecial su/catlean/StorageESP.v (J)Z
+      // 2c2: iload 47
+      // 2c4: iload 2
+      // 2c5: iflt 302
+      // 2c8: ifne 300
+      // 2cb: goto 2d9
+      // 2ce: ldc2_w -6641647894550400318
+      // 2d1: lload 5
+      // 2d3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2d8: athrow
+      // 2d9: ifeq 2fc
+      // 2dc: goto 2ea
+      // 2df: ldc2_w -6641647894550400318
+      // 2e2: lload 5
+      // 2e4: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2e9: athrow
+      // 2ea: aload 0
+      // 2eb: lload 24
+      // 2ed: invokespecial su/catlean/StorageESP.n (J)Ljava/awt/Color;
+      // 2f0: areturn
+      // 2f1: ldc2_w -6641647894550400318
+      // 2f4: lload 5
+      // 2f6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2fb: athrow
+      // 2fc: aload 1
+      // 2fd: instanceof net/minecraft/world/level/block/entity/HopperBlockEntity
+      // 300: iload 47
+      // 302: ifne 35b
+      // 305: ifeq 357
+      // 308: goto 316
+      // 30b: ldc2_w -6641647894550400318
+      // 30e: lload 5
+      // 310: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 315: athrow
+      // 316: aload 0
+      // 317: lload 11
+      // 319: invokespecial su/catlean/StorageESP.h (J)Z
+      // 31c: iload 47
+      // 31e: iload 4
+      // 320: ifle 35d
+      // 323: ifne 35b
+      // 326: goto 334
+      // 329: ldc2_w -6641647894550400318
+      // 32c: lload 5
+      // 32e: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 333: athrow
+      // 334: ifeq 357
+      // 337: goto 345
+      // 33a: ldc2_w -6641647894550400318
+      // 33d: lload 5
+      // 33f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 344: athrow
+      // 345: aload 0
+      // 346: lload 40
+      // 348: invokespecial su/catlean/StorageESP.s (J)Ljava/awt/Color;
+      // 34b: areturn
+      // 34c: ldc2_w -6641647894550400318
+      // 34f: lload 5
+      // 351: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 356: athrow
+      // 357: aload 1
+      // 358: instanceof net/minecraft/world/level/block/entity/ShulkerBoxBlockEntity
+      // 35b: iload 47
+      // 35d: ifne 3b6
+      // 360: ifeq 3b2
+      // 363: goto 371
+      // 366: ldc2_w -6641647894550400318
+      // 369: lload 5
+      // 36b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 370: athrow
+      // 371: aload 0
+      // 372: lload 9
+      // 374: invokespecial su/catlean/StorageESP.i (J)Z
+      // 377: iload 47
+      // 379: iload 4
+      // 37b: ifle 3b8
+      // 37e: ifne 3b6
+      // 381: goto 38f
+      // 384: ldc2_w -6641647894550400318
+      // 387: lload 5
+      // 389: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 38e: athrow
+      // 38f: ifeq 3b2
+      // 392: goto 3a0
+      // 395: ldc2_w -6641647894550400318
+      // 398: lload 5
+      // 39a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39f: athrow
+      // 3a0: aload 0
+      // 3a1: lload 35
+      // 3a3: invokespecial su/catlean/StorageESP.O (J)Ljava/awt/Color;
+      // 3a6: areturn
+      // 3a7: ldc2_w -6641647894550400318
+      // 3aa: lload 5
+      // 3ac: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3b1: athrow
+      // 3b2: aload 1
+      // 3b3: instanceof net/minecraft/world/level/block/entity/BrewingStandBlockEntity
+      // 3b6: iload 47
+      // 3b8: ifne 417
+      // 3bb: ifeq 413
+      // 3be: goto 3cc
+      // 3c1: ldc2_w -6641647894550400318
+      // 3c4: lload 5
+      // 3c6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3cb: athrow
+      // 3cc: aload 0
+      // 3cd: iload 32
+      // 3cf: iload 33
+      // 3d1: i2c
+      // 3d2: iload 34
+      // 3d4: i2c
+      // 3d5: invokespecial su/catlean/StorageESP.C (ICC)Z
+      // 3d8: iload 47
+      // 3da: iload 4
+      // 3dc: iflt 419
+      // 3df: ifne 417
+      // 3e2: goto 3f0
+      // 3e5: ldc2_w -6641647894550400318
+      // 3e8: lload 5
+      // 3ea: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3ef: athrow
+      // 3f0: ifeq 413
+      // 3f3: goto 401
+      // 3f6: ldc2_w -6641647894550400318
+      // 3f9: lload 5
+      // 3fb: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 400: athrow
+      // 401: aload 0
+      // 402: lload 13
+      // 404: invokespecial su/catlean/StorageESP.Q (J)Ljava/awt/Color;
+      // 407: areturn
+      // 408: ldc2_w -6641647894550400318
+      // 40b: lload 5
+      // 40d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 412: athrow
+      // 413: aload 1
+      // 414: instanceof net/minecraft/world/level/block/entity/BarrelBlockEntity
+      // 417: iload 47
+      // 419: ifne 459
+      // 41c: ifeq 463
+      // 41f: goto 42d
+      // 422: ldc2_w -6641647894550400318
+      // 425: lload 5
+      // 427: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 42c: athrow
+      // 42d: aload 0
+      // 42e: iload 47
+      // 430: ifne 45d
+      // 433: goto 441
+      // 436: ldc2_w -6641647894550400318
+      // 439: lload 5
+      // 43b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 440: athrow
+      // 441: iload 37
+      // 443: iload 38
+      // 445: i2s
+      // 446: iload 39
+      // 448: invokespecial su/catlean/StorageESP.N (ISI)Z
+      // 44b: goto 459
+      // 44e: ldc2_w -6641647894550400318
+      // 451: lload 5
+      // 453: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 458: athrow
+      // 459: ifeq 463
+      // 45c: aload 0
+      // 45d: lload 26
+      // 45f: invokespecial su/catlean/StorageESP.x (J)Ljava/awt/Color;
+      // 462: areturn
+      // 463: getstatic java/awt/Color.WHITE Ljava/awt/Color;
+      // 466: dup
+      // 467: sipush 12979
+      // 46a: ldc2_w 7489825928575012819
+      // 46d: lload 5
+      // 46f: lxor
+      // 470: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 475: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 478: areturn
+
+=== private final Color A(long param1, Entity param3) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 000: getstatic su/catlean/StorageESP.j J
+      // 003: lload 1
+      // 004: lxor
+      // 005: lstore 1
+      // 006: lload 1
+      // 007: dup2
+      // 008: ldc2_w 90427466314279
+      // 00b: lxor
+      // 00c: dup2
+      // 00d: bipush 32
+      // 00f: lushr
+      // 010: l2i
+      // 011: istore 4
+      // 013: dup2
+      // 014: bipush 32
+      // 016: lshl
+      // 017: bipush 48
+      // 019: lushr
+      // 01a: l2i
+      // 01b: istore 5
+      // 01d: dup2
+      // 01e: bipush 48
+      // 020: lshl
+      // 021: bipush 48
+      // 023: lushr
+      // 024: l2i
+      // 025: istore 6
+      // 027: pop2
+      // 028: dup2
+      // 029: ldc2_w 2519776853337
+      // 02c: lxor
+      // 02d: lstore 7
+      // 02f: dup2
+      // 030: ldc2_w 79044937100527
+      // 033: lxor
+      // 034: dup2
+      // 035: bipush 8
+      // 037: lushr
+      // 038: lstore 9
+      // 03a: dup2
+      // 03b: bipush 56
+      // 03d: lshl
+      // 03e: bipush 56
+      // 040: lushr
+      // 041: l2i
+      // 042: istore 11
+      // 044: pop2
+      // 045: dup2
+      // 046: ldc2_w 129021430560410
+      // 049: lxor
+      // 04a: lstore 12
+      // 04c: dup2
+      // 04d: ldc2_w 103489137692890
+      // 050: lxor
+      // 051: lstore 14
+      // 053: dup2
+      // 054: ldc2_w 92915440683353
+      // 057: lxor
+      // 058: lstore 16
+      // 05a: dup2
+      // 05b: ldc2_w 121078488907861
+      // 05e: lxor
+      // 05f: lstore 18
+      // 061: dup2
+      // 062: ldc2_w 67827368493313
+      // 065: lxor
+      // 066: dup2
+      // 067: bipush 32
+      // 069: lushr
+      // 06a: l2i
+      // 06b: istore 20
+      // 06d: dup2
+      // 06e: bipush 32
+      // 070: lshl
+      // 071: bipush 48
+      // 073: lushr
+      // 074: l2i
+      // 075: istore 21
+      // 077: dup2
+      // 078: bipush 48
+      // 07a: lshl
+      // 07b: bipush 48
+      // 07d: lushr
+      // 07e: l2i
+      // 07f: istore 22
+      // 081: pop2
+      // 082: dup2
+      // 083: ldc2_w 129231525893223
+      // 086: lxor
+      // 087: dup2
+      // 088: bipush 48
+      // 08a: lushr
+      // 08b: l2i
+      // 08c: istore 23
+      // 08e: dup2
+      // 08f: bipush 16
+      // 091: lshl
+      // 092: bipush 32
+      // 094: lushr
+      // 095: l2i
+      // 096: istore 24
+      // 098: dup2
+      // 099: bipush 48
+      // 09b: lshl
+      // 09c: bipush 48
+      // 09e: lushr
+      // 09f: l2i
+      // 0a0: istore 25
+      // 0a2: pop2
+      // 0a3: pop2
+      // 0a4: ldc2_w 4246307643676025381
+      // 0a7: lload 1
+      // 0a8: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ad: istore 26
+      // 0af: aload 3
+      // 0b0: instanceof net/minecraft/world/entity/vehicle/minecart/MinecartChest
+      // 0b3: iload 26
+      // 0b5: ifeq 111
+      // 0b8: ifeq 10d
+      // 0bb: goto 0c8
+      // 0be: ldc2_w 4220194140444339079
+      // 0c1: lload 1
+      // 0c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c7: athrow
+      // 0c8: aload 0
+      // 0c9: iload 23
+      // 0cb: i2s
+      // 0cc: iload 24
+      // 0ce: iload 25
+      // 0d0: i2s
+      // 0d1: invokespecial su/catlean/StorageESP.V (SIS)Z
+      // 0d4: iload 26
+      // 0d6: lload 1
+      // 0d7: lconst_0
+      // 0d8: lcmp
+      // 0d9: iflt 113
+      // 0dc: ifeq 111
+      // 0df: goto 0ec
+      // 0e2: ldc2_w 4220194140444339079
+      // 0e5: lload 1
+      // 0e6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0eb: athrow
+      // 0ec: ifeq 10d
+      // 0ef: goto 0fc
+      // 0f2: ldc2_w 4220194140444339079
+      // 0f5: lload 1
+      // 0f6: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0fb: athrow
+      // 0fc: aload 0
+      // 0fd: lload 12
+      // 0ff: invokespecial su/catlean/StorageESP.c (J)Ljava/awt/Color;
+      // 102: areturn
+      // 103: ldc2_w 4220194140444339079
+      // 106: lload 1
+      // 107: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 10c: athrow
+      // 10d: aload 3
+      // 10e: instanceof net/minecraft/world/entity/vehicle/minecart/MinecartFurnace
+      // 111: iload 26
+      // 113: ifeq 171
+      // 116: ifeq 16d
+      // 119: goto 126
+      // 11c: ldc2_w 4220194140444339079
+      // 11f: lload 1
+      // 120: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 125: athrow
+      // 126: aload 0
+      // 127: iload 4
+      // 129: iload 5
+      // 12b: i2s
+      // 12c: iload 6
+      // 12e: invokespecial su/catlean/StorageESP.A (ISI)Z
+      // 131: iload 26
+      // 133: lload 1
+      // 134: lconst_0
+      // 135: lcmp
+      // 136: iflt 173
+      // 139: ifeq 171
+      // 13c: goto 149
+      // 13f: ldc2_w 4220194140444339079
+      // 142: lload 1
+      // 143: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 148: athrow
+      // 149: ifeq 16d
+      // 14c: goto 159
+      // 14f: ldc2_w 4220194140444339079
+      // 152: lload 1
+      // 153: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 158: athrow
+      // 159: aload 0
+      // 15a: lload 9
+      // 15c: iload 11
+      // 15e: i2b
+      // 15f: invokespecial su/catlean/StorageESP.H (JB)Ljava/awt/Color;
+      // 162: areturn
+      // 163: ldc2_w 4220194140444339079
+      // 166: lload 1
+      // 167: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 16c: athrow
+      // 16d: aload 3
+      // 16e: instanceof net/minecraft/world/entity/vehicle/minecart/MinecartHopper
+      // 171: iload 26
+      // 173: ifeq 1c9
+      // 176: ifeq 1c5
+      // 179: goto 186
+      // 17c: ldc2_w 4220194140444339079
+      // 17f: lload 1
+      // 180: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 185: athrow
+      // 186: aload 0
+      // 187: lload 7
+      // 189: invokespecial su/catlean/StorageESP.Su (J)Z
+      // 18c: iload 26
+      // 18e: lload 1
+      // 18f: lconst_0
+      // 190: lcmp
+      // 191: ifle 1cb
+      // 194: ifeq 1c9
+      // 197: goto 1a4
+      // 19a: ldc2_w 4220194140444339079
+      // 19d: lload 1
+      // 19e: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a3: athrow
+      // 1a4: ifeq 1c5
+      // 1a7: goto 1b4
+      // 1aa: ldc2_w 4220194140444339079
+      // 1ad: lload 1
+      // 1ae: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1b3: athrow
+      // 1b4: aload 0
+      // 1b5: lload 14
+      // 1b7: invokespecial su/catlean/StorageESP.b (J)Ljava/awt/Color;
+      // 1ba: areturn
+      // 1bb: ldc2_w 4220194140444339079
+      // 1be: lload 1
+      // 1bf: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c4: athrow
+      // 1c5: aload 3
+      // 1c6: instanceof net/minecraft/world/entity/decoration/ItemFrame
+      // 1c9: iload 26
+      // 1cb: lload 1
+      // 1cc: lconst_0
+      // 1cd: lcmp
+      // 1ce: ifle 205
+      // 1d1: ifeq 1fd
+      // 1d4: ifeq 24c
+      // 1d7: goto 1e4
+      // 1da: ldc2_w 4220194140444339079
+      // 1dd: lload 1
+      // 1de: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1e3: athrow
+      // 1e4: aload 0
+      // 1e5: iload 20
+      // 1e7: iload 21
+      // 1e9: i2s
+      // 1ea: iload 22
+      // 1ec: i2s
+      // 1ed: invokespecial su/catlean/StorageESP.m (ISS)Z
+      // 1f0: goto 1fd
+      // 1f3: ldc2_w 4220194140444339079
+      // 1f6: lload 1
+      // 1f7: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1fc: athrow
+      // 1fd: lload 1
+      // 1fe: lconst_0
+      // 1ff: lcmp
+      // 200: iflt 22f
+      // 203: iload 26
+      // 205: ifeq 22f
+      // 208: ifeq 24c
+      // 20b: goto 218
+      // 20e: ldc2_w 4220194140444339079
+      // 211: lload 1
+      // 212: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 217: athrow
+      // 218: aload 3
+      // 219: checkcast net/minecraft/world/entity/decoration/ItemFrame
+      // 21c: invokevirtual net/minecraft/world/entity/decoration/ItemFrame.getItem ()Lnet/minecraft/world/item/ItemStack;
+      // 21f: invokevirtual net/minecraft/world/item/ItemStack.isEmpty ()Z
+      // 222: goto 22f
+      // 225: ldc2_w 4220194140444339079
+      // 228: lload 1
+      // 229: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 22e: athrow
+      // 22f: ifeq 245
+      // 232: aload 0
+      // 233: lload 18
+      // 235: invokespecial su/catlean/StorageESP.a (J)Ljava/awt/Color;
+      // 238: goto 24b
+      // 23b: ldc2_w 4220194140444339079
+      // 23e: lload 1
+      // 23f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 244: athrow
+      // 245: aload 0
+      // 246: lload 16
+      // 248: invokespecial su/catlean/StorageESP.SP (J)Ljava/awt/Color;
+      // 24b: areturn
+      // 24c: getstatic java/awt/Color.WHITE Ljava/awt/Color;
+      // 24f: dup
+      // 250: sipush 12979
+      // 253: ldc2_w 7489821136570406550
+      // 256: lload 1
+      // 257: lxor
+      // 258: invokedynamic v (IJ)Ljava/lang/String; bsm=su/catlean/StorageESP.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 25d: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 260: areturn
+

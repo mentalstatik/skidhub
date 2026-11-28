@@ -1,0 +1,165 @@
+package su.catlean.model;
+
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import java.lang.invoke.CallSite;
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles.Lookup;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
+import java.lang.invoke.MutableCallSite;
+import java.util.HashMap;
+import java.util.Map;
+import javax.crypto.Cipher;
+import javax.crypto.SecretKey;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.DESKeySpec;
+import javax.crypto.spec.IvParameterSpec;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import su.catlean.net.i3;
+
+public final class il extends i3 {
+   @NotNull
+   public static final il j;
+   private static final long a = xf.a(-4921027794019808423L, -1974158593480012523L, MethodHandles.lookup().lookupClass()).a(232951955156162L);
+   private static final String[] f;
+   private static final String[] g;
+   private static final Map h = new HashMap(13);
+
+   private il(long var1) {
+      var1 = a ^ var1;
+      long i = var1 ^ 103085267257609L;
+      super(i, b<"r">(13333, 1809294750908926241L ^ var1));
+   }
+
+   @Override
+   public void P(@NotNull LiteralArgumentBuilder var1, long var2) {
+      Intrinsics.checkNotNullParameter(var1, b<"r">(23816, 2160006473295048782L ^ var2));
+      var1.executes(il::y);
+   }
+
+   private static final int y(CommandContext var0) {
+      return 1;
+   }
+
+   static {
+      long i1 = a ^ 1743857704288L;
+      long j1 = i1 ^ 126345074529991L;
+      Cipher cipher;
+      Cipher cipher1 = cipher = Cipher.getInstance("DES/CBC/PKCS5Padding");
+      SecretKeyFactory secretkeyfactory = SecretKeyFactory.getInstance("DES");
+      byte[] abyte1 = new byte[]{(byte)(i1 >>> 56), 0, 0, 0, 0, 0, 0, 0};
+
+      for (int i = 1; i < 8; i++) {
+         abyte1[i] = (byte)(i1 << i * 8 >>> 56);
+      }
+
+      cipher1.init(2, secretkeyfactory.generateSecret(new DESKeySpec(abyte1)), new IvParameterSpec(new byte[8]));
+      String[] astring = new String[2];
+      int k = 0;
+      String s = "*8k\u00d3Kf`\u0084u\u00b2y\u00b1\u00d2\u00bbe\u00a6\u00d5\u00fbA\u00afzVX'F\u00ee\u0081)\u00eeP\u0016\u009f\u0010#\u00feO\u0096?\u0089\u0000\u00bd\n\u00a5\u00a1\u00ebV\u00b2\u001e\u0097";
+      int l = "*8k\u00d3Kf`\u0084u\u00b2y\u00b1\u00d2\u00bbe\u00a6\u00d5\u00fbA\u00afzVX'F\u00ee\u0081)\u00eeP\u0016\u009f\u0010#\u00feO\u0096?\u0089\u0000\u00bd\n\u00a5\u00a1\u00ebV\u00b2\u001e\u0097"
+         .length();
+      char c0 = ' ';
+      int jx = -1;
+
+      while (true) {
+         byte[] abyte = cipher.doFinal(s.substring(++jx, jx + c0).getBytes("ISO-8859-1"));
+         String s1 = b(abyte).intern();
+         byte b0 = -1;
+         astring[k++] = s1;
+         if ((jx += c0) >= l) {
+            f = astring;
+            g = new String[2];
+            j = new il(j1);
+            return;
+         }
+
+         c0 = s.charAt(jx);
+      }
+   }
+
+   private static String b(byte[] var0) {
+      int i = 0;
+      int jx;
+      char[] achar = new char[jx = var0.length];
+
+      for (int k = 0; k < jx; k++) {
+         int l;
+         if ((l = 255 & var0[k]) < 192) {
+            achar[i++] = (char)l;
+         } else if (l < 224) {
+            char c0 = (char)((char)(l & 31) << 6);
+            byte b0 = var0[++k];
+            c0 = (char)(c0 | (char)(b0 & 63));
+            achar[i++] = c0;
+         } else if (k < jx - 2) {
+            char c1 = (char)((char)(l & 15) << '\f');
+            byte b1 = var0[++k];
+            c1 = (char)(c1 | (char)(b1 & 63) << 6);
+            b1 = var0[++k];
+            c1 = (char)(c1 | (char)(b1 & 63));
+            achar[i++] = c1;
+         }
+      }
+
+      return new String(achar, 0, i);
+   }
+
+   private static String b(int var0, long var1) {
+      int i = var0 ^ (int)(var1 & 32767L) ^ 30355;
+      if (g[i] == null) {
+         Object[] aobject;
+         try {
+            Long olong = Thread.currentThread().threadId();
+            aobject = (Object[])h.get(olong);
+            if (aobject == null) {
+               aobject = new Object[]{Cipher.getInstance("DES/CBC/PKCS5Padding"), SecretKeyFactory.getInstance("DES"), new IvParameterSpec(new byte[8])};
+               h.put(olong, aobject);
+            }
+         } catch (Exception exception) {
+            throw new RuntimeException("su/catlean/il", exception);
+         }
+
+         byte[] abyte = new byte[8];
+         abyte[0] = (byte)(var1 >>> 56);
+
+         for (int jx = 1; jx < 8; jx++) {
+            abyte[jx] = (byte)(var1 << jx * 8 >>> 56);
+         }
+
+         DESKeySpec deskeyspec = new DESKeySpec(abyte);
+         SecretKey secretkey = ((SecretKeyFactory)aobject[1]).generateSecret(deskeyspec);
+         ((Cipher)aobject[0]).init(2, secretkey, (IvParameterSpec)aobject[2]);
+         byte[] abyte1 = f[i].getBytes("ISO-8859-1");
+         g[i] = b(((Cipher)aobject[0]).doFinal(abyte1));
+      }
+
+      return g[i];
+   }
+
+   private static Object b(Lookup var0, MutableCallSite var1, String var2, Object[] var3) {
+      int i = (Integer)var3[0];
+      long jx = (Long)var3[1];
+      String s = b(i, jx);
+      MethodHandle methodhandle = MethodHandles.constant(String.class, s);
+      var1.setTarget(MethodHandles.dropArguments(methodhandle, 0, int.class, long.class));
+      return s;
+   }
+
+   private static CallSite b(Lookup var0, String var1, MethodType var2) {
+      MutableCallSite mutablecallsite = new MutableCallSite(var2);
+
+      try {
+         mutablecallsite.setTarget(
+            MethodHandles.explicitCastArguments(
+               MethodHandles.insertArguments("b".asCollector(Object[].class, var2.parameterCount()), 0, var0, mutablecallsite, var1), var2
+            )
+         );
+         return mutablecallsite;
+      } catch (Exception exception) {
+         throw new RuntimeException("su/catlean/il" + " : " + var1 + " : " + var2.toString(), exception);
+      }
+   }
+}

@@ -1,0 +1,3250 @@
+=== public void D(int param1, int param2) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: iload 1
+      // 01: i2l
+      // 02: bipush 32
+      // 04: lshl
+      // 05: iload 2
+      // 06: i2l
+      // 07: bipush 32
+      // 09: lshl
+      // 0a: bipush 32
+      // 0c: lushr
+      // 0d: lor
+      // 0e: lstore 3
+      // 0f: lload 3
+      // 10: dup2
+      // 11: ldc2_w 21248187841041
+      // 14: lxor
+      // 15: lstore 5
+      // 17: dup2
+      // 18: ldc2_w 55376193214489
+      // 1b: lxor
+      // 1c: lstore 7
+      // 1e: dup2
+      // 1f: ldc2_w 97476159491775
+      // 22: lxor
+      // 23: lstore 9
+      // 25: dup2
+      // 26: ldc2_w 81896301997541
+      // 29: lxor
+      // 2a: lstore 11
+      // 2c: pop2
+      // 2d: ldc2_w 3436949911179402240
+      // 30: lload 3
+      // 31: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 36: astore 13
+      // 38: aload 13
+      // 3a: ifnull 84
+      // 3d: lload 5
+      // 3f: iload 1
+      // 40: iflt 6a
+      // 43: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 46: getfield net/minecraft/client/Minecraft.level Lnet/minecraft/client/multiplayer/ClientLevel;
+      // 49: ifnonnull 64
+      // 4c: goto 59
+      // 4f: ldc2_w 3399092621991964032
+      // 52: lload 3
+      // 53: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 58: athrow
+      // 59: return
+      // 5a: ldc2_w 3399092621991964032
+      // 5d: lload 3
+      // 5e: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 63: athrow
+      // 64: fconst_0
+      // 65: putstatic su/catlean/ElytraAutoSwap.S F
+      // 68: lload 7
+      // 6a: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 6d: invokevirtual net/minecraft/client/player/LocalPlayer.getY ()D
+      // 70: d2f
+      // 71: putstatic su/catlean/ElytraAutoSwap.PR F
+      // 74: aload 0
+      // 75: lload 9
+      // 77: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 7a: invokevirtual su/catlean/fy.y ()Lsu/catlean/qf;
+      // 7d: lload 11
+      // 7f: invokeinterface su/catlean/qf.m (J)V 3
+      // 84: return
+
+=== public final boolean C(long param1, @NotNull ItemStack param3) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: lload 1
+      // 04: lxor
+      // 05: lstore 1
+      // 06: ldc2_w 8339359266228977673
+      // 09: lload 1
+      // 0a: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f: aload 3
+      // 10: sipush 12904
+      // 13: ldc2_w 1254462255710092899
+      // 16: lload 1
+      // 17: lxor
+      // 18: invokedynamic j (IJ)Ljava/lang/String; bsm=su/catlean/ElytraAutoSwap.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1d: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 20: astore 4
+      // 22: aload 3
+      // 23: invokevirtual net/minecraft/world/item/ItemStack.getDamageValue ()I
+      // 26: aload 4
+      // 28: ifnull 55
+      // 2b: aload 3
+      // 2c: invokevirtual net/minecraft/world/item/ItemStack.getMaxDamage ()I
+      // 2f: bipush 1
+      // 30: isub
+      // 31: if_icmpge 6e
+      // 34: goto 41
+      // 37: ldc2_w 8297077568077771145
+      // 3a: lload 1
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: aload 3
+      // 42: getstatic net/minecraft/core/component/DataComponents.GLIDER Lnet/minecraft/core/component/DataComponentType;
+      // 45: invokevirtual net/minecraft/world/item/ItemStack.has (Lnet/minecraft/core/component/DataComponentType;)Z
+      // 48: goto 55
+      // 4b: ldc2_w 8297077568077771145
+      // 4e: lload 1
+      // 4f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 54: athrow
+      // 55: aload 4
+      // 57: ifnull 6b
+      // 5a: ifeq 6e
+      // 5d: goto 6a
+      // 60: ldc2_w 8297077568077771145
+      // 63: lload 1
+      // 64: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 69: athrow
+      // 6a: bipush 1
+      // 6b: goto 6f
+      // 6e: bipush 0
+      // 6f: ireturn
+
+=== public final void L(long param1, @NotNull String param3) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: lload 1
+      // 04: lxor
+      // 05: lstore 1
+      // 06: lload 1
+      // 07: dup2
+      // 08: ldc2_w 113158501624174
+      // 0b: lxor
+      // 0c: lstore 4
+      // 0e: dup2
+      // 0f: ldc2_w 9496389083199
+      // 12: lxor
+      // 13: lstore 6
+      // 15: pop2
+      // 16: ldc2_w 7148373677473910918
+      // 19: lload 1
+      // 1a: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1f: aload 3
+      // 20: ldc "m"
+      // 22: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 25: astore 8
+      // 27: aload 3
+      // 28: checkcast java/lang/CharSequence
+      // 2b: invokeinterface java/lang/CharSequence.length ()I 1
+      // 30: aload 8
+      // 32: ifnull 46
+      // 35: ifne 49
+      // 38: goto 45
+      // 3b: ldc2_w 7181659188647829766
+      // 3e: lload 1
+      // 3f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 44: athrow
+      // 45: bipush 1
+      // 46: goto 4a
+      // 49: bipush 0
+      // 4a: ifeq 65
+      // 4d: aload 0
+      // 4e: lload 6
+      // 50: invokevirtual su/catlean/ElytraAutoSwap.p (J)V
+      // 53: aload 8
+      // 55: ifnonnull 79
+      // 58: goto 65
+      // 5b: ldc2_w 7181659188647829766
+      // 5e: lload 1
+      // 5f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 64: athrow
+      // 65: aload 0
+      // 66: aload 3
+      // 67: lload 4
+      // 69: invokevirtual su/catlean/ElytraAutoSwap.u (Ljava/lang/String;J)V
+      // 6c: goto 79
+      // 6f: ldc2_w 7181659188647829766
+      // 72: lload 1
+      // 73: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 78: athrow
+      // 79: return
+
+=== private static final boolean js() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 7247667242572
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 118214470931635
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 87758574498841
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 8484302966331328012
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: aload 6
+      // 27: ifnull 51
+      // 2a: lload 2
+      // 2b: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 2e: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 8439802462238095244
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: goto 51
+      // 47: ldc2_w 8439802462238095244
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokevirtual su/catlean/ElytraAutoSwap.Ga (J)Z
+      // 56: aload 6
+      // 58: ifnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 8439802462238095244
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean j0() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 84348905986207
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 36986307586656
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 6530944273098
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -3788364320399853345
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: aload 6
+      // 27: ifnull 51
+      // 2a: lload 2
+      // 2b: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 2e: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -3750520199663679137
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: goto 51
+      // 47: ldc2_w -3750520199663679137
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokevirtual su/catlean/ElytraAutoSwap.Ga (J)Z
+      // 56: aload 6
+      // 58: ifnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -3750520199663679137
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean jD() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 30781888344419
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 130749519397788
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: pop2
+      // 10: ldc2_w -2120823853585510109
+      // 13: lload 0
+      // 14: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 19: astore 4
+      // 1b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 1e: lload 2
+      // 1f: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 22: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 25: aload 4
+      // 27: ifnull 51
+      // 2a: if_acmpeq 8e
+      // 2d: goto 3a
+      // 30: ldc2_w -2157454062037000029
+      // 33: lload 0
+      // 34: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39: athrow
+      // 3a: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 3d: lload 2
+      // 3e: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 41: getstatic su/catlean/fy.INFINITE Lsu/catlean/fy;
+      // 44: goto 51
+      // 47: ldc2_w -2157454062037000029
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: aload 4
+      // 53: ifnull 7d
+      // 56: if_acmpeq 8e
+      // 59: goto 66
+      // 5c: ldc2_w -2157454062037000029
+      // 5f: lload 0
+      // 60: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 65: athrow
+      // 66: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 69: lload 2
+      // 6a: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 6d: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // 70: goto 7d
+      // 73: ldc2_w -2157454062037000029
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: if_acmpeq 8e
+      // 80: bipush 1
+      // 81: goto 8f
+      // 84: ldc2_w -2157454062037000029
+      // 87: lload 0
+      // 88: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 8d: athrow
+      // 8e: bipush 0
+      // 8f: ireturn
+
+=== private static final boolean Gy() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 18735360594802
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 136471037010317
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 9882605527391
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -9187243159399550158
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: lload 2
+      // 26: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 29: getstatic su/catlean/fy.FIRE_WORK Lsu/catlean/fy;
+      // 2c: aload 6
+      // 2e: ifnull 6a
+      // 31: if_acmpeq 8a
+      // 34: goto 41
+      // 37: ldc2_w -9214888193188838734
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: aload 6
+      // 46: ifnull 70
+      // 49: goto 56
+      // 4c: ldc2_w -9214888193188838734
+      // 4f: lload 0
+      // 50: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 55: athrow
+      // 56: lload 2
+      // 57: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 5a: getstatic su/catlean/fy.PACKET Lsu/catlean/fy;
+      // 5d: goto 6a
+      // 60: ldc2_w -9214888193188838734
+      // 63: lload 0
+      // 64: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 69: athrow
+      // 6a: if_acmpne 8e
+      // 6d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 70: lload 4
+      // 72: invokevirtual su/catlean/ElytraAutoSwap.j7 (J)Z
+      // 75: aload 6
+      // 77: ifnull 8b
+      // 7a: ifeq 8e
+      // 7d: goto 8a
+      // 80: ldc2_w -9214888193188838734
+      // 83: lload 0
+      // 84: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 89: athrow
+      // 8a: bipush 1
+      // 8b: goto 8f
+      // 8e: bipush 0
+      // 8f: ireturn
+
+=== private static final boolean s() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 135805120986738
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 24838313020557
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: pop2
+      // 10: ldc2_w 7890361026525781554
+      // 13: lload 0
+      // 14: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 19: astore 4
+      // 1b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 1e: lload 2
+      // 1f: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 22: getstatic su/catlean/fy.CONTROL Lsu/catlean/fy;
+      // 25: aload 4
+      // 27: ifnull 51
+      // 2a: if_acmpeq 54
+      // 2d: goto 3a
+      // 30: ldc2_w 7862808360313434034
+      // 33: lload 0
+      // 34: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39: athrow
+      // 3a: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 3d: lload 2
+      // 3e: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 41: getstatic su/catlean/fy.PACKET Lsu/catlean/fy;
+      // 44: goto 51
+      // 47: ldc2_w 7862808360313434034
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: if_acmpne 62
+      // 54: bipush 1
+      // 55: goto 63
+      // 58: ldc2_w 7862808360313434034
+      // 5b: lload 0
+      // 5c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 61: athrow
+      // 62: bipush 0
+      // 63: ireturn
+
+=== private static final boolean GU() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 68558099361098
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 91598298095541
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 42724253272791
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 9131176155287768330
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: aload 6
+      // 27: ifnull 4f
+      // 2a: lload 4
+      // 2c: invokevirtual su/catlean/ElytraAutoSwap.jg (J)Z
+      // 2f: ifeq 93
+      // 32: goto 3f
+      // 35: ldc2_w 9089965347118922890
+      // 38: lload 0
+      // 39: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3e: athrow
+      // 3f: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 42: goto 4f
+      // 45: ldc2_w 9089965347118922890
+      // 48: lload 0
+      // 49: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 4e: athrow
+      // 4f: lload 2
+      // 50: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 53: getstatic su/catlean/fy.CONTROL Lsu/catlean/fy;
+      // 56: aload 6
+      // 58: ifnull 82
+      // 5b: if_acmpeq 85
+      // 5e: goto 6b
+      // 61: ldc2_w 9089965347118922890
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 6e: lload 2
+      // 6f: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 72: getstatic su/catlean/fy.PACKET Lsu/catlean/fy;
+      // 75: goto 82
+      // 78: ldc2_w 9089965347118922890
+      // 7b: lload 0
+      // 7c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 81: athrow
+      // 82: if_acmpne 93
+      // 85: bipush 1
+      // 86: goto 94
+      // 89: ldc2_w 9089965347118922890
+      // 8c: lload 0
+      // 8d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 92: athrow
+      // 93: bipush 0
+      // 94: ireturn
+
+=== private static final boolean i() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 36603726656832
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 83970657241023
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 114408803460885
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 2788409065947436288
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: lload 2
+      // 26: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 29: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 2c: aload 6
+      // 2e: ifnull 82
+      // 31: if_acmpne 6b
+      // 34: goto 41
+      // 37: ldc2_w 2750595748710409344
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: lload 4
+      // 46: invokevirtual su/catlean/ElytraAutoSwap.Ga (J)Z
+      // 49: aload 6
+      // 4b: ifnull 86
+      // 4e: goto 5b
+      // 51: ldc2_w 2750595748710409344
+      // 54: lload 0
+      // 55: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: athrow
+      // 5b: ifeq 85
+      // 5e: goto 6b
+      // 61: ldc2_w 2750595748710409344
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 6e: lload 2
+      // 6f: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 72: getstatic su/catlean/fy.CONTROL Lsu/catlean/fy;
+      // 75: goto 82
+      // 78: ldc2_w 2750595748710409344
+      // 7b: lload 0
+      // 7c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 81: athrow
+      // 82: if_acmpne 89
+      // 85: bipush 1
+      // 86: goto 8a
+      // 89: bipush 0
+      // 8a: ireturn
+
+=== private static final boolean b() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 19562195449589
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 137293538542602
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: pop2
+      // 10: ldc2_w 2668202207214343861
+      // 13: lload 0
+      // 14: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 19: astore 4
+      // 1b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 1e: lload 2
+      // 1f: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 22: getstatic su/catlean/fy.CONTROL Lsu/catlean/fy;
+      // 25: aload 4
+      // 27: ifnull 51
+      // 2a: if_acmpeq 54
+      // 2d: goto 3a
+      // 30: ldc2_w 2709237067811874613
+      // 33: lload 0
+      // 34: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39: athrow
+      // 3a: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 3d: lload 2
+      // 3e: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 41: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // 44: goto 51
+      // 47: ldc2_w 2709237067811874613
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: if_acmpne 62
+      // 54: bipush 1
+      // 55: goto 63
+      // 58: ldc2_w 2709237067811874613
+      // 5b: lload 0
+      // 5c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 61: athrow
+      // 62: bipush 0
+      // 63: ireturn
+
+=== private static final boolean Gl() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 10841660079530
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 110813585182549
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 71038176407551
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -1272192318445363734
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: lload 2
+      // 26: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 29: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 2c: aload 6
+      // 2e: ifnull 82
+      // 31: if_acmpne 6b
+      // 34: goto 41
+      // 37: ldc2_w -1241237763248444310
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: lload 4
+      // 46: invokevirtual su/catlean/ElytraAutoSwap.Ga (J)Z
+      // 49: aload 6
+      // 4b: ifnull 86
+      // 4e: goto 5b
+      // 51: ldc2_w -1241237763248444310
+      // 54: lload 0
+      // 55: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: athrow
+      // 5b: ifeq 85
+      // 5e: goto 6b
+      // 61: ldc2_w -1241237763248444310
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 6e: lload 2
+      // 6f: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 72: getstatic su/catlean/fy.CONTROL Lsu/catlean/fy;
+      // 75: goto 82
+      // 78: ldc2_w -1241237763248444310
+      // 7b: lload 0
+      // 7c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 81: athrow
+      // 82: if_acmpne 89
+      // 85: bipush 1
+      // 86: goto 8a
+      // 89: bipush 0
+      // 8a: ireturn
+
+=== private static final boolean jZ() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 111969353796586
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 9626844313877
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 49007682787775
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -2875495748628747350
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: lload 2
+      // 26: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 29: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 2c: aload 6
+      // 2e: ifnull 82
+      // 31: if_acmpne 6b
+      // 34: goto 41
+      // 37: ldc2_w -2844497204402087382
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: lload 4
+      // 46: invokevirtual su/catlean/ElytraAutoSwap.Ga (J)Z
+      // 49: aload 6
+      // 4b: ifnull 86
+      // 4e: goto 5b
+      // 51: ldc2_w -2844497204402087382
+      // 54: lload 0
+      // 55: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: athrow
+      // 5b: ifeq 85
+      // 5e: goto 6b
+      // 61: ldc2_w -2844497204402087382
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 6e: lload 2
+      // 6f: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 72: getstatic su/catlean/fy.CONTROL Lsu/catlean/fy;
+      // 75: goto 82
+      // 78: ldc2_w -2844497204402087382
+      // 7b: lload 0
+      // 7c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 81: athrow
+      // 82: if_acmpne 89
+      // 85: bipush 1
+      // 86: goto 8a
+      // 89: bipush 0
+      // 8a: ireturn
+
+=== private static final boolean GW() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 72570071687778
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 51762953556125
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 12399861116983
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -1040322651643362782
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: aload 6
+      // 27: ifnull 51
+      // 2a: lload 2
+      // 2b: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 2e: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -1076792382842555486
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: goto 51
+      // 47: ldc2_w -1076792382842555486
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokevirtual su/catlean/ElytraAutoSwap.Ga (J)Z
+      // 56: aload 6
+      // 58: ifnull 6c
+      // 5b: ifne 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -1076792382842555486
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean GR() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 96836157850101
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 58303743259402
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 45015430792347
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -7924345101213294155
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: aload 6
+      // 27: ifnull 51
+      // 2a: lload 2
+      // 2b: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 2e: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -7883149711912153035
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: goto 51
+      // 47: ldc2_w -7883149711912153035
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokevirtual su/catlean/ElytraAutoSwap.j6 (J)Z
+      // 56: aload 6
+      // 58: ifnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -7883149711912153035
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean j9() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 73673332000263
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 50671519085816
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 57054291149673
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w 6193866820543440455
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: aload 6
+      // 27: ifnull 51
+      // 2a: lload 2
+      // 2b: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 2e: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w 6155143099078285255
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: goto 51
+      // 47: ldc2_w 6155143099078285255
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokevirtual su/catlean/ElytraAutoSwap.j6 (J)Z
+      // 56: aload 6
+      // 58: ifnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w 6155143099078285255
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean t() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 12509748224442
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 112649177453381
+      // 0d: lxor
+      // 0e: lstore 2
+      // 0f: dup2
+      // 10: ldc2_w 25174045889917
+      // 13: lxor
+      // 14: lstore 4
+      // 16: pop2
+      // 17: ldc2_w -5600154190442659334
+      // 1a: lload 0
+      // 1b: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 20: astore 6
+      // 22: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 25: aload 6
+      // 27: ifnull 51
+      // 2a: lload 2
+      // 2b: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 2e: getstatic su/catlean/fy.BOOST Lsu/catlean/fy;
+      // 31: if_acmpne 6f
+      // 34: goto 41
+      // 37: ldc2_w -5560188072377454470
+      // 3a: lload 0
+      // 3b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 40: athrow
+      // 41: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 44: goto 51
+      // 47: ldc2_w -5560188072377454470
+      // 4a: lload 0
+      // 4b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 50: athrow
+      // 51: lload 4
+      // 53: invokevirtual su/catlean/ElytraAutoSwap.S (J)Z
+      // 56: aload 6
+      // 58: ifnull 6c
+      // 5b: ifeq 6f
+      // 5e: goto 6b
+      // 61: ldc2_w -5560188072377454470
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: bipush 1
+      // 6c: goto 70
+      // 6f: bipush 0
+      // 70: ireturn
+
+=== private static final boolean jl() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 96172708993070
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 94408388734076
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 64198973696721
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: pop2
+      // 30: ldc2_w -3757095587557574546
+      // 33: lload 0
+      // 34: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39: astore 7
+      // 3b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 3e: aload 7
+      // 40: ifnull 6b
+      // 43: iload 2
+      // 44: iload 3
+      // 45: iload 4
+      // 47: i2c
+      // 48: invokevirtual su/catlean/ElytraAutoSwap.jc (IIC)Z
+      // 4b: ifeq 84
+      // 4e: goto 5b
+      // 51: ldc2_w -3800366837567157778
+      // 54: lload 0
+      // 55: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: athrow
+      // 5b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5e: goto 6b
+      // 61: ldc2_w -3800366837567157778
+      // 64: lload 0
+      // 65: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6a: athrow
+      // 6b: lload 5
+      // 6d: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 70: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // 73: if_acmpne 84
+      // 76: bipush 1
+      // 77: goto 85
+      // 7a: ldc2_w -3800366837567157778
+      // 7d: lload 0
+      // 7e: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 83: athrow
+      // 84: bipush 0
+      // 85: ireturn
+
+=== private static final boolean GJ() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 124789690318200
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 32730270266487
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 31243001663367
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: pop2
+      // 30: ldc2_w 7965244248506293560
+      // 33: lload 0
+      // 34: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 39: astore 7
+      // 3b: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 3e: aload 7
+      // 40: ifnull 6c
+      // 43: iload 2
+      // 44: iload 3
+      // 45: i2c
+      // 46: iload 4
+      // 48: i2s
+      // 49: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 4c: ifeq 85
+      // 4f: goto 5c
+      // 52: ldc2_w 7932040118370774200
+      // 55: lload 0
+      // 56: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5b: athrow
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: goto 6c
+      // 62: ldc2_w 7932040118370774200
+      // 65: lload 0
+      // 66: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 6b: athrow
+      // 6c: lload 5
+      // 6e: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // 71: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // 74: if_acmpne 85
+      // 77: bipush 1
+      // 78: goto 86
+      // 7b: ldc2_w 7932040118370774200
+      // 7e: lload 0
+      // 7f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 84: athrow
+      // 85: bipush 0
+      // 86: ireturn
+
+=== private static final boolean jS() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 73168351812567
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 50790481138392
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 52361501600040
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 102650995403397
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -8636487346482103401
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -8594144058457929193
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -8594144058457929193
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -8594144058457929193
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -8594144058457929193
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean Gu() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 121402896962354
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 3092670323261
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 3843352027597
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 125059936019040
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -9169288822149270670
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -9196812909592263950
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -9196812909592263950
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -9196812909592263950
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -9196812909592263950
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean GQ() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 87095303054383
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 39085101149472
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 37533680670416
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 88931275773309
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 8637065405233415279
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 8593846923177440751
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 8593846923177440751
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 8593846923177440751
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 8593846923177440751
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean G3() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 129631030666415
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 27884311850400
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 27430255679056
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 116761001940477
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 3989415118970651887
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 4018126687534478703
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 4018126687534478703
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 4018126687534478703
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 4018126687534478703
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean GD() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 45227060441812
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 76521282173915
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 75001805045803
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 60428702745478
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -2222980317402738028
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -2181963049050201324
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -2181963049050201324
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -2181963049050201324
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -2181963049050201324
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean Gr() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 75621687555093
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 44518591872282
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 45988412606186
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 100126732404039
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 2875283143207392341
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 2844429777448232405
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 2844429777448232405
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 2844429777448232405
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 2844429777448232405
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean r() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 113619352830235
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 13109584594964
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 11281134777316
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 132497738952777
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -7860701810272296613
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -7892749254175698725
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -7892749254175698725
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -7892749254175698725
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -7892749254175698725
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean jU() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 31485379975513
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 123250594795606
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 125027769789350
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 3802579085323
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 5380489481436199193
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 5347225943237265561
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 5347225943237265561
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 5347225943237265561
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 5347225943237265561
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean jW() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 87258470905736
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 39471607266951
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 37696844383607
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 88561884514010
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -6594952847833425976
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -6564987853176838584
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -6564987853176838584
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -6564987853176838584
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -6564987853176838584
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean jX() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 69677552806836
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 92244367434427
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 90484641175883
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 35770774264550
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 8666743523431795700
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 8707721252380490356
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 8707721252380490356
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 8707721252380490356
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 8707721252380490356
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean jF() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 8694249943070
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 118000076568849
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 117633793934049
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 26662354698572
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 2588529543215353950
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 2554159879198040542
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 2554159879198040542
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 2554159879198040542
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 2554159879198040542
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean V() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 40334133837457
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 79256183928734
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 81069866323054
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 65389203263427
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -1341106626695700783
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -1297861704776765615
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -1297861704776765615
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -1297861704776765615
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -1297861704776765615
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean GS() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 107455620799525
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 14296722642218
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 13943598149338
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 139008488828279
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -8081942949530551195
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -8121867329159967259
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -8121867329159967259
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -8121867329159967259
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -8121867329159967259
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean j3() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 91701659862793
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 70217175977478
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 68661460153846
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 84324927878747
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 6123516057446901577
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 6081379494840899273
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 6081379494840899273
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 6081379494840899273
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 6081379494840899273
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean jR() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 95052640325814
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 64636771948985
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 65316318159433
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 80971732820452
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 4847030421256794358
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 4889329728757301622
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 4889329728757301622
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 4889329728757301622
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 4889329728757301622
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean Gq() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 86392844473034
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 37558008814533
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 39060309794869
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 89358930404248
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -9135546771654102390
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -9104453695256083702
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -9104453695256083702
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -9104453695256083702
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -9104453695256083702
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean Gk() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 60183182618356
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 98982826141691
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 100781207657483
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 45543375708070
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w 9009025215482678964
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w 9049987525509267252
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w 9049987525509267252
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w 9049987525509267252
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w 9049987525509267252
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean GT() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 13705030674874
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 106432283566261
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 107075586857797
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 21584005798120
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -412001880078202374
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -372046705581442950
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -372046705581442950
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -372046705581442950
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -372046705581442950
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+
+=== private static final boolean G4() {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/ElytraAutoSwap.ab J
+      // 03: ldc2_w 126675576121617
+      // 06: lxor
+      // 07: lstore 0
+      // 08: lload 0
+      // 09: dup2
+      // 0a: ldc2_w 34702089986078
+      // 0d: lxor
+      // 0e: dup2
+      // 0f: bipush 32
+      // 11: lushr
+      // 12: l2i
+      // 13: istore 2
+      // 14: dup2
+      // 15: bipush 32
+      // 17: lshl
+      // 18: bipush 48
+      // 1a: lushr
+      // 1b: l2i
+      // 1c: istore 3
+      // 1d: dup2
+      // 1e: bipush 48
+      // 20: lshl
+      // 21: bipush 48
+      // 23: lushr
+      // 24: l2i
+      // 25: istore 4
+      // 27: pop2
+      // 28: dup2
+      // 29: ldc2_w 33129190054894
+      // 2c: lxor
+      // 2d: lstore 5
+      // 2f: dup2
+      // 30: ldc2_w 119719750588483
+      // 33: lxor
+      // 34: dup2
+      // 35: bipush 32
+      // 37: lushr
+      // 38: l2i
+      // 39: istore 7
+      // 3b: dup2
+      // 3c: bipush 32
+      // 3e: lshl
+      // 3f: bipush 40
+      // 41: lushr
+      // 42: l2i
+      // 43: istore 8
+      // 45: dup2
+      // 46: bipush 56
+      // 48: lshl
+      // 49: bipush 56
+      // 4b: lushr
+      // 4c: l2i
+      // 4d: istore 9
+      // 4f: pop2
+      // 50: pop2
+      // 51: ldc2_w -4980073841319605935
+      // 54: lload 0
+      // 55: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 5a: astore 10
+      // 5c: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 5f: iload 2
+      // 60: iload 3
+      // 61: i2c
+      // 62: iload 4
+      // 64: i2s
+      // 65: invokevirtual su/catlean/ElytraAutoSwap.jJ (ICS)Z
+      // 68: aload 10
+      // 6a: ifnull a9
+      // 6d: ifeq c8
+      // 70: goto 7d
+      // 73: ldc2_w -5008769982386013999
+      // 76: lload 0
+      // 77: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 7c: athrow
+      // 7d: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // 80: aload 10
+      // 82: ifnull af
+      // 85: goto 92
+      // 88: ldc2_w -5008769982386013999
+      // 8b: lload 0
+      // 8c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 91: athrow
+      // 92: iload 7
+      // 94: iload 8
+      // 96: iload 9
+      // 98: i2b
+      // 99: invokevirtual su/catlean/ElytraAutoSwap.G5 (IIB)Z
+      // 9c: goto a9
+      // 9f: ldc2_w -5008769982386013999
+      // a2: lload 0
+      // a3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a8: athrow
+      // a9: ifeq c8
+      // ac: getstatic su/catlean/ElytraAutoSwap.P4 Lsu/catlean/ElytraAutoSwap;
+      // af: lload 5
+      // b1: invokevirtual su/catlean/ElytraAutoSwap.jo (J)Lsu/catlean/fy;
+      // b4: getstatic su/catlean/fy.SILENT_FIRE_WORK Lsu/catlean/fy;
+      // b7: if_acmpne c8
+      // ba: bipush 1
+      // bb: goto c9
+      // be: ldc2_w -5008769982386013999
+      // c1: lload 0
+      // c2: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c7: athrow
+      // c8: bipush 0
+      // c9: ireturn
+

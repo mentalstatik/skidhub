@@ -1,0 +1,272 @@
+=== public final void e(int param1, int param2, boolean param3, char param4) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: iload 1
+      // 001: i2l
+      // 002: bipush 32
+      // 004: lshl
+      // 005: iload 2
+      // 006: i2l
+      // 007: bipush 48
+      // 009: lshl
+      // 00a: bipush 32
+      // 00c: lushr
+      // 00d: lor
+      // 00e: iload 4
+      // 010: i2l
+      // 011: bipush 48
+      // 013: lshl
+      // 014: bipush 48
+      // 016: lushr
+      // 017: lor
+      // 018: getstatic su/catlean/nk.a J
+      // 01b: lxor
+      // 01c: lstore 5
+      // 01e: lload 5
+      // 020: dup2
+      // 021: ldc2_w 28030374232589
+      // 024: lxor
+      // 025: lstore 7
+      // 027: dup2
+      // 028: ldc2_w 3143234092928
+      // 02b: lxor
+      // 02c: lstore 9
+      // 02e: dup2
+      // 02f: ldc2_w 39400616140168
+      // 032: lxor
+      // 033: lstore 11
+      // 035: dup2
+      // 036: ldc2_w 42837053334044
+      // 039: lxor
+      // 03a: dup2
+      // 03b: bipush 32
+      // 03d: lushr
+      // 03e: l2i
+      // 03f: istore 13
+      // 041: dup2
+      // 042: bipush 32
+      // 044: lshl
+      // 045: bipush 48
+      // 047: lushr
+      // 048: l2i
+      // 049: istore 14
+      // 04b: dup2
+      // 04c: bipush 48
+      // 04e: lshl
+      // 04f: bipush 48
+      // 051: lushr
+      // 052: l2i
+      // 053: istore 15
+      // 055: pop2
+      // 056: pop2
+      // 057: ldc2_w -1571691146225125539
+      // 05a: lload 5
+      // 05c: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 061: istore 17
+      // 063: invokestatic net/fabricmc/loader/api/FabricLoader.getInstance ()Lnet/fabricmc/loader/api/FabricLoader;
+      // 066: iload 17
+      // 068: ifne 0c2
+      // 06b: sipush 12868
+      // 06e: ldc2_w 799020598251943086
+      // 071: lload 5
+      // 073: lxor
+      // 074: invokedynamic p (IJ)Ljava/lang/String; bsm=su/catlean/nk.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 079: invokeinterface net/fabricmc/loader/api/FabricLoader.isModLoaded (Ljava/lang/String;)Z 2
+      // 07e: ifeq 125
+      // 081: goto 08f
+      // 084: ldc2_w -1576034560451491600
+      // 087: lload 5
+      // 089: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 08e: athrow
+      // 08f: invokestatic com/viaversion/viaversion/api/Via.getManager ()Lcom/viaversion/viaversion/api/ViaManager;
+      // 092: invokeinterface com/viaversion/viaversion/api/ViaManager.getConnectionManager ()Lcom/viaversion/viaversion/api/connection/ConnectionManager; 1
+      // 097: invokeinterface com/viaversion/viaversion/api/connection/ConnectionManager.getConnections ()Ljava/util/Set; 1
+      // 09c: dup
+      // 09d: sipush 7788
+      // 0a0: ldc2_w 7466110108768589959
+      // 0a3: lload 5
+      // 0a5: lxor
+      // 0a6: invokedynamic p (IJ)Ljava/lang/String; bsm=su/catlean/nk.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ab: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0ae: checkcast java/lang/Iterable
+      // 0b1: invokestatic kotlin/collections/CollectionsKt.firstOrNull (Ljava/lang/Iterable;)Ljava/lang/Object;
+      // 0b4: goto 0c2
+      // 0b7: ldc2_w -1576034560451491600
+      // 0ba: lload 5
+      // 0bc: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c1: athrow
+      // 0c2: checkcast com/viaversion/viaversion/api/connection/UserConnection
+      // 0c5: dup
+      // 0c6: ifnull 10c
+      // 0c9: invokeinterface com/viaversion/viaversion/api/connection/UserConnection.getProtocolInfo ()Lcom/viaversion/viaversion/api/connection/ProtocolInfo; 1
+      // 0ce: dup
+      // 0cf: ifnull 10c
+      // 0d2: goto 0e0
+      // 0d5: ldc2_w -1576034560451491600
+      // 0d8: lload 5
+      // 0da: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0df: athrow
+      // 0e0: invokeinterface com/viaversion/viaversion/api/connection/ProtocolInfo.getPipeline ()Lcom/viaversion/viaversion/api/protocol/ProtocolPipeline; 1
+      // 0e5: dup
+      // 0e6: ifnull 10c
+      // 0e9: goto 0f7
+      // 0ec: ldc2_w -1576034560451491600
+      // 0ef: lload 5
+      // 0f1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f6: athrow
+      // 0f7: ldc com/viaversion/viaversion/protocols/v1_21_5to1_21_6/Protocol1_21_5To1_21_6
+      // 0f9: invokeinterface com/viaversion/viaversion/api/protocol/ProtocolPipeline.contains (Ljava/lang/Class;)Z 2
+      // 0fe: goto 10e
+      // 101: ldc2_w -1576034560451491600
+      // 104: lload 5
+      // 106: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 10b: athrow
+      // 10c: pop
+      // 10d: bipush 0
+      // 10e: iload 4
+      // 110: iflt 117
+      // 113: ifeq 125
+      // 116: bipush 1
+      // 117: goto 126
+      // 11a: ldc2_w -1576034560451491600
+      // 11d: lload 5
+      // 11f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 124: athrow
+      // 125: bipush 0
+      // 126: istore 19
+      // 128: iload 17
+      // 12a: iload 4
+      // 12c: iflt 181
+      // 12f: ifne 17f
+      // 132: iload 19
+      // 134: ifne 1a3
+      // 137: goto 145
+      // 13a: ldc2_w -1576034560451491600
+      // 13d: lload 5
+      // 13f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 144: athrow
+      // 145: new net/minecraft/network/protocol/game/ServerboundPlayerInputPacket
+      // 148: dup
+      // 149: lload 11
+      // 14b: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 14e: getfield net/minecraft/client/player/LocalPlayer.input Lnet/minecraft/client/player/ClientInput;
+      // 151: dup
+      // 152: sipush 17555
+      // 155: ldc2_w 627521951377457786
+      // 158: lload 5
+      // 15a: lxor
+      // 15b: invokedynamic p (IJ)Ljava/lang/String; bsm=su/catlean/nk.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 160: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 163: lload 7
+      // 165: iload 3
+      // 166: invokestatic su/catlean/sy.o (Lnet/minecraft/client/player/ClientInput;JZ)Lnet/minecraft/client/player/ClientInput;
+      // 169: getfield net/minecraft/client/player/ClientInput.keyPresses Lnet/minecraft/world/entity/player/Input;
+      // 16c: invokespecial net/minecraft/network/protocol/game/ServerboundPlayerInputPacket.<init> (Lnet/minecraft/world/entity/player/Input;)V
+      // 16f: checkcast net/minecraft/network/protocol/Packet
+      // 172: astore 16
+      // 174: iload 13
+      // 176: aload 16
+      // 178: iload 14
+      // 17a: iload 15
+      // 17c: invokestatic su/catlean/lh.r (ILnet/minecraft/network/protocol/Packet;II)V
+      // 17f: iload 17
+      // 181: iload 1
+      // 182: ifle 192
+      // 185: ifeq 268
+      // 188: ldc2_w -1556175232974496644
+      // 18b: lload 5
+      // 18d: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 192: istore 18
+      // 194: iinc 18 1
+      // 197: iload 18
+      // 199: ldc2_w -1543876188653919353
+      // 19c: lload 5
+      // 19e: invokedynamic m (IJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1a3: aload 0
+      // 1a4: astore 20
+      // 1a6: nop
+      // 1a7: getstatic kotlin/Result.Companion Lkotlin/Result$Companion;
+      // 1aa: pop
+      // 1ab: aload 20
+      // 1ad: checkcast su/catlean/nk
+      // 1b0: astore 21
+      // 1b2: bipush 0
+      // 1b3: istore 22
+      // 1b5: getstatic com/viaversion/viaversion/protocols/v1_21_4to1_21_5/packet/ServerboundPackets1_21_5.PLAYER_COMMAND Lcom/viaversion/viaversion/protocols/v1_21_4to1_21_5/packet/ServerboundPackets1_21_5;
+      // 1b8: checkcast com/viaversion/viaversion/api/protocol/packet/PacketType
+      // 1bb: invokestatic com/viaversion/viaversion/api/Via.getManager ()Lcom/viaversion/viaversion/api/ViaManager;
+      // 1be: invokeinterface com/viaversion/viaversion/api/ViaManager.getConnectionManager ()Lcom/viaversion/viaversion/api/connection/ConnectionManager; 1
+      // 1c3: invokeinterface com/viaversion/viaversion/api/connection/ConnectionManager.getConnections ()Ljava/util/Set; 1
+      // 1c8: dup
+      // 1c9: sipush 2770
+      // 1cc: ldc2_w 6537449482115304506
+      // 1cf: lload 5
+      // 1d1: lxor
+      // 1d2: invokedynamic p (IJ)Ljava/lang/String; bsm=su/catlean/nk.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1d7: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 1da: checkcast java/lang/Iterable
+      // 1dd: invokestatic kotlin/collections/CollectionsKt.firstOrNull (Ljava/lang/Iterable;)Ljava/lang/Object;
+      // 1e0: checkcast com/viaversion/viaversion/api/connection/UserConnection
+      // 1e3: invokestatic com/viaversion/viaversion/api/protocol/packet/PacketWrapper.create (Lcom/viaversion/viaversion/api/protocol/packet/PacketType;Lcom/viaversion/viaversion/api/connection/UserConnection;)Lcom/viaversion/viaversion/api/protocol/packet/PacketWrapper;
+      // 1e6: astore 23
+      // 1e8: aload 23
+      // 1ea: getstatic com/viaversion/viaversion/api/type/Types.VAR_INT Lcom/viaversion/viaversion/api/type/types/VarIntType;
+      // 1ed: checkcast com/viaversion/viaversion/api/type/Type
+      // 1f0: lload 11
+      // 1f2: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 1f5: invokevirtual net/minecraft/client/player/LocalPlayer.getId ()I
+      // 1f8: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 1fb: invokeinterface com/viaversion/viaversion/api/protocol/packet/PacketWrapper.write (Lcom/viaversion/viaversion/api/type/Type;Ljava/lang/Object;)V 3
+      // 200: aload 23
+      // 202: getstatic com/viaversion/viaversion/api/type/Types.VAR_INT Lcom/viaversion/viaversion/api/type/types/VarIntType;
+      // 205: checkcast com/viaversion/viaversion/api/type/Type
+      // 208: iload 3
+      // 209: iload 17
+      // 20b: ifne 220
+      // 20e: ifeq 223
+      // 211: goto 21f
+      // 214: ldc2_w -1576034560451491600
+      // 217: lload 5
+      // 219: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Throwable; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 21e: athrow
+      // 21f: bipush 0
+      // 220: goto 224
+      // 223: bipush 1
+      // 224: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 227: invokeinterface com/viaversion/viaversion/api/protocol/packet/PacketWrapper.write (Lcom/viaversion/viaversion/api/type/Type;Ljava/lang/Object;)V 3
+      // 22c: aload 23
+      // 22e: getstatic com/viaversion/viaversion/api/type/Types.VAR_INT Lcom/viaversion/viaversion/api/type/types/VarIntType;
+      // 231: checkcast com/viaversion/viaversion/api/type/Type
+      // 234: bipush 0
+      // 235: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 238: invokeinterface com/viaversion/viaversion/api/protocol/packet/PacketWrapper.write (Lcom/viaversion/viaversion/api/type/Type;Ljava/lang/Object;)V 3
+      // 23d: aload 23
+      // 23f: ldc com/viaversion/viaversion/protocols/v1_21_5to1_21_6/Protocol1_21_5To1_21_6
+      // 241: invokeinterface com/viaversion/viaversion/api/protocol/packet/PacketWrapper.scheduleSendToServer (Ljava/lang/Class;)V 2
+      // 246: nop
+      // 247: getstatic kotlin/Unit.INSTANCE Lkotlin/Unit;
+      // 24a: invokestatic kotlin/Result.constructor-impl (Ljava/lang/Object;)Ljava/lang/Object;
+      // 24d: astore 21
+      // 24f: goto 262
+      // 252: astore 22
+      // 254: getstatic kotlin/Result.Companion Lkotlin/Result$Companion;
+      // 257: pop
+      // 258: aload 22
+      // 25a: invokestatic kotlin/ResultKt.createFailure (Ljava/lang/Throwable;)Ljava/lang/Object;
+      // 25d: invokestatic kotlin/Result.constructor-impl (Ljava/lang/Object;)Ljava/lang/Object;
+      // 260: astore 21
+      // 262: aload 21
+      // 264: invokestatic kotlin/Result.box-impl (Ljava/lang/Object;)Lkotlin/Result;
+      // 267: pop
+      // 268: lload 11
+      // 26a: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 26d: iload 3
+      // 26e: invokevirtual net/minecraft/client/player/LocalPlayer.setShiftKeyDown (Z)V
+      // 271: lload 9
+      // 273: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 276: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 279: getfield net/minecraft/client/Options.keyShift Lnet/minecraft/client/KeyMapping;
+      // 27c: iload 3
+      // 27d: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 280: return
+

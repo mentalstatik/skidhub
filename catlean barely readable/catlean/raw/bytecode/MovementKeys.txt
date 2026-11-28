@@ -1,0 +1,346 @@
+=== private final void g(TickEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/MovementKeys.a J
+      // 003: ldc2_w 7375110767822
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 140319925878189
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 103975717527461
+      // 014: lxor
+      // 015: lstore 6
+      // 017: dup2
+      // 018: ldc2_w 30300324493774
+      // 01b: lxor
+      // 01c: lstore 8
+      // 01e: dup2
+      // 01f: ldc2_w 22517415315997
+      // 022: lxor
+      // 023: lstore 10
+      // 025: pop2
+      // 026: ldc2_w 2989682748732028163
+      // 029: lload 2
+      // 02a: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 02f: istore 12
+      // 031: aload 0
+      // 032: lload 10
+      // 034: invokevirtual su/catlean/MovementKeys.F (J)Z
+      // 037: iload 12
+      // 039: ifne 050
+      // 03c: ifne 04d
+      // 03f: goto 04c
+      // 042: ldc2_w 2885501884645629059
+      // 045: lload 2
+      // 046: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 04b: athrow
+      // 04c: return
+      // 04d: getstatic su/catlean/MovementKeys.u Z
+      // 050: iload 12
+      // 052: ifne 10a
+      // 055: ifeq 107
+      // 058: goto 065
+      // 05b: ldc2_w 2885501884645629059
+      // 05e: lload 2
+      // 05f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 064: athrow
+      // 065: getstatic su/catlean/MovementKeys.O Ljava/util/Map;
+      // 068: getstatic su/catlean/MovementKeys.C I
+      // 06b: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 06e: new su/catlean/kr
+      // 071: dup
+      // 072: lload 6
+      // 074: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 077: invokevirtual net/minecraft/client/player/LocalPlayer.getYRot ()F
+      // 07a: lload 6
+      // 07c: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 07f: invokevirtual net/minecraft/client/player/LocalPlayer.getXRot ()F
+      // 082: lload 4
+      // 084: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 087: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 08a: getfield net/minecraft/client/Options.keyUp Lnet/minecraft/client/KeyMapping;
+      // 08d: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 090: lload 4
+      // 092: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 095: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 098: getfield net/minecraft/client/Options.keyDown Lnet/minecraft/client/KeyMapping;
+      // 09b: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 09e: lload 4
+      // 0a0: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0a3: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 0a6: getfield net/minecraft/client/Options.keyLeft Lnet/minecraft/client/KeyMapping;
+      // 0a9: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 0ac: lload 4
+      // 0ae: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0b1: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 0b4: getfield net/minecraft/client/Options.keyRight Lnet/minecraft/client/KeyMapping;
+      // 0b7: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 0ba: lload 4
+      // 0bc: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0bf: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 0c2: getfield net/minecraft/client/Options.keyShift Lnet/minecraft/client/KeyMapping;
+      // 0c5: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 0c8: lload 4
+      // 0ca: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0cd: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 0d0: getfield net/minecraft/client/Options.keyJump Lnet/minecraft/client/KeyMapping;
+      // 0d3: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 0d6: lload 4
+      // 0d8: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0db: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 0de: getfield net/minecraft/client/Options.keyUse Lnet/minecraft/client/KeyMapping;
+      // 0e1: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 0e4: lload 4
+      // 0e6: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 0e9: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 0ec: getfield net/minecraft/client/Options.keyAttack Lnet/minecraft/client/KeyMapping;
+      // 0ef: invokevirtual net/minecraft/client/KeyMapping.isDown ()Z
+      // 0f2: invokespecial su/catlean/kr.<init> (FFZZZZZZZZ)V
+      // 0f5: invokeinterface java/util/Map.put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; 3
+      // 0fa: pop
+      // 0fb: getstatic su/catlean/MovementKeys.C I
+      // 0fe: istore 13
+      // 100: iload 13
+      // 102: bipush 1
+      // 103: iadd
+      // 104: putstatic su/catlean/MovementKeys.C I
+      // 107: getstatic su/catlean/MovementKeys.n Z
+      // 10a: iload 12
+      // 10c: ifne 122
+      // 10f: ifeq 275
+      // 112: goto 11f
+      // 115: ldc2_w 2885501884645629059
+      // 118: lload 2
+      // 119: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 11e: athrow
+      // 11f: getstatic su/catlean/MovementKeys.C I
+      // 122: iload 12
+      // 124: ifne 15e
+      // 127: getstatic su/catlean/MovementKeys.O Ljava/util/Map;
+      // 12a: invokeinterface java/util/Map.size ()I 1
+      // 12f: if_icmplt 15b
+      // 132: goto 13f
+      // 135: ldc2_w 2885501884645629059
+      // 138: lload 2
+      // 139: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13e: athrow
+      // 13f: bipush 1
+      // 140: putstatic su/catlean/MovementKeys.i Z
+      // 143: getstatic su/catlean/MovementKeys.O Ljava/util/Map;
+      // 146: invokeinterface java/util/Map.size ()I 1
+      // 14b: putstatic su/catlean/MovementKeys.C I
+      // 14e: goto 15b
+      // 151: ldc2_w 2885501884645629059
+      // 154: lload 2
+      // 155: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 15a: athrow
+      // 15b: getstatic su/catlean/MovementKeys.C I
+      // 15e: iload 12
+      // 160: ifne 185
+      // 163: ifge 188
+      // 166: goto 173
+      // 169: ldc2_w 2885501884645629059
+      // 16c: lload 2
+      // 16d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 172: athrow
+      // 173: bipush 0
+      // 174: putstatic su/catlean/MovementKeys.i Z
+      // 177: bipush 0
+      // 178: goto 185
+      // 17b: ldc2_w 2885501884645629059
+      // 17e: lload 2
+      // 17f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 184: athrow
+      // 185: putstatic su/catlean/MovementKeys.C I
+      // 188: getstatic su/catlean/MovementKeys.O Ljava/util/Map;
+      // 18b: getstatic su/catlean/MovementKeys.C I
+      // 18e: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
+      // 191: invokeinterface java/util/Map.get (Ljava/lang/Object;)Ljava/lang/Object; 2
+      // 196: checkcast su/catlean/kr
+      // 199: astore 13
+      // 19b: iload 12
+      // 19d: ifne 26f
+      // 1a0: aload 13
+      // 1a2: ifnonnull 1c3
+      // 1a5: goto 1b2
+      // 1a8: ldc2_w 2885501884645629059
+      // 1ab: lload 2
+      // 1ac: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1b1: athrow
+      // 1b2: aload 0
+      // 1b3: lload 8
+      // 1b5: invokespecial su/catlean/MovementKeys.U (J)V
+      // 1b8: return
+      // 1b9: ldc2_w 2885501884645629059
+      // 1bc: lload 2
+      // 1bd: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c2: athrow
+      // 1c3: lload 6
+      // 1c5: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 1c8: aload 13
+      // 1ca: invokevirtual su/catlean/kr.z ()F
+      // 1cd: bipush 0
+      // 1ce: aload 13
+      // 1d0: invokevirtual su/catlean/kr.L ()F
+      // 1d3: bipush 0
+      // 1d4: invokevirtual net/minecraft/client/player/LocalPlayer.forceSetRotation (FZFZ)V
+      // 1d7: lload 4
+      // 1d9: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 1dc: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 1df: getfield net/minecraft/client/Options.keyUp Lnet/minecraft/client/KeyMapping;
+      // 1e2: aload 13
+      // 1e4: invokevirtual su/catlean/kr.b ()Z
+      // 1e7: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 1ea: lload 4
+      // 1ec: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 1ef: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 1f2: getfield net/minecraft/client/Options.keyDown Lnet/minecraft/client/KeyMapping;
+      // 1f5: aload 13
+      // 1f7: invokevirtual su/catlean/kr.e ()Z
+      // 1fa: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 1fd: lload 4
+      // 1ff: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 202: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 205: getfield net/minecraft/client/Options.keyLeft Lnet/minecraft/client/KeyMapping;
+      // 208: aload 13
+      // 20a: invokevirtual su/catlean/kr.h ()Z
+      // 20d: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 210: lload 4
+      // 212: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 215: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 218: getfield net/minecraft/client/Options.keyRight Lnet/minecraft/client/KeyMapping;
+      // 21b: aload 13
+      // 21d: invokevirtual su/catlean/kr.O ()Z
+      // 220: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 223: lload 4
+      // 225: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 228: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 22b: getfield net/minecraft/client/Options.keyShift Lnet/minecraft/client/KeyMapping;
+      // 22e: aload 13
+      // 230: invokevirtual su/catlean/kr.g ()Z
+      // 233: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 236: lload 4
+      // 238: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 23b: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 23e: getfield net/minecraft/client/Options.keyJump Lnet/minecraft/client/KeyMapping;
+      // 241: aload 13
+      // 243: invokevirtual su/catlean/kr.o ()Z
+      // 246: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 249: lload 4
+      // 24b: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 24e: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 251: getfield net/minecraft/client/Options.keyUse Lnet/minecraft/client/KeyMapping;
+      // 254: aload 13
+      // 256: invokevirtual su/catlean/kr.E ()Z
+      // 259: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 25c: lload 4
+      // 25e: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 261: getfield net/minecraft/client/Minecraft.options Lnet/minecraft/client/Options;
+      // 264: getfield net/minecraft/client/Options.keyAttack Lnet/minecraft/client/KeyMapping;
+      // 267: aload 13
+      // 269: invokevirtual su/catlean/kr.l ()Z
+      // 26c: invokevirtual net/minecraft/client/KeyMapping.setDown (Z)V
+      // 26f: aload 0
+      // 270: lload 8
+      // 272: invokespecial su/catlean/MovementKeys.U (J)V
+      // 275: return
+
+=== private final void U(long param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/MovementKeys.a J
+      // 03: lload 1
+      // 04: lxor
+      // 05: lstore 1
+      // 06: lload 1
+      // 07: dup2
+      // 08: ldc2_w 95736203727217
+      // 0b: lxor
+      // 0c: lstore 3
+      // 0d: pop2
+      // 0e: ldc2_w 8997673729910734423
+      // 11: lload 1
+      // 12: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 17: istore 5
+      // 19: aload 0
+      // 1a: lload 3
+      // 1b: invokespecial su/catlean/MovementKeys.C (J)Z
+      // 1e: iload 5
+      // 20: ifeq 93
+      // 23: ifeq 83
+      // 26: goto 33
+      // 29: ldc2_w 8974020747883350018
+      // 2c: lload 1
+      // 2d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 32: athrow
+      // 33: getstatic su/catlean/MovementKeys.i Z
+      // 36: iload 5
+      // 38: ifeq 6c
+      // 3b: goto 48
+      // 3e: ldc2_w 8974020747883350018
+      // 41: lload 1
+      // 42: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 47: athrow
+      // 48: ifeq 69
+      // 4b: goto 58
+      // 4e: ldc2_w 8974020747883350018
+      // 51: lload 1
+      // 52: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 57: athrow
+      // 58: getstatic su/catlean/MovementKeys.C I
+      // 5b: istore 6
+      // 5d: iload 6
+      // 5f: bipush -1
+      // 60: iadd
+      // 61: putstatic su/catlean/MovementKeys.C I
+      // 64: iload 6
+      // 66: goto 77
+      // 69: getstatic su/catlean/MovementKeys.C I
+      // 6c: istore 6
+      // 6e: iload 6
+      // 70: bipush 1
+      // 71: iadd
+      // 72: putstatic su/catlean/MovementKeys.C I
+      // 75: iload 6
+      // 77: pop
+      // 78: iload 5
+      // 7a: lload 1
+      // 7b: lconst_0
+      // 7c: lcmp
+      // 7d: ifle 86
+      // 80: ifne c9
+      // 83: getstatic su/catlean/MovementKeys.C I
+      // 86: goto 93
+      // 89: ldc2_w 8974020747883350018
+      // 8c: lload 1
+      // 8d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 92: athrow
+      // 93: istore 6
+      // 95: iload 6
+      // 97: bipush 1
+      // 98: iadd
+      // 99: putstatic su/catlean/MovementKeys.C I
+      // 9c: getstatic su/catlean/MovementKeys.i Z
+      // 9f: iload 5
+      // a1: ifeq c6
+      // a4: ifeq c9
+      // a7: goto b4
+      // aa: ldc2_w 8974020747883350018
+      // ad: lload 1
+      // ae: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // b3: athrow
+      // b4: bipush 0
+      // b5: putstatic su/catlean/MovementKeys.C I
+      // b8: bipush 0
+      // b9: goto c6
+      // bc: ldc2_w 8974020747883350018
+      // bf: lload 1
+      // c0: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c5: athrow
+      // c6: putstatic su/catlean/MovementKeys.i Z
+      // c9: return
+

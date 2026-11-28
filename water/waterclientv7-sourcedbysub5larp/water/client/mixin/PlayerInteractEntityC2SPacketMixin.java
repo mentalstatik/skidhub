@@ -1,0 +1,10 @@
+package water.client.mixin;
+
+import net.minecraft.network.packet.c2s.play.PlayerInteractEntityC2SPacket;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@org.spongepowered.asm.mixin.Mixin(PlayerInteractEntityC2SPacket.class)
+public interface PlayerInteractEntityC2SPacketMixin {
+  @Accessor("entityId")
+  int waterclient_getEntityId();
+}

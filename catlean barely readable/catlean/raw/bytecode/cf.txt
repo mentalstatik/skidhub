@@ -1,0 +1,89 @@
+=== public String I(int param1, int param2, @NotNull StringReader param3, short param4) throws CommandSyntaxException {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: iload 1
+      // 01: i2l
+      // 02: bipush 32
+      // 04: lshl
+      // 05: iload 2
+      // 06: i2l
+      // 07: bipush 48
+      // 09: lshl
+      // 0a: bipush 32
+      // 0c: lushr
+      // 0d: lor
+      // 0e: iload 4
+      // 10: i2l
+      // 11: bipush 48
+      // 13: lshl
+      // 14: bipush 48
+      // 16: lushr
+      // 17: lor
+      // 18: getstatic su/catlean/cf.a J
+      // 1b: lxor
+      // 1c: lstore 5
+      // 1e: lload 5
+      // 20: dup2
+      // 21: ldc2_w 55113897136620
+      // 24: lxor
+      // 25: lstore 7
+      // 27: pop2
+      // 28: ldc2_w -4263815990157377526
+      // 2b: lload 5
+      // 2d: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 32: aload 3
+      // 33: sipush 11899
+      // 36: ldc2_w 145729517672172889
+      // 39: lload 5
+      // 3b: lxor
+      // 3c: invokedynamic i (IJ)Ljava/lang/String; bsm=su/catlean/cf.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 41: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 44: istore 9
+      // 46: aload 3
+      // 47: invokevirtual com/mojang/brigadier/StringReader.readString ()Ljava/lang/String;
+      // 4a: astore 10
+      // 4c: lload 7
+      // 4e: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 51: invokevirtual net/minecraft/client/Minecraft.getConnection ()Lnet/minecraft/client/multiplayer/ClientPacketListener;
+      // 54: dup
+      // 55: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 58: invokevirtual net/minecraft/client/multiplayer/ClientPacketListener.getOnlinePlayers ()Ljava/util/Collection;
+      // 5b: invokeinterface java/util/Collection.stream ()Ljava/util/stream/Stream; 1
+      // 60: aload 10
+      // 62: invokedynamic invoke (Ljava/lang/String;)Lkotlin/jvm/functions/Function1; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ (Ljava/lang/Object;)Ljava/lang/Object;, su/catlean/cf.y (Ljava/lang/String;Lnet/minecraft/client/multiplayer/PlayerInfo;)Z, (Lnet/minecraft/client/multiplayer/PlayerInfo;)Ljava/lang/Boolean; ]
+      // 67: invokedynamic test (Lkotlin/jvm/functions/Function1;)Ljava/util/function/Predicate; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ (Ljava/lang/Object;)Z, su/catlean/cf.U (Lkotlin/jvm/functions/Function1;Ljava/lang/Object;)Z, (Ljava/lang/Object;)Z ]
+      // 6c: invokeinterface java/util/stream/Stream.filter (Ljava/util/function/Predicate;)Ljava/util/stream/Stream; 2
+      // 71: invokeinterface java/util/stream/Stream.findFirst ()Ljava/util/Optional; 1
+      // 76: aconst_null
+      // 77: invokevirtual java/util/Optional.orElse (Ljava/lang/Object;)Ljava/lang/Object;
+      // 7a: checkcast net/minecraft/client/multiplayer/PlayerInfo
+      // 7d: astore 11
+      // 7f: aload 11
+      // 81: iload 9
+      // 83: ifne ac
+      // 86: ifnonnull aa
+      // 89: goto 97
+      // 8c: ldc2_w -4277292573447822622
+      // 8f: lload 5
+      // 91: invokedynamic m (Ljava/lang/Object;JJ)Lcom/mojang/brigadier/exceptions/CommandSyntaxException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 96: athrow
+      // 97: aload 10
+      // 99: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 9c: aload 10
+      // 9e: areturn
+      // 9f: ldc2_w -4277292573447822622
+      // a2: lload 5
+      // a4: invokedynamic m (Ljava/lang/Object;JJ)Lcom/mojang/brigadier/exceptions/CommandSyntaxException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a9: athrow
+      // aa: aload 11
+      // ac: invokevirtual net/minecraft/client/multiplayer/PlayerInfo.getProfile ()Lcom/mojang/authlib/GameProfile;
+      // af: invokevirtual com/mojang/authlib/GameProfile.name ()Ljava/lang/String;
+      // b2: dup
+      // b3: sipush 1912
+      // b6: ldc2_w 343169335878198363
+      // b9: lload 5
+      // bb: lxor
+      // bc: invokedynamic i (IJ)Ljava/lang/String; bsm=su/catlean/cf.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // c1: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // c4: areturn
+

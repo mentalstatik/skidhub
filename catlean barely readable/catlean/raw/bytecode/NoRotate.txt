@@ -1,0 +1,131 @@
+=== private final void c(FlagEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/NoRotate.a J
+      // 03: ldc2_w 39990429029982
+      // 06: lxor
+      // 07: lstore 2
+      // 08: lload 2
+      // 09: dup2
+      // 0a: ldc2_w 58382436344392
+      // 0d: lxor
+      // 0e: lstore 4
+      // 10: dup2
+      // 11: ldc2_w 107921390107379
+      // 14: lxor
+      // 15: lstore 6
+      // 17: pop2
+      // 18: ldc2_w 6143074341484305164
+      // 1b: lload 2
+      // 1c: invokedynamic m (JJ)[Lsu/catlean/Module; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 21: astore 8
+      // 23: aload 8
+      // 25: ifnonnull 59
+      // 28: aload 0
+      // 29: lload 6
+      // 2b: invokevirtual su/catlean/NoRotate.J (J)Z
+      // 2e: ifeq 67
+      // 31: goto 3e
+      // 34: ldc2_w 6154371946829823915
+      // 37: lload 2
+      // 38: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3d: athrow
+      // 3e: lload 4
+      // 40: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 43: getstatic su/catlean/NoRotate.F F
+      // 46: ldc 1.0E-6
+      // 48: fadd
+      // 49: invokevirtual net/minecraft/client/player/LocalPlayer.setYRot (F)V
+      // 4c: goto 59
+      // 4f: ldc2_w 6154371946829823915
+      // 52: lload 2
+      // 53: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 58: athrow
+      // 59: lload 4
+      // 5b: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 5e: getstatic su/catlean/NoRotate.c F
+      // 61: ldc 1.0E-6
+      // 63: fadd
+      // 64: invokevirtual net/minecraft/client/player/LocalPlayer.setXRot (F)V
+      // 67: return
+
+=== private final void u(ReceivePacket param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/NoRotate.a J
+      // 03: ldc2_w 7683977142478
+      // 06: lxor
+      // 07: lstore 2
+      // 08: lload 2
+      // 09: dup2
+      // 0a: ldc2_w 26091247523032
+      // 0d: lxor
+      // 0e: lstore 4
+      // 10: dup2
+      // 11: ldc2_w 70937960877155
+      // 14: lxor
+      // 15: lstore 6
+      // 17: pop2
+      // 18: ldc2_w 2580764016676072860
+      // 1b: lload 2
+      // 1c: invokedynamic m (JJ)[Lsu/catlean/Module; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 21: astore 8
+      // 23: aload 1
+      // 24: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 27: instanceof net/minecraft/network/protocol/game/ClientboundPlayerPositionPacket
+      // 2a: aload 8
+      // 2c: ifnonnull 52
+      // 2f: ifeq b2
+      // 32: goto 3f
+      // 35: ldc2_w 2591990971638008123
+      // 38: lload 2
+      // 39: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3e: athrow
+      // 3f: aload 0
+      // 40: lload 6
+      // 42: invokevirtual su/catlean/NoRotate.J (J)Z
+      // 45: goto 52
+      // 48: ldc2_w 2591990971638008123
+      // 4b: lload 2
+      // 4c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 51: athrow
+      // 52: ifne b2
+      // 55: aload 1
+      // 56: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 59: astore 9
+      // 5b: aload 9
+      // 5d: checkcast net/minecraft/network/protocol/game/ClientboundPlayerPositionPacket
+      // 60: invokevirtual net/minecraft/network/protocol/game/ClientboundPlayerPositionPacket.change ()Lnet/minecraft/world/entity/PositionMoveRotation;
+      // 63: dup
+      // 64: sipush 10720
+      // 67: ldc2_w 4264275986726378873
+      // 6a: lload 2
+      // 6b: lxor
+      // 6c: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/NoRotate.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 71: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 74: astore 10
+      // 76: aload 9
+      // 78: dup
+      // 79: sipush 3653
+      // 7c: ldc2_w 8886908973960002270
+      // 7f: lload 2
+      // 80: lxor
+      // 81: invokedynamic x (IJ)Ljava/lang/String; bsm=su/catlean/NoRotate.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 86: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;Ljava/lang/String;)V
+      // 89: checkcast su/catlean/mixins/accessors/ClientboundPlayerPositionPacketAccessor
+      // 8c: new net/minecraft/world/entity/PositionMoveRotation
+      // 8f: dup
+      // 90: aload 10
+      // 92: invokevirtual net/minecraft/world/entity/PositionMoveRotation.position ()Lnet/minecraft/world/phys/Vec3;
+      // 95: aload 10
+      // 97: invokevirtual net/minecraft/world/entity/PositionMoveRotation.deltaMovement ()Lnet/minecraft/world/phys/Vec3;
+      // 9a: lload 4
+      // 9c: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 9f: invokevirtual net/minecraft/client/player/LocalPlayer.getYRot ()F
+      // a2: lload 4
+      // a4: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // a7: invokevirtual net/minecraft/client/player/LocalPlayer.getXRot ()F
+      // aa: invokespecial net/minecraft/world/entity/PositionMoveRotation.<init> (Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;FF)V
+      // ad: invokeinterface su/catlean/mixins/accessors/ClientboundPlayerPositionPacketAccessor.setChange (Lnet/minecraft/world/entity/PositionMoveRotation;)V 2
+      // b2: return
+

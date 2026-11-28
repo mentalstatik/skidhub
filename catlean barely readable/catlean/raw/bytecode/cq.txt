@@ -1,0 +1,228 @@
+=== public void m(long param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: lload 1
+      // 001: dup2
+      // 002: ldc2_w 75164960452737
+      // 005: lxor
+      // 006: lstore 3
+      // 007: dup2
+      // 008: ldc2_w 101984029819232
+      // 00b: lxor
+      // 00c: lstore 5
+      // 00e: pop2
+      // 00f: ldc2_w 3390045625920112232
+      // 012: lload 1
+      // 013: invokedynamic m (JJ)[Lsu/catlean/Module; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 018: aload 0
+      // 019: getfield su/catlean/cq.m Ljava/io/File;
+      // 01c: aload 0
+      // 01d: getfield su/catlean/cq.A Lkotlinx/serialization/json/Json;
+      // 020: astore 9
+      // 022: aload 0
+      // 023: lload 3
+      // 024: invokevirtual su/catlean/cq.i (J)Ljava/util/List;
+      // 027: checkcast java/lang/Iterable
+      // 02a: astore 12
+      // 02c: astore 21
+      // 02e: astore 7
+      // 030: bipush 0
+      // 031: istore 13
+      // 033: aload 12
+      // 035: astore 14
+      // 037: new java/util/ArrayList
+      // 03a: dup
+      // 03b: invokespecial java/util/ArrayList.<init> ()V
+      // 03e: checkcast java/util/Collection
+      // 041: astore 15
+      // 043: bipush 0
+      // 044: istore 16
+      // 046: aload 14
+      // 048: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 04d: astore 17
+      // 04f: aload 17
+      // 051: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 056: ifeq 0b0
+      // 059: aload 17
+      // 05b: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 060: astore 18
+      // 062: lload 1
+      // 063: lconst_0
+      // 064: lcmp
+      // 065: iflt 08c
+      // 068: aload 18
+      // 06a: instanceof su/catlean/v4
+      // 06d: aload 7
+      // 06f: ifnonnull 08b
+      // 072: ifeq 04f
+      // 075: goto 082
+      // 078: ldc2_w 3454236241585654229
+      // 07b: lload 1
+      // 07c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Exception; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 081: athrow
+      // 082: aload 15
+      // 084: aload 18
+      // 086: invokeinterface java/util/Collection.add (Ljava/lang/Object;)Z 2
+      // 08b: pop
+      // 08c: aload 7
+      // 08e: ifnull 04f
+      // 091: ldc2_w 3392052230743937112
+      // 094: lload 1
+      // 095: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 09a: istore 8
+      // 09c: iinc 8 1
+      // 09f: iload 8
+      // 0a1: lload 1
+      // 0a2: lconst_0
+      // 0a3: lcmp
+      // 0a4: iflt 06d
+      // 0a7: ldc2_w 3395003083287406089
+      // 0aa: lload 1
+      // 0ab: invokedynamic m (IJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b0: aload 15
+      // 0b2: checkcast java/util/List
+      // 0b5: nop
+      // 0b6: aload 21
+      // 0b8: swap
+      // 0b9: invokestatic kotlin/jvm/internal/TypeIntrinsics.asMutableList (Ljava/lang/Object;)Ljava/util/List;
+      // 0bc: astore 10
+      // 0be: aload 0
+      // 0bf: lload 3
+      // 0c0: invokevirtual su/catlean/cq.i (J)Ljava/util/List;
+      // 0c3: checkcast java/lang/Iterable
+      // 0c6: astore 13
+      // 0c8: astore 21
+      // 0ca: bipush 0
+      // 0cb: istore 14
+      // 0cd: aload 13
+      // 0cf: astore 15
+      // 0d1: new java/util/ArrayList
+      // 0d4: dup
+      // 0d5: invokespecial java/util/ArrayList.<init> ()V
+      // 0d8: checkcast java/util/Collection
+      // 0db: astore 16
+      // 0dd: bipush 0
+      // 0de: istore 17
+      // 0e0: aload 15
+      // 0e2: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 0e7: astore 18
+      // 0e9: aload 18
+      // 0eb: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 0f0: ifeq 12b
+      // 0f3: aload 18
+      // 0f5: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 0fa: astore 19
+      // 0fc: lload 1
+      // 0fd: lconst_0
+      // 0fe: lcmp
+      // 0ff: iflt 126
+      // 102: aload 19
+      // 104: instanceof su/catlean/vx
+      // 107: aload 7
+      // 109: ifnonnull 125
+      // 10c: ifeq 0e9
+      // 10f: goto 11c
+      // 112: ldc2_w 3454236241585654229
+      // 115: lload 1
+      // 116: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Exception; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 11b: athrow
+      // 11c: aload 16
+      // 11e: aload 19
+      // 120: invokeinterface java/util/Collection.add (Ljava/lang/Object;)Z 2
+      // 125: pop
+      // 126: aload 7
+      // 128: ifnull 0e9
+      // 12b: aload 16
+      // 12d: checkcast java/util/List
+      // 130: nop
+      // 131: aload 21
+      // 133: swap
+      // 134: invokestatic kotlin/jvm/internal/TypeIntrinsics.asMutableList (Ljava/lang/Object;)Ljava/util/List;
+      // 137: astore 11
+      // 139: lload 1
+      // 13a: lconst_0
+      // 13b: lcmp
+      // 13c: iflt 0fa
+      // 13f: aload 0
+      // 140: lload 3
+      // 141: invokevirtual su/catlean/cq.i (J)Ljava/util/List;
+      // 144: checkcast java/lang/Iterable
+      // 147: astore 14
+      // 149: astore 21
+      // 14b: bipush 0
+      // 14c: istore 15
+      // 14e: aload 14
+      // 150: astore 16
+      // 152: new java/util/ArrayList
+      // 155: dup
+      // 156: invokespecial java/util/ArrayList.<init> ()V
+      // 159: checkcast java/util/Collection
+      // 15c: astore 17
+      // 15e: bipush 0
+      // 15f: istore 18
+      // 161: aload 16
+      // 163: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 168: astore 19
+      // 16a: aload 19
+      // 16c: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 171: ifeq 1ac
+      // 174: aload 19
+      // 176: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 17b: astore 20
+      // 17d: lload 1
+      // 17e: lconst_0
+      // 17f: lcmp
+      // 180: iflt 1a7
+      // 183: aload 20
+      // 185: instanceof su/catlean/tw
+      // 188: aload 7
+      // 18a: ifnonnull 1a6
+      // 18d: ifeq 16a
+      // 190: goto 19d
+      // 193: ldc2_w 3454236241585654229
+      // 196: lload 1
+      // 197: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/Exception; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 19c: athrow
+      // 19d: aload 17
+      // 19f: aload 20
+      // 1a1: invokeinterface java/util/Collection.add (Ljava/lang/Object;)Z 2
+      // 1a6: pop
+      // 1a7: aload 7
+      // 1a9: ifnull 16a
+      // 1ac: aload 17
+      // 1ae: checkcast java/util/List
+      // 1b1: nop
+      // 1b2: aload 21
+      // 1b4: swap
+      // 1b5: invokestatic kotlin/jvm/internal/TypeIntrinsics.asMutableList (Ljava/lang/Object;)Ljava/util/List;
+      // 1b8: astore 12
+      // 1ba: lload 1
+      // 1bb: lconst_0
+      // 1bc: lcmp
+      // 1bd: iflt 17b
+      // 1c0: new su/catlean/te
+      // 1c3: dup
+      // 1c4: aload 12
+      // 1c6: aload 10
+      // 1c8: aload 11
+      // 1ca: lload 5
+      // 1cc: invokespecial su/catlean/te.<init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;J)V
+      // 1cf: astore 10
+      // 1d1: nop
+      // 1d2: bipush 0
+      // 1d3: istore 11
+      // 1d5: aload 9
+      // 1d7: aload 9
+      // 1d9: invokevirtual kotlinx/serialization/json/Json.getSerializersModule ()Lkotlinx/serialization/modules/SerializersModule;
+      // 1dc: pop
+      // 1dd: getstatic su/catlean/te.O Lsu/catlean/t7;
+      // 1e0: invokevirtual su/catlean/t7.X ()Lkotlinx/serialization/KSerializer;
+      // 1e3: checkcast kotlinx/serialization/SerializationStrategy
+      // 1e6: aload 10
+      // 1e8: invokevirtual kotlinx/serialization/json/Json.encodeToString (Lkotlinx/serialization/SerializationStrategy;Ljava/lang/Object;)Ljava/lang/String;
+      // 1eb: aconst_null
+      // 1ec: bipush 2
+      // 1ed: aconst_null
+      // 1ee: invokestatic kotlin/io/FilesKt.writeText$default (Ljava/io/File;Ljava/lang/String;Ljava/nio/charset/Charset;ILjava/lang/Object;)V
+      // 1f1: return
+

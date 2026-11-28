@@ -1,0 +1,134 @@
+=== public final String x(@NotNull String param1, short param2, @NotNull Number param3, short param4, int param5, @NotNull String param6) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: iload 2
+      // 001: i2l
+      // 002: bipush 48
+      // 004: lshl
+      // 005: iload 4
+      // 007: i2l
+      // 008: bipush 48
+      // 00a: lshl
+      // 00b: bipush 16
+      // 00d: lushr
+      // 00e: lor
+      // 00f: iload 5
+      // 011: i2l
+      // 012: bipush 32
+      // 014: lshl
+      // 015: bipush 32
+      // 017: lushr
+      // 018: lor
+      // 019: getstatic su/catlean/k9.a J
+      // 01c: lxor
+      // 01d: lstore 7
+      // 01f: aload 1
+      // 020: sipush 26736
+      // 023: ldc2_w 2475861797850691411
+      // 026: lload 7
+      // 028: lxor
+      // 029: invokedynamic d (IJ)Ljava/lang/String; bsm=su/catlean/k9.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 02e: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 031: ldc2_w 6761559643454730847
+      // 034: lload 7
+      // 036: invokedynamic m (JJ)[Lsu/catlean/Module; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 03b: aload 3
+      // 03c: sipush 15358
+      // 03f: ldc2_w 7984661714852472031
+      // 042: lload 7
+      // 044: lxor
+      // 045: invokedynamic d (IJ)Ljava/lang/String; bsm=su/catlean/k9.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 04a: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 04d: aload 6
+      // 04f: sipush 21177
+      // 052: ldc2_w 6866329950015458713
+      // 055: lload 7
+      // 057: lxor
+      // 058: invokedynamic d (IJ)Ljava/lang/String; bsm=su/catlean/k9.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 05d: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 060: getstatic su/catlean/k9.R Ljava/util/List;
+      // 063: checkcast java/lang/Iterable
+      // 066: astore 11
+      // 068: bipush 0
+      // 069: istore 12
+      // 06b: astore 9
+      // 06d: aload 11
+      // 06f: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 074: astore 13
+      // 076: aload 13
+      // 078: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 07d: ifeq 0e7
+      // 080: aload 13
+      // 082: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 087: astore 14
+      // 089: aload 14
+      // 08b: checkcast su/catlean/ig
+      // 08e: astore 15
+      // 090: bipush 0
+      // 091: istore 16
+      // 093: aload 15
+      // 095: invokevirtual su/catlean/ig.y ()Ljava/lang/String;
+      // 098: aload 1
+      // 099: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 09c: aload 9
+      // 09e: ifnull 0bb
+      // 0a1: ifeq 0d5
+      // 0a4: aload 3
+      // 0a5: aload 15
+      // 0a7: invokevirtual su/catlean/ig.M ()Ljava/lang/Number;
+      // 0aa: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 0ad: goto 0bb
+      // 0b0: ldc2_w 6741614072227789617
+      // 0b3: lload 7
+      // 0b5: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ba: athrow
+      // 0bb: aload 9
+      // 0bd: ifnull 0d2
+      // 0c0: ifeq 0d5
+      // 0c3: goto 0d1
+      // 0c6: ldc2_w 6741614072227789617
+      // 0c9: lload 7
+      // 0cb: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d0: athrow
+      // 0d1: bipush 1
+      // 0d2: goto 0d6
+      // 0d5: bipush 0
+      // 0d6: ifeq 076
+      // 0d9: aload 14
+      // 0db: iload 2
+      // 0dc: iflt 087
+      // 0df: aload 9
+      // 0e1: ifnull 08b
+      // 0e4: goto 0e8
+      // 0e7: aconst_null
+      // 0e8: checkcast su/catlean/ig
+      // 0eb: dup
+      // 0ec: ifnull 104
+      // 0ef: invokevirtual su/catlean/ig.F ()Ljava/lang/String;
+      // 0f2: dup
+      // 0f3: ifnonnull 115
+      // 0f6: goto 104
+      // 0f9: ldc2_w 6741614072227789617
+      // 0fc: lload 7
+      // 0fe: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 103: athrow
+      // 104: pop
+      // 105: aload 6
+      // 107: goto 115
+      // 10a: ldc2_w 6741614072227789617
+      // 10d: lload 7
+      // 10f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 114: athrow
+      // 115: aload 9
+      // 117: ifnonnull 135
+      // 11a: ldc2_w 6734378437526743918
+      // 11d: lload 7
+      // 11f: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 124: istore 10
+      // 126: iinc 10 1
+      // 129: iload 10
+      // 12b: ldc2_w 6737674856999343253
+      // 12e: lload 7
+      // 130: invokedynamic m (IJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 135: areturn
+

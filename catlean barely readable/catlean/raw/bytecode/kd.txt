@@ -1,0 +1,173 @@
+=== /** @deprecated */
+// $VF: synthetic class
+
+=== public final oh r(@NotNull Decoder param1, long param2) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/kd.a J
+      // 003: lload 2
+      // 004: lxor
+      // 005: lstore 2
+      // 006: lload 2
+      // 007: dup2
+      // 008: ldc2_w 103702769375148
+      // 00b: lxor
+      // 00c: lstore 4
+      // 00e: pop2
+      // 00f: ldc2_w 4629758613017701354
+      // 012: lload 2
+      // 013: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 018: aload 1
+      // 019: sipush 1280
+      // 01c: ldc2_w 8027555699763705150
+      // 01f: lload 2
+      // 020: lxor
+      // 021: invokedynamic k (IJ)Ljava/lang/String; bsm=su/catlean/kd.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 026: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 029: getstatic su/catlean/kd.N Lkotlinx/serialization/descriptors/SerialDescriptor;
+      // 02c: astore 7
+      // 02e: bipush 1
+      // 02f: istore 8
+      // 031: istore 6
+      // 033: bipush 0
+      // 034: istore 10
+      // 036: lconst_0
+      // 037: lstore 11
+      // 039: aconst_null
+      // 03a: astore 13
+      // 03c: aload 1
+      // 03d: aload 7
+      // 03f: invokeinterface kotlinx/serialization/encoding/Decoder.beginStructure (Lkotlinx/serialization/descriptors/SerialDescriptor;)Lkotlinx/serialization/encoding/CompositeDecoder; 2
+      // 044: astore 14
+      // 046: aload 14
+      // 048: invokeinterface kotlinx/serialization/encoding/CompositeDecoder.decodeSequentially ()Z 1
+      // 04d: iload 6
+      // 04f: ifeq 072
+      // 052: ifeq 09c
+      // 055: goto 062
+      // 058: ldc2_w 4663630163227472468
+      // 05b: lload 2
+      // 05c: invokedynamic m (Ljava/lang/Object;JJ)Lkotlinx/serialization/UnknownFieldException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 061: athrow
+      // 062: aload 14
+      // 064: aload 7
+      // 066: bipush 0
+      // 067: invokeinterface kotlinx/serialization/encoding/CompositeDecoder.decodeLongElement (Lkotlinx/serialization/descriptors/SerialDescriptor;I)J 3
+      // 06c: lstore 11
+      // 06e: iload 10
+      // 070: bipush 1
+      // 071: ior
+      // 072: istore 10
+      // 074: aload 14
+      // 076: aload 7
+      // 078: bipush 1
+      // 079: getstatic kotlinx/serialization/internal/LongSerializer.INSTANCE Lkotlinx/serialization/internal/LongSerializer;
+      // 07c: checkcast kotlinx/serialization/DeserializationStrategy
+      // 07f: aload 13
+      // 081: invokeinterface kotlinx/serialization/encoding/CompositeDecoder.decodeNullableSerializableElement (Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/DeserializationStrategy;Ljava/lang/Object;)Ljava/lang/Object; 5
+      // 086: checkcast java/lang/Long
+      // 089: astore 13
+      // 08b: iload 10
+      // 08d: bipush 2
+      // 08e: ior
+      // 08f: istore 10
+      // 091: iload 6
+      // 093: lload 2
+      // 094: lconst_0
+      // 095: lcmp
+      // 096: iflt 09e
+      // 099: ifne 15f
+      // 09c: iload 8
+      // 09e: ifeq 15f
+      // 0a1: goto 0ae
+      // 0a4: ldc2_w 4663630163227472468
+      // 0a7: lload 2
+      // 0a8: invokedynamic m (Ljava/lang/Object;JJ)Lkotlinx/serialization/UnknownFieldException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ad: athrow
+      // 0ae: aload 14
+      // 0b0: aload 7
+      // 0b2: invokeinterface kotlinx/serialization/encoding/CompositeDecoder.decodeElementIndex (Lkotlinx/serialization/descriptors/SerialDescriptor;)I 2
+      // 0b7: istore 9
+      // 0b9: iload 6
+      // 0bb: lload 2
+      // 0bc: lconst_0
+      // 0bd: lcmp
+      // 0be: iflt 0c6
+      // 0c1: ifeq 168
+      // 0c4: iload 9
+      // 0c6: lload 2
+      // 0c7: lconst_0
+      // 0c8: lcmp
+      // 0c9: iflt 107
+      // 0cc: iload 6
+      // 0ce: ifeq 103
+      // 0d1: goto 0de
+      // 0d4: ldc2_w 4663630163227472468
+      // 0d7: lload 2
+      // 0d8: invokedynamic m (Ljava/lang/Object;JJ)Lkotlinx/serialization/UnknownFieldException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0dd: athrow
+      // 0de: tableswitch 113 -1 1 36 50 79
+      // 0f8: ldc2_w 4663630163227472468
+      // 0fb: lload 2
+      // 0fc: invokedynamic m (Ljava/lang/Object;JJ)Lkotlinx/serialization/UnknownFieldException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 101: athrow
+      // 102: bipush 0
+      // 103: istore 8
+      // 105: iload 6
+      // 107: lload 2
+      // 108: lconst_0
+      // 109: lcmp
+      // 10a: iflt 124
+      // 10d: ifne 09c
+      // 110: aload 14
+      // 112: aload 7
+      // 114: bipush 0
+      // 115: invokeinterface kotlinx/serialization/encoding/CompositeDecoder.decodeLongElement (Lkotlinx/serialization/descriptors/SerialDescriptor;I)J 3
+      // 11a: lstore 11
+      // 11c: iload 10
+      // 11e: bipush 1
+      // 11f: ior
+      // 120: istore 10
+      // 122: iload 6
+      // 124: lload 2
+      // 125: lconst_0
+      // 126: lcmp
+      // 127: ifle 14c
+      // 12a: ifne 09c
+      // 12d: aload 14
+      // 12f: aload 7
+      // 131: bipush 1
+      // 132: getstatic kotlinx/serialization/internal/LongSerializer.INSTANCE Lkotlinx/serialization/internal/LongSerializer;
+      // 135: checkcast kotlinx/serialization/DeserializationStrategy
+      // 138: aload 13
+      // 13a: invokeinterface kotlinx/serialization/encoding/CompositeDecoder.decodeNullableSerializableElement (Lkotlinx/serialization/descriptors/SerialDescriptor;ILkotlinx/serialization/DeserializationStrategy;Ljava/lang/Object;)Ljava/lang/Object; 5
+      // 13f: checkcast java/lang/Long
+      // 142: astore 13
+      // 144: iload 10
+      // 146: bipush 2
+      // 147: ior
+      // 148: istore 10
+      // 14a: iload 6
+      // 14c: ifne 09c
+      // 14f: new kotlinx/serialization/UnknownFieldException
+      // 152: dup
+      // 153: iload 9
+      // 155: invokespecial kotlinx/serialization/UnknownFieldException.<init> (I)V
+      // 158: lload 2
+      // 159: lconst_0
+      // 15a: lcmp
+      // 15b: ifle 13f
+      // 15e: athrow
+      // 15f: aload 14
+      // 161: aload 7
+      // 163: invokeinterface kotlinx/serialization/encoding/CompositeDecoder.endStructure (Lkotlinx/serialization/descriptors/SerialDescriptor;)V 2
+      // 168: new su/catlean/oh
+      // 16b: dup
+      // 16c: iload 10
+      // 16e: lload 11
+      // 170: lload 4
+      // 172: aload 13
+      // 174: aconst_null
+      // 175: invokespecial su/catlean/oh.<init> (IJJLjava/lang/Long;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V
+      // 178: areturn
+

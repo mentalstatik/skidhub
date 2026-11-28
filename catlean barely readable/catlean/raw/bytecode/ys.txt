@@ -1,0 +1,124 @@
+=== public static final int G(long param0, @NotNull String param2) {
+      // $VF: Couldn't be decompiled
+      // java.lang.NullPointerException: Cannot invoke "org.jetbrains.java.decompiler.code.cfg.ExceptionRangeCFG.isCircular()" because "range" is null
+      // Bytecode:
+      // 00: getstatic su/catlean/ys.a J
+      // 03: lload 0
+      // 04: lxor
+      // 05: lstore 0
+      // 06: aload 2
+      // 07: getstatic su/catlean/ys.b Ljava/lang/String;
+      // 0a: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0d: ldc2_w -5208153283296387646
+      // 10: lload 0
+      // 11: invokedynamic m (JJ)[I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 16: aload 2
+      // 17: checkcast java/lang/CharSequence
+      // 1a: bipush 2
+      // 1b: anewarray 192
+      // 1e: astore 6
+      // 20: aload 6
+      // 22: bipush 0
+      // 23: ldc "+"
+      // 25: aastore
+      // 26: aload 6
+      // 28: bipush 1
+      // 29: ldc "."
+      // 2b: aastore
+      // 2c: aload 6
+      // 2e: bipush 0
+      // 2f: bipush 0
+      // 30: getstatic su/catlean/ys.c J
+      // 33: l2i
+      // 34: aconst_null
+      // 35: invokestatic kotlin/text/StringsKt.split$default (Ljava/lang/CharSequence;[Ljava/lang/String;ZIILjava/lang/Object;)Ljava/util/List;
+      // 38: astore 5
+      // 3a: astore 3
+      // 3b: dconst_0
+      // 3c: dstore 16
+      // 3e: aload 5
+      // 40: checkcast java/lang/Iterable
+      // 43: invokestatic kotlin/collections/CollectionsKt.reversed (Ljava/lang/Iterable;)Ljava/util/List;
+      // 46: checkcast java/lang/Iterable
+      // 49: astore 7
+      // 4b: bipush 0
+      // 4c: istore 8
+      // 4e: bipush 0
+      // 4f: istore 9
+      // 51: aload 7
+      // 53: invokeinterface java/lang/Iterable.iterator ()Ljava/util/Iterator; 1
+      // 58: astore 10
+      // 5a: aload 10
+      // 5c: invokeinterface java/util/Iterator.hasNext ()Z 1
+      // 61: ifeq f2
+      // 64: aload 10
+      // 66: invokeinterface java/util/Iterator.next ()Ljava/lang/Object; 1
+      // 6b: astore 11
+      // 6d: iload 9
+      // 6f: iinc 9 1
+      // 72: istore 12
+      // 74: iload 12
+      // 76: aload 3
+      // 77: lload 0
+      // 78: lconst_0
+      // 79: lcmp
+      // 7a: ifle 81
+      // 7d: ifnull f6
+      // 80: aload 3
+      // 81: lload 0
+      // 82: lconst_0
+      // 83: lcmp
+      // 84: iflt ae
+      // 87: ifnull ac
+      // 8a: goto 97
+      // 8d: ldc2_w -5203623621399581502
+      // 90: lload 0
+      // 91: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 96: athrow
+      // 97: ifge aa
+      // 9a: goto a7
+      // 9d: ldc2_w -5203623621399581502
+      // a0: lload 0
+      // a1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // a6: athrow
+      // a7: invokestatic kotlin/collections/CollectionsKt.throwIndexOverflow ()V
+      // aa: iload 12
+      // ac: aload 11
+      // ae: checkcast java/lang/String
+      // b1: astore 13
+      // b3: istore 14
+      // b5: bipush 0
+      // b6: istore 15
+      // b8: dload 16
+      // ba: ldc2_w 10.0
+      // bd: iload 14
+      // bf: i2d
+      // c0: invokestatic java/lang/Math.pow (DD)D
+      // c3: aload 13
+      // c5: invokestatic java/lang/Integer.parseInt (Ljava/lang/String;)I
+      // c8: i2d
+      // c9: dmul
+      // ca: dadd
+      // cb: dstore 16
+      // cd: nop
+      // ce: nop
+      // cf: aload 3
+      // d0: ifnonnull 5a
+      // d3: ldc2_w -5249410338200354499
+      // d6: lload 0
+      // d7: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // dc: istore 4
+      // de: iinc 4 1
+      // e1: iload 4
+      // e3: lload 0
+      // e4: lconst_0
+      // e5: lcmp
+      // e6: ifle 76
+      // e9: ldc2_w -5201078076534145338
+      // ec: lload 0
+      // ed: invokedynamic m (IJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // f2: nop
+      // f3: dload 16
+      // f5: d2i
+      // f6: ireturn
+

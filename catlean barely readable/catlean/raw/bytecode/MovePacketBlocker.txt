@@ -1,0 +1,112 @@
+=== private final void B(SendPacket param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/MovePacketBlocker.a J
+      // 003: ldc2_w 39617564455279
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 124833473058620
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 89621306585460
+      // 014: lxor
+      // 015: lstore 6
+      // 017: pop2
+      // 018: ldc2_w 1940111774903607115
+      // 01b: lload 2
+      // 01c: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 021: istore 8
+      // 023: aload 1
+      // 024: invokevirtual su/catlean/api/event/events/network/SendPacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 027: instanceof net/minecraft/network/protocol/game/ServerboundMovePlayerPacket
+      // 02a: iload 8
+      // 02c: ifne 099
+      // 02f: ifeq 092
+      // 032: goto 03f
+      // 035: ldc2_w 1933228970754506915
+      // 038: lload 2
+      // 039: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 03e: athrow
+      // 03f: aload 0
+      // 040: lload 6
+      // 042: invokespecial su/catlean/MovePacketBlocker.X (J)Z
+      // 045: iload 8
+      // 047: ifne 099
+      // 04a: goto 057
+      // 04d: ldc2_w 1933228970754506915
+      // 050: lload 2
+      // 051: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 056: athrow
+      // 057: ifeq 092
+      // 05a: goto 067
+      // 05d: ldc2_w 1933228970754506915
+      // 060: lload 2
+      // 061: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 066: athrow
+      // 067: aload 1
+      // 068: invokevirtual su/catlean/api/event/events/network/SendPacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 06b: dup
+      // 06c: sipush 27565
+      // 06f: ldc2_w 7271867456890114421
+      // 072: lload 2
+      // 073: lxor
+      // 074: invokedynamic f (IJ)Ljava/lang/String; bsm=su/catlean/MovePacketBlocker.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 079: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;Ljava/lang/String;)V
+      // 07c: checkcast su/catlean/mixins/accessors/ServerboundMovePlayerPacketAccessor
+      // 07f: bipush 0
+      // 080: invokeinterface su/catlean/mixins/accessors/ServerboundMovePlayerPacketAccessor.setGround (Z)V 2
+      // 085: goto 092
+      // 088: ldc2_w 1933228970754506915
+      // 08b: lload 2
+      // 08c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 091: athrow
+      // 092: aload 1
+      // 093: invokevirtual su/catlean/api/event/events/network/SendPacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 096: instanceof net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket
+      // 099: iload 8
+      // 09b: ifne 0c1
+      // 09e: ifeq 104
+      // 0a1: goto 0ae
+      // 0a4: ldc2_w 1933228970754506915
+      // 0a7: lload 2
+      // 0a8: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0ad: athrow
+      // 0ae: aload 0
+      // 0af: lload 4
+      // 0b1: invokespecial su/catlean/MovePacketBlocker.t (J)Z
+      // 0b4: goto 0c1
+      // 0b7: ldc2_w 1933228970754506915
+      // 0ba: lload 2
+      // 0bb: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c0: athrow
+      // 0c1: ifeq 104
+      // 0c4: aload 1
+      // 0c5: iload 8
+      // 0c7: ifne 101
+      // 0ca: goto 0d7
+      // 0cd: ldc2_w 1933228970754506915
+      // 0d0: lload 2
+      // 0d1: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d6: athrow
+      // 0d7: invokevirtual su/catlean/api/event/events/network/SendPacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 0da: checkcast net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket
+      // 0dd: invokevirtual net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket.getAction ()Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      // 0e0: getstatic net/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action.START_SPRINTING Lnet/minecraft/network/protocol/game/ServerboundPlayerCommandPacket$Action;
+      // 0e3: if_acmpne 104
+      // 0e6: goto 0f3
+      // 0e9: ldc2_w 1933228970754506915
+      // 0ec: lload 2
+      // 0ed: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f2: athrow
+      // 0f3: aload 1
+      // 0f4: goto 101
+      // 0f7: ldc2_w 1933228970754506915
+      // 0fa: lload 2
+      // 0fb: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 100: athrow
+      // 101: invokevirtual su/catlean/api/event/events/network/SendPacket.cancel ()V
+      // 104: return
+

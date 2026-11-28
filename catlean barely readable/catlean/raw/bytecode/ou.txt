@@ -1,0 +1,403 @@
+=== public VertexConsumer addVertex(float param1, float param2, float param3) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/ou.a J
+      // 003: ldc2_w 56236696201145
+      // 006: lxor
+      // 007: lstore 4
+      // 009: lload 4
+      // 00b: dup2
+      // 00c: ldc2_w 89052787783918
+      // 00f: lxor
+      // 010: dup2
+      // 011: bipush 32
+      // 013: lushr
+      // 014: l2i
+      // 015: istore 6
+      // 017: dup2
+      // 018: bipush 32
+      // 01a: lshl
+      // 01b: bipush 48
+      // 01d: lushr
+      // 01e: l2i
+      // 01f: istore 7
+      // 021: dup2
+      // 022: bipush 48
+      // 024: lshl
+      // 025: bipush 48
+      // 027: lushr
+      // 028: l2i
+      // 029: istore 8
+      // 02b: pop2
+      // 02c: dup2
+      // 02d: ldc2_w 45366309365238
+      // 030: lxor
+      // 031: lstore 9
+      // 033: pop2
+      // 034: aload 0
+      // 035: getfield su/catlean/ou.G [F
+      // 038: aload 0
+      // 039: getfield su/catlean/ou.n I
+      // 03c: fload 1
+      // 03d: fastore
+      // 03e: aload 0
+      // 03f: getfield su/catlean/ou.i [F
+      // 042: aload 0
+      // 043: getfield su/catlean/ou.n I
+      // 046: fload 2
+      // 047: fastore
+      // 048: ldc2_w 8427220498205979903
+      // 04b: lload 4
+      // 04d: invokedynamic m (JJ)Z bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 052: aload 0
+      // 053: getfield su/catlean/ou.y [F
+      // 056: aload 0
+      // 057: getfield su/catlean/ou.n I
+      // 05a: fload 3
+      // 05b: fastore
+      // 05c: aload 0
+      // 05d: getfield su/catlean/ou.n I
+      // 060: istore 12
+      // 062: aload 0
+      // 063: iload 12
+      // 065: bipush 1
+      // 066: iadd
+      // 067: putfield su/catlean/ou.n I
+      // 06a: istore 11
+      // 06c: aload 0
+      // 06d: iload 11
+      // 06f: ifne 2d2
+      // 072: getfield su/catlean/ou.n I
+      // 075: bipush 4
+      // 076: if_icmpne 2ce
+      // 079: goto 087
+      // 07c: ldc2_w 8402784448759332650
+      // 07f: lload 4
+      // 081: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 086: athrow
+      // 087: aload 0
+      // 088: getfield su/catlean/ou.T Lsu/catlean/c2;
+      // 08b: getstatic su/catlean/c2.FILL Lsu/catlean/c2;
+      // 08e: iload 11
+      // 090: ifne 17b
+      // 093: goto 0a1
+      // 096: ldc2_w 8402784448759332650
+      // 099: lload 4
+      // 09b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0a0: athrow
+      // 0a1: if_acmpne 161
+      // 0a4: goto 0b2
+      // 0a7: ldc2_w 8402784448759332650
+      // 0aa: lload 4
+      // 0ac: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b1: athrow
+      // 0b2: aload 0
+      // 0b3: getfield su/catlean/ou.p Lsu/catlean/wg;
+      // 0b6: aload 0
+      // 0b7: getfield su/catlean/ou.G [F
+      // 0ba: bipush 0
+      // 0bb: faload
+      // 0bc: aload 0
+      // 0bd: getfield su/catlean/ou.i [F
+      // 0c0: bipush 0
+      // 0c1: faload
+      // 0c2: aload 0
+      // 0c3: getfield su/catlean/ou.y [F
+      // 0c6: bipush 0
+      // 0c7: faload
+      // 0c8: iload 6
+      // 0ca: swap
+      // 0cb: iload 7
+      // 0cd: swap
+      // 0ce: iload 8
+      // 0d0: i2c
+      // 0d1: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 0d4: aload 0
+      // 0d5: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 0d8: lload 9
+      // 0da: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 0dd: aload 0
+      // 0de: getfield su/catlean/ou.G [F
+      // 0e1: bipush 1
+      // 0e2: faload
+      // 0e3: aload 0
+      // 0e4: getfield su/catlean/ou.i [F
+      // 0e7: bipush 1
+      // 0e8: faload
+      // 0e9: aload 0
+      // 0ea: getfield su/catlean/ou.y [F
+      // 0ed: bipush 1
+      // 0ee: faload
+      // 0ef: iload 6
+      // 0f1: swap
+      // 0f2: iload 7
+      // 0f4: swap
+      // 0f5: iload 8
+      // 0f7: i2c
+      // 0f8: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 0fb: aload 0
+      // 0fc: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 0ff: lload 9
+      // 101: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 104: aload 0
+      // 105: getfield su/catlean/ou.G [F
+      // 108: bipush 2
+      // 109: faload
+      // 10a: aload 0
+      // 10b: getfield su/catlean/ou.i [F
+      // 10e: bipush 2
+      // 10f: faload
+      // 110: aload 0
+      // 111: getfield su/catlean/ou.y [F
+      // 114: bipush 2
+      // 115: faload
+      // 116: iload 6
+      // 118: swap
+      // 119: iload 7
+      // 11b: swap
+      // 11c: iload 8
+      // 11e: i2c
+      // 11f: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 122: aload 0
+      // 123: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 126: lload 9
+      // 128: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 12b: aload 0
+      // 12c: getfield su/catlean/ou.G [F
+      // 12f: bipush 3
+      // 130: faload
+      // 131: aload 0
+      // 132: getfield su/catlean/ou.i [F
+      // 135: bipush 3
+      // 136: faload
+      // 137: aload 0
+      // 138: getfield su/catlean/ou.y [F
+      // 13b: bipush 3
+      // 13c: faload
+      // 13d: iload 6
+      // 13f: swap
+      // 140: iload 7
+      // 142: swap
+      // 143: iload 8
+      // 145: i2c
+      // 146: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 149: aload 0
+      // 14a: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 14d: lload 9
+      // 14f: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 152: pop
+      // 153: goto 161
+      // 156: ldc2_w 8402784448759332650
+      // 159: lload 4
+      // 15b: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 160: athrow
+      // 161: aload 0
+      // 162: iload 11
+      // 164: ifne 2ca
+      // 167: getfield su/catlean/ou.T Lsu/catlean/c2;
+      // 16a: getstatic su/catlean/c2.OUTLINE Lsu/catlean/c2;
+      // 16d: goto 17b
+      // 170: ldc2_w 8402784448759332650
+      // 173: lload 4
+      // 175: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 17a: athrow
+      // 17b: if_acmpne 2c9
+      // 17e: aload 0
+      // 17f: getfield su/catlean/ou.p Lsu/catlean/wg;
+      // 182: aload 0
+      // 183: getfield su/catlean/ou.G [F
+      // 186: bipush 0
+      // 187: faload
+      // 188: aload 0
+      // 189: getfield su/catlean/ou.i [F
+      // 18c: bipush 0
+      // 18d: faload
+      // 18e: aload 0
+      // 18f: getfield su/catlean/ou.y [F
+      // 192: bipush 0
+      // 193: faload
+      // 194: iload 6
+      // 196: swap
+      // 197: iload 7
+      // 199: swap
+      // 19a: iload 8
+      // 19c: i2c
+      // 19d: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1a0: aload 0
+      // 1a1: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 1a4: lload 9
+      // 1a6: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1a9: aload 0
+      // 1aa: getfield su/catlean/ou.G [F
+      // 1ad: bipush 1
+      // 1ae: faload
+      // 1af: aload 0
+      // 1b0: getfield su/catlean/ou.i [F
+      // 1b3: bipush 1
+      // 1b4: faload
+      // 1b5: aload 0
+      // 1b6: getfield su/catlean/ou.y [F
+      // 1b9: bipush 1
+      // 1ba: faload
+      // 1bb: iload 6
+      // 1bd: swap
+      // 1be: iload 7
+      // 1c0: swap
+      // 1c1: iload 8
+      // 1c3: i2c
+      // 1c4: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1c7: aload 0
+      // 1c8: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 1cb: lload 9
+      // 1cd: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1d0: aload 0
+      // 1d1: getfield su/catlean/ou.G [F
+      // 1d4: bipush 1
+      // 1d5: faload
+      // 1d6: aload 0
+      // 1d7: getfield su/catlean/ou.i [F
+      // 1da: bipush 1
+      // 1db: faload
+      // 1dc: aload 0
+      // 1dd: getfield su/catlean/ou.y [F
+      // 1e0: bipush 1
+      // 1e1: faload
+      // 1e2: iload 6
+      // 1e4: swap
+      // 1e5: iload 7
+      // 1e7: swap
+      // 1e8: iload 8
+      // 1ea: i2c
+      // 1eb: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 1ee: aload 0
+      // 1ef: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 1f2: lload 9
+      // 1f4: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 1f7: aload 0
+      // 1f8: getfield su/catlean/ou.G [F
+      // 1fb: bipush 2
+      // 1fc: faload
+      // 1fd: aload 0
+      // 1fe: getfield su/catlean/ou.i [F
+      // 201: bipush 2
+      // 202: faload
+      // 203: aload 0
+      // 204: getfield su/catlean/ou.y [F
+      // 207: bipush 2
+      // 208: faload
+      // 209: iload 6
+      // 20b: swap
+      // 20c: iload 7
+      // 20e: swap
+      // 20f: iload 8
+      // 211: i2c
+      // 212: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 215: aload 0
+      // 216: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 219: lload 9
+      // 21b: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 21e: aload 0
+      // 21f: getfield su/catlean/ou.G [F
+      // 222: bipush 2
+      // 223: faload
+      // 224: aload 0
+      // 225: getfield su/catlean/ou.i [F
+      // 228: bipush 2
+      // 229: faload
+      // 22a: aload 0
+      // 22b: getfield su/catlean/ou.y [F
+      // 22e: bipush 2
+      // 22f: faload
+      // 230: iload 6
+      // 232: swap
+      // 233: iload 7
+      // 235: swap
+      // 236: iload 8
+      // 238: i2c
+      // 239: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 23c: aload 0
+      // 23d: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 240: lload 9
+      // 242: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 245: aload 0
+      // 246: getfield su/catlean/ou.G [F
+      // 249: bipush 3
+      // 24a: faload
+      // 24b: aload 0
+      // 24c: getfield su/catlean/ou.i [F
+      // 24f: bipush 3
+      // 250: faload
+      // 251: aload 0
+      // 252: getfield su/catlean/ou.y [F
+      // 255: bipush 3
+      // 256: faload
+      // 257: iload 6
+      // 259: swap
+      // 25a: iload 7
+      // 25c: swap
+      // 25d: iload 8
+      // 25f: i2c
+      // 260: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 263: aload 0
+      // 264: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 267: lload 9
+      // 269: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 26c: aload 0
+      // 26d: getfield su/catlean/ou.G [F
+      // 270: bipush 0
+      // 271: faload
+      // 272: aload 0
+      // 273: getfield su/catlean/ou.i [F
+      // 276: bipush 0
+      // 277: faload
+      // 278: aload 0
+      // 279: getfield su/catlean/ou.y [F
+      // 27c: bipush 0
+      // 27d: faload
+      // 27e: iload 6
+      // 280: swap
+      // 281: iload 7
+      // 283: swap
+      // 284: iload 8
+      // 286: i2c
+      // 287: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 28a: aload 0
+      // 28b: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 28e: lload 9
+      // 290: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 293: aload 0
+      // 294: getfield su/catlean/ou.G [F
+      // 297: bipush 0
+      // 298: faload
+      // 299: aload 0
+      // 29a: getfield su/catlean/ou.i [F
+      // 29d: bipush 0
+      // 29e: faload
+      // 29f: aload 0
+      // 2a0: getfield su/catlean/ou.y [F
+      // 2a3: bipush 0
+      // 2a4: faload
+      // 2a5: iload 6
+      // 2a7: swap
+      // 2a8: iload 7
+      // 2aa: swap
+      // 2ab: iload 8
+      // 2ad: i2c
+      // 2ae: invokevirtual su/catlean/wg.L (FFIIFC)Lsu/catlean/wg;
+      // 2b1: aload 0
+      // 2b2: getfield su/catlean/ou.k Ljava/awt/Color;
+      // 2b5: lload 9
+      // 2b7: invokevirtual su/catlean/wg.q (Ljava/awt/Color;J)Lsu/catlean/wg;
+      // 2ba: pop
+      // 2bb: goto 2c9
+      // 2be: ldc2_w 8402784448759332650
+      // 2c1: lload 4
+      // 2c3: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2c8: athrow
+      // 2c9: aload 0
+      // 2ca: bipush 0
+      // 2cb: putfield su/catlean/ou.n I
+      // 2ce: aload 0
+      // 2cf: checkcast com/mojang/blaze3d/vertex/VertexConsumer
+      // 2d2: areturn
+

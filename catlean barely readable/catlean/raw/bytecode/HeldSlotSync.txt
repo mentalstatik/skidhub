@@ -1,0 +1,92 @@
+=== public final void X(@NotNull ReceivePacket param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 00: getstatic su/catlean/HeldSlotSync.a J
+      // 03: ldc2_w 135060596785758
+      // 06: lxor
+      // 07: lstore 2
+      // 08: lload 2
+      // 09: dup2
+      // 0a: ldc2_w 25233411350206
+      // 0d: lxor
+      // 0e: lstore 4
+      // 10: dup2
+      // 11: ldc2_w 21798844850474
+      // 14: lxor
+      // 15: dup2
+      // 16: bipush 32
+      // 18: lushr
+      // 19: l2i
+      // 1a: istore 6
+      // 1c: dup2
+      // 1d: bipush 32
+      // 1f: lshl
+      // 20: bipush 48
+      // 22: lushr
+      // 23: l2i
+      // 24: istore 7
+      // 26: dup2
+      // 27: bipush 48
+      // 29: lshl
+      // 2a: bipush 48
+      // 2c: lushr
+      // 2d: l2i
+      // 2e: istore 8
+      // 30: pop2
+      // 31: pop2
+      // 32: ldc2_w 7604390462164113287
+      // 35: lload 2
+      // 36: invokedynamic m (JJ)[I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 3b: aload 1
+      // 3c: sipush 23519
+      // 3f: ldc2_w 7852006730400947975
+      // 42: lload 2
+      // 43: lxor
+      // 44: invokedynamic k (IJ)Ljava/lang/String; bsm=su/catlean/HeldSlotSync.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 49: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullParameter (Ljava/lang/Object;Ljava/lang/String;)V
+      // 4c: astore 10
+      // 4e: aload 1
+      // 4f: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 52: aload 10
+      // 54: ifnull 90
+      // 57: instanceof net/minecraft/network/protocol/game/ClientboundSetHeldSlotPacket
+      // 5a: ifeq 9d
+      // 5d: goto 6a
+      // 60: ldc2_w 7630430105996970767
+      // 63: lload 2
+      // 64: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 69: athrow
+      // 6a: aload 1
+      // 6b: invokevirtual su/catlean/api/event/events/network/ReceivePacket.cancel ()V
+      // 6e: new net/minecraft/network/protocol/game/ServerboundSetCarriedItemPacket
+      // 71: dup
+      // 72: lload 4
+      // 74: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 77: invokevirtual net/minecraft/client/player/LocalPlayer.getInventory ()Lnet/minecraft/world/entity/player/Inventory;
+      // 7a: invokevirtual net/minecraft/world/entity/player/Inventory.getSelectedSlot ()I
+      // 7d: invokespecial net/minecraft/network/protocol/game/ServerboundSetCarriedItemPacket.<init> (I)V
+      // 80: checkcast net/minecraft/network/protocol/Packet
+      // 83: goto 90
+      // 86: ldc2_w 7630430105996970767
+      // 89: lload 2
+      // 8a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 8f: athrow
+      // 90: astore 9
+      // 92: iload 6
+      // 94: aload 9
+      // 96: iload 7
+      // 98: iload 8
+      // 9a: invokestatic su/catlean/lh.r (ILnet/minecraft/network/protocol/Packet;II)V
+      // 9d: aload 10
+      // 9f: ifnonnull bb
+      // a2: ldc2_w 7588969959807835978
+      // a5: lload 2
+      // a6: invokedynamic m (JJ)I bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // ab: istore 11
+      // ad: iinc 11 1
+      // b0: iload 11
+      // b2: ldc2_w 7612554447845515441
+      // b5: lload 2
+      // b6: invokedynamic m (IJJ)V bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // bb: return
+

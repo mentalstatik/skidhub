@@ -1,0 +1,669 @@
+=== public void D(int param1, int param2) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: iload 1
+      // 001: i2l
+      // 002: bipush 32
+      // 004: lshl
+      // 005: iload 2
+      // 006: i2l
+      // 007: bipush 32
+      // 009: lshl
+      // 00a: bipush 32
+      // 00c: lushr
+      // 00d: lor
+      // 00e: lstore 3
+      // 00f: lload 3
+      // 010: dup2
+      // 011: ldc2_w 56552005614913
+      // 014: lxor
+      // 015: lstore 5
+      // 017: dup2
+      // 018: ldc2_w 21248187841041
+      // 01b: lxor
+      // 01c: lstore 7
+      // 01e: dup2
+      // 01f: ldc2_w 127208783151100
+      // 022: lxor
+      // 023: lstore 9
+      // 025: dup2
+      // 026: ldc2_w 55376193214489
+      // 029: lxor
+      // 02a: lstore 11
+      // 02c: dup2
+      // 02d: ldc2_w 29988449783093
+      // 030: lxor
+      // 031: lstore 13
+      // 033: pop2
+      // 034: ldc2_w 3387580537319263389
+      // 037: lload 3
+      // 038: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 03d: astore 15
+      // 03f: aload 15
+      // 041: ifnonnull 0bc
+      // 044: lload 7
+      // 046: invokestatic su/catlean/lz.B (J)Lnet/minecraft/client/Minecraft;
+      // 049: getfield net/minecraft/client/Minecraft.player Lnet/minecraft/client/player/LocalPlayer;
+      // 04c: ifnonnull 067
+      // 04f: goto 05c
+      // 052: ldc2_w 3453453884670734281
+      // 055: lload 3
+      // 056: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 05b: athrow
+      // 05c: return
+      // 05d: ldc2_w 3453453884670734281
+      // 060: lload 3
+      // 061: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 066: athrow
+      // 067: new net/minecraft/client/player/RemotePlayer
+      // 06a: dup
+      // 06b: lload 5
+      // 06d: invokestatic su/catlean/lz.M (J)Lnet/minecraft/client/multiplayer/ClientLevel;
+      // 070: new com/mojang/authlib/GameProfile
+      // 073: dup
+      // 074: sipush 31866
+      // 077: ldc2_w 2763376936160534838
+      // 07a: lload 3
+      // 07b: lxor
+      // 07c: invokedynamic u (IJ)Ljava/lang/String; bsm=su/catlean/FakePlayer.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 081: invokestatic java/util/UUID.fromString (Ljava/lang/String;)Ljava/util/UUID;
+      // 084: aload 0
+      // 085: lload 13
+      // 087: invokespecial su/catlean/FakePlayer.U (J)Ljava/lang/String;
+      // 08a: invokespecial com/mojang/authlib/GameProfile.<init> (Ljava/util/UUID;Ljava/lang/String;)V
+      // 08d: invokespecial net/minecraft/client/player/RemotePlayer.<init> (Lnet/minecraft/client/multiplayer/ClientLevel;Lcom/mojang/authlib/GameProfile;)V
+      // 090: putstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 093: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 096: dup
+      // 097: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 09a: lload 11
+      // 09c: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 09f: checkcast net/minecraft/world/entity/Entity
+      // 0a2: invokevirtual net/minecraft/client/player/RemotePlayer.copyPosition (Lnet/minecraft/world/entity/Entity;)V
+      // 0a5: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 0a8: dup
+      // 0a9: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0ac: sipush 9044
+      // 0af: ldc2_w 8799653781777632016
+      // 0b2: lload 3
+      // 0b3: lxor
+      // 0b4: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b9: invokevirtual net/minecraft/client/player/RemotePlayer.setId (I)V
+      // 0bc: iload 2
+      // 0bd: ifge 210
+      // 0c0: aload 0
+      // 0c1: lload 9
+      // 0c3: invokespecial su/catlean/FakePlayer.G (J)Z
+      // 0c6: aload 15
+      // 0c8: ifnonnull 20f
+      // 0cb: ifeq 195
+      // 0ce: goto 0db
+      // 0d1: ldc2_w 3453453884670734281
+      // 0d4: lload 3
+      // 0d5: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0da: athrow
+      // 0db: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 0de: dup
+      // 0df: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0e2: getstatic net/minecraft/world/InteractionHand.MAIN_HAND Lnet/minecraft/world/InteractionHand;
+      // 0e5: lload 11
+      // 0e7: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 0ea: invokevirtual net/minecraft/client/player/LocalPlayer.getMainHandItem ()Lnet/minecraft/world/item/ItemStack;
+      // 0ed: invokevirtual net/minecraft/world/item/ItemStack.copy ()Lnet/minecraft/world/item/ItemStack;
+      // 0f0: invokevirtual net/minecraft/client/player/RemotePlayer.setItemInHand (Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V
+      // 0f3: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 0f6: dup
+      // 0f7: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0fa: getstatic net/minecraft/world/InteractionHand.OFF_HAND Lnet/minecraft/world/InteractionHand;
+      // 0fd: lload 11
+      // 0ff: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 102: invokevirtual net/minecraft/client/player/LocalPlayer.getOffhandItem ()Lnet/minecraft/world/item/ItemStack;
+      // 105: invokevirtual net/minecraft/world/item/ItemStack.copy ()Lnet/minecraft/world/item/ItemStack;
+      // 108: invokevirtual net/minecraft/client/player/RemotePlayer.setItemInHand (Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V
+      // 10b: bipush 4
+      // 10c: istore 16
+      // 10e: bipush 0
+      // 10f: istore 17
+      // 111: iload 17
+      // 113: iload 16
+      // 115: if_icmpge 180
+      // 118: iload 17
+      // 11a: istore 18
+      // 11c: bipush 0
+      // 11d: istore 19
+      // 11f: getstatic su/catlean/FakePlayer.L Lsu/catlean/FakePlayer;
+      // 122: pop
+      // 123: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 126: dup
+      // 127: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 12a: invokevirtual net/minecraft/client/player/RemotePlayer.getInventory ()Lnet/minecraft/world/entity/player/Inventory;
+      // 12d: sipush 21510
+      // 130: ldc2_w 4408483385788415046
+      // 133: lload 3
+      // 134: lxor
+      // 135: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13a: iload 18
+      // 13c: iadd
+      // 13d: lload 11
+      // 13f: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 142: invokevirtual net/minecraft/client/player/LocalPlayer.getInventory ()Lnet/minecraft/world/entity/player/Inventory;
+      // 145: sipush 26082
+      // 148: ldc2_w 3456127005003222435
+      // 14b: lload 3
+      // 14c: lxor
+      // 14d: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 152: iload 18
+      // 154: iadd
+      // 155: invokevirtual net/minecraft/world/entity/player/Inventory.getItem (I)Lnet/minecraft/world/item/ItemStack;
+      // 158: invokevirtual net/minecraft/world/item/ItemStack.copy ()Lnet/minecraft/world/item/ItemStack;
+      // 15b: invokevirtual net/minecraft/world/entity/player/Inventory.setItem (ILnet/minecraft/world/item/ItemStack;)V
+      // 15e: iinc 17 1
+      // 161: aload 15
+      // 163: iload 1
+      // 164: ifle 16c
+      // 167: ifnonnull 210
+      // 16a: aload 15
+      // 16c: ifnull 111
+      // 16f: iload 2
+      // 170: ifgt 161
+      // 173: goto 180
+      // 176: ldc2_w 3453453884670734281
+      // 179: lload 3
+      // 17a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 17f: athrow
+      // 180: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 183: dup
+      // 184: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 187: invokevirtual net/minecraft/client/player/RemotePlayer.getAttributes ()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+      // 18a: lload 11
+      // 18c: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 18f: invokevirtual net/minecraft/client/player/LocalPlayer.getAttributes ()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+      // 192: invokevirtual net/minecraft/world/entity/ai/attributes/AttributeMap.assignAllValues (Lnet/minecraft/world/entity/ai/attributes/AttributeMap;)V
+      // 195: lload 5
+      // 197: invokestatic su/catlean/lz.M (J)Lnet/minecraft/client/multiplayer/ClientLevel;
+      // 19a: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 19d: dup
+      // 19e: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1a1: checkcast net/minecraft/world/entity/Entity
+      // 1a4: invokevirtual net/minecraft/client/multiplayer/ClientLevel.addEntity (Lnet/minecraft/world/entity/Entity;)V
+      // 1a7: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 1aa: dup
+      // 1ab: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1ae: new net/minecraft/world/effect/MobEffectInstance
+      // 1b1: dup
+      // 1b2: getstatic net/minecraft/world/effect/MobEffects.REGENERATION Lnet/minecraft/core/Holder;
+      // 1b5: sipush 9480
+      // 1b8: ldc2_w 689050053146430785
+      // 1bb: lload 3
+      // 1bc: lxor
+      // 1bd: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c2: bipush 2
+      // 1c3: invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/core/Holder;II)V
+      // 1c6: invokevirtual net/minecraft/client/player/RemotePlayer.addEffect (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+      // 1c9: pop
+      // 1ca: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 1cd: dup
+      // 1ce: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1d1: new net/minecraft/world/effect/MobEffectInstance
+      // 1d4: dup
+      // 1d5: getstatic net/minecraft/world/effect/MobEffects.ABSORPTION Lnet/minecraft/core/Holder;
+      // 1d8: sipush 2019
+      // 1db: ldc2_w 8354740781093121952
+      // 1de: lload 3
+      // 1df: lxor
+      // 1e0: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1e5: bipush 4
+      // 1e6: invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/core/Holder;II)V
+      // 1e9: invokevirtual net/minecraft/client/player/RemotePlayer.addEffect (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+      // 1ec: pop
+      // 1ed: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 1f0: dup
+      // 1f1: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1f4: new net/minecraft/world/effect/MobEffectInstance
+      // 1f7: dup
+      // 1f8: getstatic net/minecraft/world/effect/MobEffects.RESISTANCE Lnet/minecraft/core/Holder;
+      // 1fb: sipush 2019
+      // 1fe: ldc2_w 8354740781093121952
+      // 201: lload 3
+      // 202: lxor
+      // 203: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 208: bipush 1
+      // 209: invokespecial net/minecraft/world/effect/MobEffectInstance.<init> (Lnet/minecraft/core/Holder;II)V
+      // 20c: invokevirtual net/minecraft/client/player/RemotePlayer.addEffect (Lnet/minecraft/world/effect/MobEffectInstance;)Z
+      // 20f: pop
+      // 210: return
+
+=== private final void f(ReceivePacket param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/FakePlayer.a J
+      // 003: ldc2_w 15448812790904
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 65963966887782
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 120961987383675
+      // 014: lxor
+      // 015: lstore 6
+      // 017: pop2
+      // 018: ldc2_w -1935402021782436166
+      // 01b: lload 2
+      // 01c: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 021: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 024: astore 9
+      // 026: astore 8
+      // 028: bipush 0
+      // 029: istore 10
+      // 02b: aload 8
+      // 02d: ifnonnull 144
+      // 030: aload 1
+      // 031: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 034: instanceof net/minecraft/network/protocol/game/ClientboundExplodePacket
+      // 037: ifeq 142
+      // 03a: goto 047
+      // 03d: ldc2_w -1888650279942281746
+      // 040: lload 2
+      // 041: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 046: athrow
+      // 047: aload 9
+      // 049: aload 8
+      // 04b: ifnonnull 06d
+      // 04e: goto 05b
+      // 051: ldc2_w -1888650279942281746
+      // 054: lload 2
+      // 055: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 05a: athrow
+      // 05b: ifnull 142
+      // 05e: goto 06b
+      // 061: ldc2_w -1888650279942281746
+      // 064: lload 2
+      // 065: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 06a: athrow
+      // 06b: aload 9
+      // 06d: getfield net/minecraft/client/player/RemotePlayer.hurtTime I
+      // 070: aload 8
+      // 072: ifnonnull 104
+      // 075: ifne 142
+      // 078: goto 085
+      // 07b: ldc2_w -1888650279942281746
+      // 07e: lload 2
+      // 07f: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 084: athrow
+      // 085: aload 9
+      // 087: lload 4
+      // 089: invokestatic su/catlean/lz.M (J)Lnet/minecraft/client/multiplayer/ClientLevel;
+      // 08c: invokevirtual net/minecraft/client/multiplayer/ClientLevel.damageSources ()Lnet/minecraft/world/damagesource/DamageSources;
+      // 08f: invokevirtual net/minecraft/world/damagesource/DamageSources.generic ()Lnet/minecraft/world/damagesource/DamageSource;
+      // 092: invokevirtual net/minecraft/client/player/RemotePlayer.handleDamageEvent (Lnet/minecraft/world/damagesource/DamageSource;)V
+      // 095: aload 9
+      // 097: aload 9
+      // 099: invokevirtual net/minecraft/client/player/RemotePlayer.getHealth ()F
+      // 09c: aload 9
+      // 09e: invokevirtual net/minecraft/client/player/RemotePlayer.getAbsorptionAmount ()F
+      // 0a1: getstatic su/catlean/qh.C Lsu/catlean/qh;
+      // 0a4: aload 1
+      // 0a5: invokevirtual su/catlean/api/event/events/network/ReceivePacket.getPacket ()Lnet/minecraft/network/protocol/Packet;
+      // 0a8: checkcast net/minecraft/network/protocol/game/ClientboundExplodePacket
+      // 0ab: invokevirtual net/minecraft/network/protocol/game/ClientboundExplodePacket.center ()Lnet/minecraft/world/phys/Vec3;
+      // 0ae: dup
+      // 0af: sipush 25542
+      // 0b2: ldc2_w 6440694820511184034
+      // 0b5: lload 2
+      // 0b6: lxor
+      // 0b7: invokedynamic u (IJ)Ljava/lang/String; bsm=su/catlean/FakePlayer.b (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0bc: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue (Ljava/lang/Object;Ljava/lang/String;)V
+      // 0bf: aload 9
+      // 0c1: checkcast net/minecraft/world/entity/player/Player
+      // 0c4: bipush 0
+      // 0c5: lload 6
+      // 0c7: bipush 0
+      // 0c8: aconst_null
+      // 0c9: aconst_null
+      // 0ca: sipush 11722
+      // 0cd: ldc2_w 3078614141647523755
+      // 0d0: lload 2
+      // 0d1: lxor
+      // 0d2: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d7: aconst_null
+      // 0d8: invokestatic su/catlean/qh.A (Lsu/catlean/qh;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/entity/player/Player;IJZLjava/util/List;Ljava/util/List;ILjava/lang/Object;)F
+      // 0db: fsub
+      // 0dc: fadd
+      // 0dd: invokevirtual net/minecraft/client/player/RemotePlayer.setHealth (F)V
+      // 0e0: aload 8
+      // 0e2: ifnonnull 144
+      // 0e5: goto 0f2
+      // 0e8: ldc2_w -1888650279942281746
+      // 0eb: lload 2
+      // 0ec: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0f1: athrow
+      // 0f2: aload 9
+      // 0f4: invokevirtual net/minecraft/client/player/RemotePlayer.isDeadOrDying ()Z
+      // 0f7: goto 104
+      // 0fa: ldc2_w -1888650279942281746
+      // 0fd: lload 2
+      // 0fe: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 103: athrow
+      // 104: ifeq 142
+      // 107: aload 9
+      // 109: ldc 10.0
+      // 10b: invokevirtual net/minecraft/client/player/RemotePlayer.setHealth (F)V
+      // 10e: new net/minecraft/network/protocol/game/ClientboundEntityEventPacket
+      // 111: dup
+      // 112: getstatic su/catlean/FakePlayer.L Lsu/catlean/FakePlayer;
+      // 115: pop
+      // 116: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 119: dup
+      // 11a: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 11d: checkcast net/minecraft/world/entity/Entity
+      // 120: sipush 26082
+      // 123: ldc2_w 3456136279370942340
+      // 126: lload 2
+      // 127: lxor
+      // 128: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 12d: invokespecial net/minecraft/network/protocol/game/ClientboundEntityEventPacket.<init> (Lnet/minecraft/world/entity/Entity;B)V
+      // 130: astore 11
+      // 132: new su/catlean/api/event/events/network/ReceivePacket
+      // 135: dup
+      // 136: aload 11
+      // 138: checkcast net/minecraft/network/protocol/Packet
+      // 13b: invokespecial su/catlean/api/event/events/network/ReceivePacket.<init> (Lnet/minecraft/network/protocol/Packet;)V
+      // 13e: invokevirtual su/catlean/api/event/events/network/ReceivePacket.call ()Z
+      // 141: pop
+      // 142: nop
+      // 143: nop
+      // 144: return
+
+=== private final void B(PreSyncEvent param1) {
+      // $VF: Couldn't be decompiled
+      // Bytecode:
+      // 000: getstatic su/catlean/FakePlayer.a J
+      // 003: ldc2_w 140600923185052
+      // 006: lxor
+      // 007: lstore 2
+      // 008: lload 2
+      // 009: dup2
+      // 00a: ldc2_w 82604608776666
+      // 00d: lxor
+      // 00e: lstore 4
+      // 010: dup2
+      // 011: ldc2_w 57079420497846
+      // 014: lxor
+      // 015: lstore 6
+      // 017: dup2
+      // 018: ldc2_w 19373688823162
+      // 01b: lxor
+      // 01c: lstore 8
+      // 01e: pop2
+      // 01f: ldc2_w -7007491132192015010
+      // 022: lload 2
+      // 023: invokedynamic m (JJ)[Ljava/lang/String; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 028: astore 10
+      // 02a: getstatic su/catlean/FakePlayer.s Z
+      // 02d: aload 10
+      // 02f: ifnonnull 086
+      // 032: ifeq 088
+      // 035: goto 042
+      // 038: ldc2_w -7048595763891118582
+      // 03b: lload 2
+      // 03c: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 041: athrow
+      // 042: getstatic su/catlean/FakePlayer.q Ljava/util/List;
+      // 045: new su/catlean/m_
+      // 048: dup
+      // 049: lload 4
+      // 04b: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 04e: invokevirtual net/minecraft/client/player/LocalPlayer.getX ()D
+      // 051: lload 4
+      // 053: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 056: invokevirtual net/minecraft/client/player/LocalPlayer.getY ()D
+      // 059: lload 4
+      // 05b: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 05e: invokevirtual net/minecraft/client/player/LocalPlayer.getZ ()D
+      // 061: lload 4
+      // 063: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 066: invokevirtual net/minecraft/client/player/LocalPlayer.getYRot ()F
+      // 069: lload 4
+      // 06b: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 06e: invokevirtual net/minecraft/client/player/LocalPlayer.getXRot ()F
+      // 071: invokespecial su/catlean/m_.<init> (DDDFF)V
+      // 074: invokeinterface java/util/List.add (Ljava/lang/Object;)Z 2
+      // 079: goto 086
+      // 07c: ldc2_w -7048595763891118582
+      // 07f: lload 2
+      // 080: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 085: athrow
+      // 086: pop
+      // 087: return
+      // 088: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 08b: aload 10
+      // 08d: ifnonnull 0b4
+      // 090: ifnull 2b0
+      // 093: goto 0a0
+      // 096: ldc2_w -7048595763891118582
+      // 099: lload 2
+      // 09a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 09f: athrow
+      // 0a0: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 0a3: dup
+      // 0a4: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0a7: goto 0b4
+      // 0aa: ldc2_w -7048595763891118582
+      // 0ad: lload 2
+      // 0ae: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0b3: athrow
+      // 0b4: getfield net/minecraft/client/player/RemotePlayer.tickCount I
+      // 0b7: sipush 30254
+      // 0ba: ldc2_w 1388068228668633000
+      // 0bd: lload 2
+      // 0be: lxor
+      // 0bf: invokedynamic h (IJ)I bsm=su/catlean/FakePlayer.c (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0c4: irem
+      // 0c5: aload 10
+      // 0c7: ifnonnull 115
+      // 0ca: ifne 0f0
+      // 0cd: goto 0da
+      // 0d0: ldc2_w -7048595763891118582
+      // 0d3: lload 2
+      // 0d4: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 0d9: athrow
+      // 0da: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 0dd: dup
+      // 0de: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0e1: astore 11
+      // 0e3: aload 11
+      // 0e5: aload 11
+      // 0e7: invokevirtual net/minecraft/client/player/RemotePlayer.getHealth ()F
+      // 0ea: ldc 0.5
+      // 0ec: fadd
+      // 0ed: invokevirtual net/minecraft/client/player/RemotePlayer.setHealth (F)V
+      // 0f0: aload 0
+      // 0f1: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 0f4: dup
+      // 0f5: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 0f8: checkcast net/minecraft/world/entity/Entity
+      // 0fb: lload 6
+      // 0fd: invokevirtual su/catlean/FakePlayer.h (Lnet/minecraft/world/entity/Entity;J)Lnet/minecraft/world/phys/Vec3;
+      // 100: aload 0
+      // 101: lload 4
+      // 103: invokestatic su/catlean/lz.l (J)Lnet/minecraft/client/player/LocalPlayer;
+      // 106: checkcast net/minecraft/world/entity/Entity
+      // 109: lload 6
+      // 10b: invokevirtual su/catlean/FakePlayer.h (Lnet/minecraft/world/entity/Entity;J)Lnet/minecraft/world/phys/Vec3;
+      // 10e: invokevirtual net/minecraft/world/phys/Vec3.distanceToSqr (Lnet/minecraft/world/phys/Vec3;)D
+      // 111: ldc2_w 400.0
+      // 114: dcmpl
+      // 115: aload 10
+      // 117: ifnonnull 13e
+      // 11a: ifle 13b
+      // 11d: goto 12a
+      // 120: ldc2_w -7048595763891118582
+      // 123: lload 2
+      // 124: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 129: athrow
+      // 12a: aload 0
+      // 12b: lload 8
+      // 12d: invokevirtual su/catlean/FakePlayer.p (J)V
+      // 130: return
+      // 131: ldc2_w -7048595763891118582
+      // 134: lload 2
+      // 135: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 13a: athrow
+      // 13b: getstatic su/catlean/FakePlayer.C Z
+      // 13e: aload 10
+      // 140: ifnonnull 259
+      // 143: ifeq 24b
+      // 146: goto 153
+      // 149: ldc2_w -7048595763891118582
+      // 14c: lload 2
+      // 14d: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 152: athrow
+      // 153: getstatic su/catlean/FakePlayer.q Ljava/util/List;
+      // 156: checkcast java/util/Collection
+      // 159: invokeinterface java/util/Collection.isEmpty ()Z 1
+      // 15e: aload 10
+      // 160: ifnonnull 181
+      // 163: goto 170
+      // 166: ldc2_w -7048595763891118582
+      // 169: lload 2
+      // 16a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 16f: athrow
+      // 170: ifne 184
+      // 173: goto 180
+      // 176: ldc2_w -7048595763891118582
+      // 179: lload 2
+      // 17a: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 17f: athrow
+      // 180: bipush 1
+      // 181: goto 185
+      // 184: bipush 0
+      // 185: ifeq 24b
+      // 188: getstatic su/catlean/FakePlayer.U I
+      // 18b: istore 11
+      // 18d: iload 11
+      // 18f: bipush 1
+      // 190: iadd
+      // 191: putstatic su/catlean/FakePlayer.U I
+      // 194: getstatic su/catlean/FakePlayer.U I
+      // 197: aload 10
+      // 199: ifnonnull 1c2
+      // 19c: getstatic su/catlean/FakePlayer.q Ljava/util/List;
+      // 19f: invokeinterface java/util/List.size ()I 1
+      // 1a4: if_icmplt 1c6
+      // 1a7: goto 1b4
+      // 1aa: ldc2_w -7048595763891118582
+      // 1ad: lload 2
+      // 1ae: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1b3: athrow
+      // 1b4: bipush 0
+      // 1b5: goto 1c2
+      // 1b8: ldc2_w -7048595763891118582
+      // 1bb: lload 2
+      // 1bc: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 1c1: athrow
+      // 1c2: putstatic su/catlean/FakePlayer.U I
+      // 1c5: return
+      // 1c6: getstatic su/catlean/FakePlayer.q Ljava/util/List;
+      // 1c9: getstatic su/catlean/FakePlayer.U I
+      // 1cc: invokeinterface java/util/List.get (I)Ljava/lang/Object; 2
+      // 1d1: checkcast su/catlean/m_
+      // 1d4: astore 11
+      // 1d6: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 1d9: dup
+      // 1da: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1dd: aload 11
+      // 1df: invokevirtual su/catlean/m_.m ()F
+      // 1e2: invokevirtual net/minecraft/client/player/RemotePlayer.setYRot (F)V
+      // 1e5: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 1e8: dup
+      // 1e9: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1ec: aload 11
+      // 1ee: invokevirtual su/catlean/m_.q ()F
+      // 1f1: invokevirtual net/minecraft/client/player/RemotePlayer.setXRot (F)V
+      // 1f4: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 1f7: dup
+      // 1f8: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 1fb: aload 11
+      // 1fd: invokevirtual su/catlean/m_.m ()F
+      // 200: putfield net/minecraft/client/player/RemotePlayer.yHeadRot F
+      // 203: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 206: dup
+      // 207: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 20a: aload 11
+      // 20c: invokevirtual su/catlean/m_.X ()D
+      // 20f: aload 11
+      // 211: invokevirtual su/catlean/m_.M ()D
+      // 214: aload 11
+      // 216: invokevirtual su/catlean/m_.u ()D
+      // 219: invokevirtual net/minecraft/client/player/RemotePlayer.syncPacketPositionCodec (DDD)V
+      // 21c: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 21f: dup
+      // 220: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 223: new net/minecraft/world/phys/Vec3
+      // 226: dup
+      // 227: aload 11
+      // 229: invokevirtual su/catlean/m_.X ()D
+      // 22c: aload 11
+      // 22e: invokevirtual su/catlean/m_.M ()D
+      // 231: aload 11
+      // 233: invokevirtual su/catlean/m_.u ()D
+      // 236: invokespecial net/minecraft/world/phys/Vec3.<init> (DDD)V
+      // 239: aload 11
+      // 23b: invokevirtual su/catlean/m_.m ()F
+      // 23e: aload 11
+      // 240: invokevirtual su/catlean/m_.q ()F
+      // 243: invokevirtual net/minecraft/client/player/RemotePlayer.moveOrInterpolateTo (Lnet/minecraft/world/phys/Vec3;FF)V
+      // 246: aload 10
+      // 248: ifnull 25c
+      // 24b: bipush 0
+      // 24c: goto 259
+      // 24f: ldc2_w -7048595763891118582
+      // 252: lload 2
+      // 253: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 258: athrow
+      // 259: putstatic su/catlean/FakePlayer.U I
+      // 25c: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 25f: dup
+      // 260: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 263: aload 10
+      // 265: ifnonnull 298
+      // 268: invokevirtual net/minecraft/client/player/RemotePlayer.getOffhandItem ()Lnet/minecraft/world/item/ItemStack;
+      // 26b: invokevirtual net/minecraft/world/item/ItemStack.getItem ()Lnet/minecraft/world/item/Item;
+      // 26e: getstatic net/minecraft/world/item/Items.TOTEM_OF_UNDYING Lnet/minecraft/world/item/Item;
+      // 271: invokestatic kotlin/jvm/internal/Intrinsics.areEqual (Ljava/lang/Object;Ljava/lang/Object;)Z
+      // 274: ifne 2c3
+      // 277: goto 284
+      // 27a: ldc2_w -7048595763891118582
+      // 27d: lload 2
+      // 27e: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 283: athrow
+      // 284: getstatic su/catlean/FakePlayer.R Lnet/minecraft/client/player/RemotePlayer;
+      // 287: dup
+      // 288: invokestatic kotlin/jvm/internal/Intrinsics.checkNotNull (Ljava/lang/Object;)V
+      // 28b: goto 298
+      // 28e: ldc2_w -7048595763891118582
+      // 291: lload 2
+      // 292: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 297: athrow
+      // 298: getstatic net/minecraft/world/InteractionHand.OFF_HAND Lnet/minecraft/world/InteractionHand;
+      // 29b: new net/minecraft/world/item/ItemStack
+      // 29e: dup
+      // 29f: getstatic net/minecraft/world/item/Items.TOTEM_OF_UNDYING Lnet/minecraft/world/item/Item;
+      // 2a2: checkcast net/minecraft/world/level/ItemLike
+      // 2a5: invokespecial net/minecraft/world/item/ItemStack.<init> (Lnet/minecraft/world/level/ItemLike;)V
+      // 2a8: invokevirtual net/minecraft/client/player/RemotePlayer.setItemInHand (Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V
+      // 2ab: aload 10
+      // 2ad: ifnull 2c3
+      // 2b0: aload 0
+      // 2b1: lload 8
+      // 2b3: invokevirtual su/catlean/FakePlayer.p (J)V
+      // 2b6: goto 2c3
+      // 2b9: ldc2_w -7048595763891118582
+      // 2bc: lload 2
+      // 2bd: invokedynamic m (Ljava/lang/Object;JJ)Ljava/lang/NumberFormatException; bsm=su/catlean/xm.a (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[  ]
+      // 2c2: athrow
+      // 2c3: return
+
