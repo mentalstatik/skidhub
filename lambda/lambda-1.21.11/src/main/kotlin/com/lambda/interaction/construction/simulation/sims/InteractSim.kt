@@ -1,0 +1,325 @@
+/*
+ * Copyright 2026 Lambda
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package com.lambda.interaction.construction.simulation.sims
+
+import com.lambda.context.AutomatedSafeContext
+import com.lambda.interaction.construction.simulation.InteractSimInfo
+import com.lambda.interaction.construction.simulation.Sim
+import com.lambda.interaction.construction.simulation.SimDsl
+import com.lambda.interaction.construction.simulation.context.InteractContext
+import com.lambda.interaction.construction.simulation.result.BuildResult
+import com.lambda.interaction.construction.simulation.result.results.GenericResult
+import com.lambda.interaction.construction.simulation.result.results.InteractResult
+import com.lambda.interaction.construction.simulation.sim
+import com.lambda.interaction.construction.verify.TargetState
+import com.lambda.interaction.container.containers.HotbarContainer
+import com.lambda.interaction.container.selection.select
+import com.lambda.interaction.container.selection.stackSelection
+import com.lambda.interaction.handler.handlers.ContainerHandler.findSlot
+import com.lambda.interaction.manager.managers.rotating.Rotation
+import com.lambda.interaction.manager.managers.rotating.Rotation.Companion.rotation
+import com.lambda.interaction.manager.managers.rotating.RotationManager
+import com.lambda.interaction.manager.managers.rotating.rotationRequest
+import com.lambda.util.BlockUtils.INTERACTION_BLOCKS
+import com.lambda.util.BlockUtils.blockState
+import com.lambda.util.EntityUtils.getPositionsWithinHitboxXZ
+import com.lambda.util.PlaceDirection
+import com.lambda.util.item.ItemUtils.blockItem
+import com.lambda.util.math.MathUtils.floorToInt
+import com.lambda.util.math.minus
+import com.lambda.util.player.CheckedHit
+import com.lambda.util.player.MovementUtils.sneaking
+import com.lambda.util.player.PlayerUtils.copyPlayer
+import com.lambda.util.player.RotationUtils.lookInDirection
+import com.lambda.util.world.raycast.RayCastUtils.blockResult
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.supervisorScope
+import net.minecraft.block.BlockState
+import net.minecraft.block.ShapeContext
+import net.minecraft.block.pattern.CachedBlockPosition
+import net.minecraft.client.network.ClientPlayerEntity
+import net.minecraft.entity.Entity
+import net.minecraft.item.BlockItem
+import net.minecraft.item.Item
+import net.minecraft.item.ItemPlacementContext
+import net.minecraft.screen.slot.Slot
+import net.minecraft.state.property.Properties
+import net.minecraft.util.Hand
+import net.minecraft.util.math.BlockPos
+import net.minecraft.util.math.Direction
+import net.minecraft.util.math.RotationPropertyHelper
+import net.minecraft.util.shape.VoxelShapes
+
+@SimDsl
+context(_: AutomatedSafeContext, dependent: Sim<*>)
+suspend fun InteractSimInfo.simInteraction() =
+	with(InteractSim(this)) { simWithDependent(dependent) }
+
+class InteractSim internal constructor(simInfo: InteractSimInfo)
+	: Sim<InteractResult>(),
+	InteractSimInfo by simInfo
+{
+	override fun dependentUpon(buildResult: BuildResult) =
+		InteractResult.Dependency(pos, buildResult)
+
+	override suspend fun AutomatedSafeContext.sim() =
+		supervisorScope {
+			preProcessing.info.sides.forEach { side ->
+				val neighborPos = pos.offset(side)
+				val neighborSide = side.opposite
+				launch { testBlock(pos, side, this@supervisorScope) }
+				if (placing) launch { testBlock(neighborPos, neighborSide, this@supervisorScope) }
+			}
+		}
+
+	private suspend fun AutomatedSafeContext.testBlock(pos: BlockPos, side: Direction, supervisorScope: CoroutineScope) {
+		if (!world.worldBorder.contains(pos)) return
+
+		val testBlockState = blockState(pos)
+		val shape = testBlockState.getOutlineShape(world, pos).let { outlineShape ->
+			if (!outlineShape.isEmpty || !interactConfig.airPlace.isEnabled) outlineShape
+			else VoxelShapes.fullCube()
+		}
+		if (shape.isEmpty) return
+
+		val forceSneak: Boolean
+		val fakePlayer =
+			copyPlayer(player).apply {
+				val newPos = pov - (this.eyePos - this.pos)
+				setPos(newPos.x, newPos.y, newPos.z)
+				val prevSneak = input.sneaking
+				val interacting = !preProcessing.info.placing
+				val sneak = preProcessing.info.sneak
+				if (interacting && (sneak == true || (sneak == null && prevSneak))) return
+				val avoidInteraction = !interacting && INTERACTION_BLOCKS.any { it.isInstance(testBlockState.block) }
+				if (avoidInteraction && sneak == false) return
+				forceSneak = avoidInteraction || sneak == true
+				input.sneaking = forceSneak || (!interacting && (sneak ?: prevSneak))
+				if (prevSneak != isSneaking) updatePose()
+			}
+		val pov = fakePlayer.eyePos
+
+		val validHits = scanShape(pov, shape, pos, setOf(side), preProcessing) ?: return
+
+		selectHitPos(validHits, fakePlayer, forceSneak, supervisorScope)
+	}
+
+	private suspend fun AutomatedSafeContext.selectHitPos(
+		validHits: Collection<CheckedHit>,
+		fakePlayer: ClientPlayerEntity,
+		forceSneak: Boolean,
+		supervisorScope: CoroutineScope
+	) {
+		buildConfig.pointSelection.select(validHits)?.let { checkedHit ->
+			val hitResult = checkedHit.hit.blockResult ?: return
+
+			if (!placing) {
+				val interactContext =
+					InteractContext(
+						hitResult,
+						rotationRequest { rotation(checkedHit.rotation) },
+						getSwapSlot(item, supervisorScope)?.index ?: return,
+						pos,
+						state,
+						expectedState,
+						preProcessing.info,
+						fakePlayer.isSneaking,
+						forceSneak,
+						true,
+						this@InteractSim
+					)
+				result(InteractResult.Interact(pos, interactContext))
+				return
+			}
+
+			val blockItem = item as BlockItem
+
+			val context = blockItem.getPlacementContext(
+				ItemPlacementContext(
+					world,
+					fakePlayer,
+					Hand.MAIN_HAND,
+					blockItem.defaultStack,
+					hitResult,
+				)
+			) ?: run {
+				result(InteractResult.ScaffoldExceeded(pos))
+				return
+			}
+
+			if (context.blockPos != pos) {
+				result(InteractResult.UnexpectedPosition(pos, context.blockPos))
+				return
+			}
+
+			val cachePos = CachedBlockPosition(context.world, context.blockPos, false)
+			if (!player.abilities.allowModifyWorld && !blockItem.defaultStack.canPlaceOn(cachePos)) {
+				result(InteractResult.IllegalUsage(pos))
+				return
+			}
+
+			if (!context.canPlace()) {
+				result(InteractResult.CantReplace(pos, context))
+				return
+			}
+
+			val rotatePlaceTest = simRotation(fakePlayer, checkedHit, context) ?: return
+
+			val rotationRequest = if (interactConfig.axisRotate && !expectedState.contains(Properties.ROTATION))
+				lookInDirection(PlaceDirection.fromRotation(rotatePlaceTest.rotation))
+			else rotatePlaceTest.rotation
+
+			val interactContext =
+				InteractContext(
+					hitResult,
+					rotationRequest { rotation(rotationRequest) },
+					getSwapSlot(item, supervisorScope)?.index ?: return,
+					pos,
+					state,
+					rotatePlaceTest.resultState,
+					preProcessing.info,
+					fakePlayer.isSneaking,
+					forceSneak,
+					rotatePlaceTest.currentDirIsValid,
+					this@InteractSim
+				)
+
+			result(InteractResult.Interact(pos, interactContext))
+		}
+
+		return
+	}
+
+	private fun AutomatedSafeContext.getSwapSlot(item: Item?, supervisorScope: CoroutineScope): Slot? {
+		if (item?.isEnabled(world.enabledFeatures) == false) {
+			result(InteractResult.BlockFeatureDisabled(pos, item))
+			supervisorScope.cancel()
+			return null
+		}
+
+		val stackSelection =
+			stackSelection(1) {
+				countEmptyAsOne()
+				alwaysWholeStacks()
+				item?.let { isItem(it) }
+				(targetState as? TargetState.Stack)?.let { target ->
+					sortedWith { compareByDescending { it.stack === target.itemStack } }
+				}
+				sortedWith { compareByDescending { it.slot?.index == player.inventory.selectedSlot } }
+			}
+
+		return findSlot(stackSelection, HotbarContainer.select())
+			?: run {
+				result(GenericResult.WrongItemSelection(pos, stackSelection, player.mainHandStack))
+				null
+			}
+	}
+
+	private suspend fun AutomatedSafeContext.simRotation(
+		fakePlayer: ClientPlayerEntity,
+		checkedHit: CheckedHit,
+		context: ItemPlacementContext
+	): RotatePlaceTest? {
+		fakePlayer.rotation = RotationManager.serverRotation
+		val currentDirIsValid = testPlaceState(context) != null
+
+		if (!interactConfig.axisRotate) {
+			fakePlayer.rotation = checkedHit.rotation
+			return testPlaceState(context)?.let { RotatePlaceTest(it, currentDirIsValid, fakePlayer.rotation) }
+		}
+
+		fakePlayer.rotation = player.rotation
+		testPlaceState(context)?.let { playerRotTest ->
+			return RotatePlaceTest(playerRotTest, currentDirIsValid, fakePlayer.rotation)
+		}
+
+		if (Properties.ROTATION in expectedState) {
+			val rotation = expectedState.get(Properties.ROTATION)
+			fakePlayer.yaw = RotationPropertyHelper.toDegrees(rotation)
+			listOf(rotation, rotation + 8).forEach { yaw ->
+				listOf(90f, 0f, -90f).forEach { pitch ->
+					fakePlayer.rotation = Rotation(RotationPropertyHelper.toDegrees(yaw), pitch)
+					testPlaceState(context)?.let { axisRotateTest ->
+						return RotatePlaceTest(axisRotateTest, currentDirIsValid, fakePlayer.rotation)
+					}
+				}
+			}
+		}
+
+		PlaceDirection.entries.asReversed().forEach direction@{ direction ->
+			fakePlayer.rotation = direction.rotation
+			testPlaceState(context)?.let { axisRotateTest ->
+				return RotatePlaceTest(axisRotateTest, currentDirIsValid, fakePlayer.rotation)
+			}
+		}
+
+		return null
+	}
+
+	private suspend fun AutomatedSafeContext.testPlaceState(context: ItemPlacementContext): BlockState? {
+		val resultState = (context.stack.blockItem ?: return null).getPlacementState(context)
+			?: run {
+				handleEntityBlockage(context)
+				return null
+			}
+
+		return if (!matchesTarget(resultState, false)) {
+			result(InteractResult.NoIntegrity(pos, expectedState, context, resultState))
+			null
+		} else resultState
+	}
+
+	private suspend fun AutomatedSafeContext.handleEntityBlockage(context: ItemPlacementContext): List<Entity> {
+		val pos = context.blockPos
+		val theoreticalState = (context.stack.blockItem ?: return emptyList()).block.getPlacementState(context)
+			?: return emptyList()
+
+		val collisionShape = theoreticalState.getCollisionShape(
+			world, pos, ShapeContext.ofPlacement(player)
+		).offset(pos)
+
+		val collidingEntities = collisionShape.boundingBoxes.flatMap { box ->
+			world.entities.filter { it.boundingBox.intersects(box) }
+		}
+
+		if (collidingEntities.isNotEmpty()) {
+			if (player in collidingEntities) result(InteractResult.BlockedBySelf(pos))
+			if (buildConfig.spleefEntities) {
+				collidingEntities
+					.filter { it !== player }
+					.flatMap { entity ->
+						val hitbox = entity.boundingBox
+						entity.getPositionsWithinHitboxXZ(
+							(pos.y - (hitbox.maxY - hitbox.minY)).floorToInt(),
+							pos.y
+						)
+					}
+					.forEach { support ->
+						sim(support, blockState(support), TargetState.Empty)
+					}
+			}
+			result(InteractResult.BlockedByEntity(pos, collidingEntities, context.hitPos, context.side))
+		}
+
+		return collidingEntities
+	}
+
+	private class RotatePlaceTest(val resultState: BlockState, val currentDirIsValid: Boolean, val rotation: Rotation)
+}

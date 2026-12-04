@@ -1,0 +1,687 @@
+/*
+ * Copyright 2026 Lambda
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package com.lambda.module.modules.player
+
+import com.google.gson.GsonBuilder
+import com.google.gson.JsonArray
+import com.google.gson.JsonDeserializationContext
+import com.google.gson.JsonDeserializer
+import com.google.gson.JsonElement
+import com.google.gson.JsonNull
+import com.google.gson.JsonSerializationContext
+import com.google.gson.JsonSerializer
+import com.lambda.brigadier.CommandResult
+import com.lambda.config.blocks.RotationConfig
+import com.lambda.config.settings.comparable.boolSetting
+import com.lambda.config.settings.complex.setting
+import com.lambda.config.settings.numeric.doubleSetting
+import com.lambda.config.settings.numeric.intSetting
+import com.lambda.context.SafeContext
+import com.lambda.event.EventFlow.lambdaScope
+import com.lambda.event.events.MovementEvent
+import com.lambda.event.events.TickEvent
+import com.lambda.event.listener.SafeListener.Companion.listen
+import com.lambda.interaction.handler.handlers.TimerHandler
+import com.lambda.interaction.manager.managers.rotating.Rotation
+import com.lambda.interaction.manager.managers.rotating.RotationMode
+import com.lambda.interaction.manager.managers.rotating.rotationRequest
+import com.lambda.module.Module
+import com.lambda.module.ModuleTag
+import com.lambda.module.modules.player.Replay.InputAction.Companion.toAction
+import com.lambda.sound.SoundHandler.playSound
+import com.lambda.util.CommunicationUtils.info
+import com.lambda.util.CommunicationUtils.logError
+import com.lambda.util.CommunicationUtils.warn
+import com.lambda.util.FileUtils.locationBoundDirectory
+import com.lambda.util.FolderRegistry
+import com.lambda.util.FormattingUtils.format
+import com.lambda.util.FormattingUtils.getTime
+import com.lambda.util.KeyCode
+import com.lambda.util.StringUtils.sanitizeForFilename
+import com.lambda.util.extension.rotation
+import com.lambda.util.player.MovementUtils.forward
+import com.lambda.util.player.MovementUtils.strafe
+import com.lambda.util.text.ClickEvents
+import com.lambda.util.text.HoverEvents
+import com.lambda.util.text.TextBuilder
+import com.lambda.util.text.buildText
+import com.lambda.util.text.clickEvent
+import com.lambda.util.text.color
+import com.lambda.util.text.hoverEvent
+import com.lambda.util.text.literal
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import net.minecraft.client.input.Input
+import net.minecraft.sound.SoundEvents
+import net.minecraft.util.PlayerInput
+import net.minecraft.util.math.Vec3d
+import java.awt.Color
+import java.io.File
+import java.lang.reflect.Type
+import java.time.format.DateTimeFormatter
+import kotlin.io.path.pathString
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.DurationUnit
+import kotlin.time.toDuration
+
+// ToDo:
+//  - Record other types of inputs: (place, break, inventory, etc.)
+//  - Add HUD for recording / replaying info
+//  - Maybe use a custom binary format to store the data (Protobuf / DB?)
+@Suppress("unused")
+object Replay : Module(
+    name = "Replay",
+    description = "Record gameplay actions and replay them like a TAS.",
+    tag = ModuleTag.PLAYER,
+    autoDisable = true
+) {
+	private val HIGHLIGHT_COLOR = Color(130, 200, 255)
+	private val ACTION_COLOR = Color(225, 130, 225)
+
+    private val record by setting("Record", KeyCode.R)
+        .onPress { handleRecord() }
+    private val play by setting("Play / Stop", KeyCode.C)
+        .onPress { handlePlay() }
+    private val cycle by setting("Cycle Play Mode", KeyCode.B, description = "REPLAY: Replay the recording once. CONTINUE: Replay the recording and continue recording. LOOP: Loop the recording.")
+        .onPress { handlePlayModeCycle() }
+    private val check by setting("Set Checkpoint", KeyCode.V, description = "Create a checkpoint while recording.")
+        .onPress { handleCheckpoint() }
+
+    private val loops by intSetting("Loops", -1, -1..10, 1, description = "Number of times to loop the replay. -1 for infinite.", unit = " repeats")
+    private val velocityCheck by boolSetting("Velocity check", true, description = "Check if the player is moving before starting a recording.")
+    private val cancelOnDeviation by boolSetting("Cancel on deviation", true)
+    private val deviationThreshold by doubleSetting("Deviation threshold", 0.1, 0.1..5.0, 0.1, description = "The threshold for the deviation to cancel the replay.") { cancelOnDeviation }
+    private val lockCamera by boolSetting("Lock Camera", true)
+
+    override val rotationConfig = object : RotationConfig.Instant(RotationMode.Sync) {
+        override val rotationMode = if (lockCamera) RotationMode.Lock else RotationMode.Sync
+    }
+
+    enum class State {
+        Inactive,
+        Recording,
+        Playing,
+    }
+
+    enum class PlayMode {
+        Replay,
+        Continue,
+        Loop
+    }
+
+    private var state = State.Inactive
+    private var playMode = PlayMode.Replay
+
+    private var buffer: Recording? = null
+    private var playback: Recording? = null
+    private var recordings = mutableListOf<Recording>()
+
+    private var repeats = 0
+    private val still = Vec3d(0.0, -0.0784000015258789, 0.0)
+    private val fileFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss.SS")
+
+    private val gsonCompact = GsonBuilder()
+        .registerTypeAdapter(Recording::class.java, Recording())
+        .create()
+
+    init {
+        listen<MovementEvent.InputUpdate> { event ->
+            when (state) {
+                State.Recording -> {
+                    buffer?.let {
+                        it.input.add(event.input.toAction())
+                        it.position.add(player.pos)
+                    }
+                }
+
+                State.Playing -> {
+                    buffer?.let {
+                        it.input.removeFirstOrNull()?.update(event.input)
+                        it.position.removeFirstOrNull()?.let a@{ pos ->
+                            val diff = pos.subtract(player.pos).length()
+                            if (diff < 0.02) return@a
+
+                            this@Replay.warn(
+                                "Position deviates from the recording by ${
+                                    "%.3f".format(diff)
+                                } blocks. Desired position: ${pos.format()}"
+                            )
+                            if (cancelOnDeviation && diff > deviationThreshold) {
+                                state = State.Inactive
+                                this@Replay.logError("Replay cancelled due to exceeding deviation threshold.")
+                                return@listen
+                            }
+                        }
+                    }
+                }
+
+                else -> {}
+            }
+        }
+
+        listen<TickEvent.Pre> {
+            when (state) {
+                State.Recording -> {
+                    buffer?.rotation?.add(player.rotation)
+                }
+
+                State.Playing -> {
+                    buffer?.rotation?.removeFirstOrNull()?.let { rot ->
+                        rotationRequest { rotation(rot) }.submit()
+                    }
+                }
+
+                else -> {}
+            }
+        }
+
+        listen<MovementEvent.Player.Post> {
+            when (state) {
+                State.Recording -> {
+                    buffer?.let {
+                        val standingStill = player.velocity.squaredDistanceTo(Vec3d.ZERO) == 0.0
+                        val isNotStart = player.pos != it.startPos
+                        val didntSaveYet = (recordings.lastOrNull()?.endPos != player.pos || recordings.isEmpty())
+                        if (standingStill && didntSaveYet && isNotStart) {
+                            val saving = it.duplicate()
+                            recordings.add(saving)
+                            val index = recordings.indexOf(saving)
+                            this@Replay.info(buildText {
+                                literal("Auto saved #")
+								color(HIGHLIGHT_COLOR) { literal("$index") }
+                                literal(" of ")
+								color(HIGHLIGHT_COLOR) { literal(saving.duration.toString()) }
+                                literal(" at ")
+								color(HIGHLIGHT_COLOR) { literal(saving.endPos.format(precision = 1)) }
+                                playMessage(saving)
+                                saveMessage(saving)
+                                pruneMessage(saving)
+                            })
+                        }
+                    }
+                }
+
+                State.Playing -> {
+                    buffer?.let {
+                        if (it.size != 0) return@listen
+
+                        if (playMode == PlayMode.Loop && (repeats < loops || loops < 0)) {
+                            if (repeats >= 0) repeats++
+                            buffer = playback?.duplicate()
+                            this@Replay.info(buildText {
+                                if (repeats > 0) {
+									color(HIGHLIGHT_COLOR) { literal("[$repeats / $loops]") }
+                                } else {
+									color(HIGHLIGHT_COLOR) { literal("[$repeats/∞]") }
+                                }
+                                literal(" Replay looped.")
+                            })
+                        } else {
+                            repeats = 0
+
+                            if (playMode != PlayMode.Continue) {
+                                state = State.Inactive
+                                this@Replay.info(buildText {
+                                    literal("Replay finished after ")
+									color(HIGHLIGHT_COLOR) { literal(playback?.duration.toString()) }
+                                    literal(".")
+                                })
+                                return@listen
+                            }
+
+                            state = State.Recording
+                            buffer = playback?.duplicate()
+                            playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP)
+                            this@Replay.info("Recording fully replayed. Continuing recording...")
+                        }
+                    }
+                }
+
+                else -> {}
+            }
+        }
+    }
+
+    fun loadRecording(file: File) {
+        val deserialized = gsonCompact.fromJson(file.readText(), Recording::class.java)
+        recordings.add(deserialized)
+
+        info(buildText {
+            literal("Recording #${recordings.indexOf(deserialized)} ")
+			color(HIGHLIGHT_COLOR) { literal(file.nameWithoutExtension) }
+            literal(" loaded. Duration: ")
+			color(HIGHLIGHT_COLOR) { literal(deserialized.duration.toString()) }
+            playMessage(deserialized)
+            pruneMessage(deserialized)
+        })
+    }
+
+    fun saveRecording(index: Int, name: String): CommandResult {
+        val recording = recordings.getOrNull(index) ?: run {
+            return CommandResult.failure("Recording #$index does not exist.")
+        }
+
+        save(recording, name)
+        return CommandResult.success()
+    }
+
+    fun playRecording(index: Int): CommandResult {
+        if (state != State.Inactive) {
+            return CommandResult.failure("Cannot play recording while recording or replaying. Finish the current action first.")
+        }
+
+        val recording = recordings.getOrNull(index) ?: run {
+            return CommandResult.failure("Recording #$index does not exist.")
+        }
+
+        state = State.Playing
+        buffer = recording.duplicate()
+        playback = recording
+        info(buildText {
+            literal("Replaying recording #")
+			color(HIGHLIGHT_COLOR) { literal(index.toString()) }
+            literal(" of ")
+			color(HIGHLIGHT_COLOR) { literal(recording.duration.toString()) }
+        })
+        return CommandResult.success()
+    }
+
+    fun pruneRecording(index: Int): CommandResult {
+        val toShorten = recordings.getOrNull(index) ?: run {
+            return CommandResult.failure("Recording #$index does not exist.")
+        }
+
+        val pruned = toShorten.postProcess()
+        recordings.add(pruned)
+        info(buildText {
+            literal("Shortened recording #")
+			color(HIGHLIGHT_COLOR) { literal(recordings.indexOf(toShorten).toString()) }
+            literal(" of ")
+			color(HIGHLIGHT_COLOR) { literal(toShorten.duration.toString()) }
+            literal(" to new recording #")
+			color(HIGHLIGHT_COLOR) { literal(recordings.indexOf(pruned).toString()) }
+            literal(" of ")
+			color(HIGHLIGHT_COLOR) { literal(pruned.duration.toString()) }
+            playMessage(pruned)
+            saveMessage(pruned)
+        })
+        return CommandResult.success()
+    }
+
+    private fun handlePlay() {
+        when (state) {
+            State.Inactive -> {
+                recordings.lastOrNull()?.let {
+                    state = State.Playing
+                    playback = it
+                    buffer = it.duplicate()
+                    info(buildText {
+                        literal("Replaying most recent recording #${recordings.indexOf(it)}. Duration: ")
+						color(HIGHLIGHT_COLOR) { literal(it.duration.toString()) }
+                    })
+                } ?: run {
+                    this@Replay.warn("No recording to replay.")
+                }
+            }
+
+            State.Playing -> {
+                state = State.Inactive
+                this@Replay.info("Replay stopped.")
+            }
+
+            else -> {}
+        }
+    }
+
+    private fun SafeContext.handleRecord() {
+        when (state) {
+            State.Recording -> {
+                stopRecording()
+            }
+
+            State.Inactive -> {
+                if (velocityCheck && player.velocity != still) {
+                    this@Replay.logError("Cannot start recording while moving. Slow down and try again!")
+                    return
+                }
+
+                buffer = Recording()
+                state = State.Recording
+                this@Replay.info("Recording started...")
+            }
+
+            else -> {}
+        }
+    }
+
+    private fun stopRecording() {
+        state = State.Inactive
+
+        val rec = buffer ?: return
+        recordings.add(rec)
+        this@Replay.info(buildText {
+            literal("Stopped recording #")
+			color(HIGHLIGHT_COLOR) { literal("${recordings.indexOf(rec)}") }
+            literal(" of ")
+			color(HIGHLIGHT_COLOR) { literal(rec.duration.toString()) }
+            literal(".")
+            playMessage(rec)
+            saveMessage(rec)
+            pruneMessage(rec)
+        })
+    }
+
+    private fun handleCheckpoint() {
+        when (state) {
+            State.Recording -> {
+                val checkRec = buffer?.duplicate() ?: return
+                recordings.add(checkRec)
+                this@Replay.info(buildText {
+                    literal("Checkpoint #")
+					color(HIGHLIGHT_COLOR) { literal("${recordings.indexOf(checkRec)}") }
+                    literal(" created at ")
+					color(HIGHLIGHT_COLOR) { literal(checkRec.endPos.format(precision = 0)) }
+                    literal(".")
+                    playMessage(checkRec)
+                    saveMessage(checkRec)
+                    pruneMessage(checkRec)
+                })
+            }
+
+            else -> {
+                this@Replay.info("Cannot set checkpoint while not recording.")
+            }
+        }
+    }
+
+    private fun handlePlayModeCycle() {
+        val oldMode = playMode
+        playMode = PlayMode.entries[(playMode.ordinal + 1) % PlayMode.entries.size]
+        info(buildText {
+            literal("Set play mode to ")
+			color(HIGHLIGHT_COLOR) { literal(playMode.name) }
+            literal(" (previously ")
+			color(HIGHLIGHT_COLOR) { literal(oldMode.name) }
+            literal(")")
+        })
+    }
+
+    private fun save(
+        recording: Recording,
+        name: String,
+    ) {
+        if (recording.size <= 5) {
+            this@Replay.warn("Recording too short. Minimum length: 5 ticks.")
+            return
+        }
+        val file = FolderRegistry.replay.toFile().locationBoundDirectory().resolve("$name.json")
+
+        lambdaScope.launch(Dispatchers.IO) {
+            file.writeText(gsonCompact.toJson(recording))
+
+            this@Replay.info(buildText {
+                literal("Saved recording #")
+				color(HIGHLIGHT_COLOR) { literal("${recordings.indexOf(recording)}") }
+                literal(" of ")
+				color(HIGHLIGHT_COLOR) { literal(recording.duration.toString()) }
+                literal(" in file ")
+				color(HIGHLIGHT_COLOR) { literal(name) }
+                val filePath = file.toPath().pathString
+                hoverEvent(HoverEvents.showText(buildText {
+                    literal("Open file ")
+					color(HIGHLIGHT_COLOR) { literal(filePath) }
+                })) {
+                    clickEvent(ClickEvents.openFile(filePath)) {
+                        literal(" [")
+						color(ACTION_COLOR) { literal("OPEN FILE") }
+                        literal("]")
+                    }
+                }
+                val parentPath = file.parentFile.toPath().pathString
+                hoverEvent(HoverEvents.showText(buildText {
+                    literal("Open folder ")
+					color(HIGHLIGHT_COLOR) { literal(parentPath) }
+                })) {
+                    clickEvent(ClickEvents.openFile(parentPath)) {
+                        literal(" [")
+						color(ACTION_COLOR) { literal("OPEN FOLDER") }
+                        literal("]")
+                    }
+                }
+            })
+        }
+    }
+
+    private fun TextBuilder.playMessage(recording: Recording) {
+        hoverEvent(HoverEvents.showText(buildText {
+            literal("Click to replay recording #")
+			color(HIGHLIGHT_COLOR) { literal("${recordings.indexOf(recording)}") }
+            literal(".")
+        })) {
+            clickEvent(ClickEvents.suggestCommand(";replay play ${recordings.indexOf(recording)}")) {
+                literal(" [")
+				color(ACTION_COLOR) {
+                    literal("PLAY")
+                }
+                literal("]")
+            }
+        }
+    }
+
+    private fun TextBuilder.pruneMessage(recording: Recording) {
+        if (recording.pruneTimesave.inWholeMilliseconds <= 0) return
+
+        hoverEvent(HoverEvents.showText(buildText {
+            literal(" Recording can be shortened by ")
+			color(HIGHLIGHT_COLOR) {
+                literal(recording.pruneTimesave.toString())
+            }
+            literal(" by removing idles and cyclic paths.")
+        })) {
+            clickEvent(ClickEvents.suggestCommand(";replay prune ${recordings.indexOf(recording)}")) {
+                literal(" [")
+				color(ACTION_COLOR) {
+                    literal("PRUNE ")
+                }
+				color(HIGHLIGHT_COLOR) {
+                    literal("${recording.pruneTimesave}")
+                }
+                literal("]")
+            }
+        }
+    }
+
+    private fun TextBuilder.saveMessage(recording: Recording) {
+        hoverEvent(HoverEvents.showText(buildText {
+            literal("Click to save recording #")
+			color(HIGHLIGHT_COLOR) { literal("${recordings.indexOf(recording)}") }
+            literal(".")
+        })) {
+            clickEvent(ClickEvents.suggestCommand(";replay save ${recordings.indexOf(recording)} ${getTime(fileFormatter).sanitizeForFilename()}")) {
+                literal(" [")
+				color(ACTION_COLOR) { literal("SAVE") }
+                literal("]")
+            }
+        }
+    }
+
+    private fun Recording.postProcess(): Recording {
+        val pruned = duplicate()
+        val cyclicPaths = position.findCyclicPaths()
+
+        if (cyclicPaths.size >= pruned.size - 5) return pruned
+        this@Replay.info("Removing cyclic paths...")
+
+        cyclicPaths.sortedDescending().forEach {
+            pruned.input.removeAt(it)
+            pruned.rotation.removeAt(it)
+            pruned.position.removeAt(it)
+        }
+        this@Replay.info(buildText {
+            literal("Postprocessing finished. Shortened recording by ")
+			color(HIGHLIGHT_COLOR) { literal((duration - pruned.duration).toString()) }
+            literal(".")
+        })
+        return pruned
+    }
+
+    private fun <T> List<T>.findCyclicPaths(minInterval: Int = 5) =
+        flatMapIndexed { i, e ->
+            subList(i + 1, size)
+                .firstOrNull { it == e }
+                ?.let {
+                    val last = lastIndexOf(it) - 1
+                    val interval = last - (i + 1)
+                    if (interval > minInterval) {
+                        return@flatMapIndexed (i + 2)..last - 2
+                    }
+                }
+            return@flatMapIndexed emptyList()
+        }.toSet()
+
+    data class Recording(
+        val input: MutableList<InputAction> = mutableListOf(),
+        val rotation: MutableList<Rotation> = mutableListOf(),
+        val position: MutableList<Vec3d> = mutableListOf(),
+//        val interaction: MutableList<Interaction> = mutableListOf()
+    ) : JsonSerializer<Recording>, JsonDeserializer<Recording> {
+        val size: Int
+            get() = minOf(input.size, rotation.size, position.size)
+        val duration: Duration
+            get() = (size * TimerHandler.lastTickLength * 1.0).toDuration(DurationUnit.MILLISECONDS)
+        val startPos: Vec3d
+            get() = position.firstOrNull() ?: Vec3d.ZERO
+        val endPos: Vec3d
+            get() = position.lastOrNull() ?: Vec3d.ZERO
+        val pruneTimesave: Duration
+            get() = (position.findCyclicPaths(5).size * 50L).milliseconds
+
+        fun duplicate() = Recording(
+            input.take(size).toMutableList(),
+            rotation.take(size).toMutableList(),
+            position.take(size).toMutableList()
+        )
+
+        override fun toString() = "Recording from ${
+            startPos.format(precision = 0)
+        } to ${endPos.format(precision = 0)} (in ${duration})"
+
+        override fun serialize(
+            src: Recording?,
+            typeOfSrc: Type?,
+            context: JsonSerializationContext?,
+        ): JsonElement = src?.let { recording ->
+            JsonArray().apply {
+                repeat(recording.size) { i ->
+                    add(JsonArray().apply {
+                        val inputI = recording.input[i]
+                        add(inputI.movementSideways)
+                        add(inputI.movementForward)
+                        add(inputI.pressingForward)
+                        add(inputI.pressingBack)
+                        add(inputI.pressingLeft)
+                        add(inputI.pressingRight)
+                        add(inputI.jumping)
+                        add(inputI.sneaking)
+                        add(inputI.sprinting)
+                        val rotationI = recording.rotation[i]
+                        add(rotationI.yaw)
+                        add(rotationI.pitch)
+                        val positionI = recording.position[i]
+                        add(positionI.x)
+                        add(positionI.y)
+                        add(positionI.z)
+                    })
+                }
+            }
+        } ?: JsonNull.INSTANCE
+
+        override fun deserialize(
+            json: JsonElement?,
+            typeOfT: Type?,
+            context: JsonDeserializationContext?,
+        ): Recording = json?.asJsonArray?.let {
+            val input = mutableListOf<InputAction>()
+            val rotation = mutableListOf<Rotation>()
+            val position = mutableListOf<Vec3d>()
+
+            it.forEach { element ->
+                val array = element.asJsonArray
+                input.add(
+                    InputAction(
+                        array[0].asFloat,
+                        array[1].asFloat,
+                        array[2].asBoolean,
+                        array[3].asBoolean,
+                        array[4].asBoolean,
+                        array[5].asBoolean,
+                        array[6].asBoolean,
+                        array[7].asBoolean,
+                        array[8].asBoolean,
+                    )
+                )
+                rotation.add(Rotation(array[9].asDouble, array[10].asDouble))
+                position.add(Vec3d(array[11].asDouble, array[12].asDouble, array[13].asDouble))
+            }
+
+            Recording(input, rotation, position)
+        } ?: Recording()
+    }
+
+    data class InputAction(
+        val movementSideways: Float,
+        val movementForward: Float,
+        val pressingForward: Boolean,
+        val pressingBack: Boolean,
+        val pressingLeft: Boolean,
+        val pressingRight: Boolean,
+        val jumping: Boolean,
+        val sneaking: Boolean,
+        val sprinting: Boolean,
+    ) {
+        fun update(input: Input) {
+            input.strafe = movementSideways
+            input.forward = movementForward
+            input.playerInput = PlayerInput(
+                pressingForward,
+                pressingBack,
+                pressingLeft,
+                pressingRight,
+                jumping,
+                sneaking,
+                sprinting,
+            )
+        }
+
+        companion object {
+            fun Input.toAction() =
+                InputAction(
+                    strafe,
+                    forward,
+                    playerInput.forward,
+                    playerInput.backward,
+                    playerInput.left,
+                    playerInput.right,
+                    playerInput.jump,
+                    playerInput.sneak,
+                    playerInput.sprint,
+                )
+        }
+    }
+}

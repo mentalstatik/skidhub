@@ -1,0 +1,66 @@
+/*
+ * Copyright 2026 Lambda
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package com.lambda.config.settings.numeric
+
+import com.lambda.brigadier.argument.float
+import com.lambda.brigadier.argument.value
+import com.lambda.brigadier.execute
+import com.lambda.brigadier.required
+import com.lambda.config.Config
+import com.lambda.config.entries.ConfigEntryDsl
+import com.lambda.config.entries.SettingEntryLayer
+import com.lambda.config.settings.NumericSetting
+import com.lambda.util.extension.CommandBuilder
+import net.minecraft.command.CommandRegistryAccess
+import java.math.BigDecimal
+
+@ConfigEntryDsl
+fun Config.floatSetting(
+	name: String,
+	defaultValue: Float,
+	range: ClosedRange<Float>,
+	step: Float = 1f,
+	description: String = "",
+	unit: String = "",
+	visibility: () -> Boolean = { true }
+) = setting(name) { layer -> FloatSetting(name, description, this, layer, visibility, defaultValue, range, step, unit) }
+
+/**
+ * @see [com.lambda.config.Config]
+ */
+class FloatSetting(
+	name: String,
+	description: String,
+	config: Config,
+	layer: SettingEntryLayer<NumericSetting<Float>, Float>,
+	visibility: () -> Boolean,
+	defaultValue: Float,
+	override var range: ClosedRange<Float>,
+	override var step: Float = 1f,
+	unit: String,
+) : NumericSetting<Float>(name, description, config, layer, defaultValue, visibility, range, step, unit) {
+	override fun convert(number: BigDecimal) = number.toFloat()
+
+	override fun CommandBuilder.buildCommand(registry: CommandRegistryAccess) {
+		required(float(name, range.start, range.endInclusive)) { parameter ->
+			execute {
+				trySetValue(parameter().value())
+			}
+		}
+	}
+}
